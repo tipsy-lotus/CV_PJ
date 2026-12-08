@@ -1,0 +1,53 @@
+import csv
+import os
+import subprocess
+import sys
+import torch
+from pathlib import Path
+from scripts.make_mock_data import create
+from datasets.data import read_pairs, SyntheWorld
+from datasets.sampling import class_aware_sampler
+from experiments.runtime import read_config
+from losses.segmentation import segmentation_loss
+
+
+def test_sampler_and_weighted_loss(tmp_path):
+    create(tmp_path)
+    ds = SyntheWorld(read_pairs(tmp_path)['train'],64)
+    assert list(class_aware_sampler(ds,42)) == list(class_aware_sampler(ds,42))
+    x = torch.randn(2,4,64,64,requires_grad=True)
+    y = torch.stack([ds[0][1],ds[1][1]])
+    cfg = read_config(Path('configs/baseline.yaml'))['loss']
+    cfg['class_weights'] = [1.,2.,3.,4.]
+    loss = segmentation_loss(x,y,cfg)
+    assert torch.isfinite(loss)
+    loss.backward()
+    assert torch.isfinite(x.grad).all()
+
+
+def test_epoch_resume_equivalence(tmp_path):
+    create(tmp_path/'data')
+    env = dict(os.environ,OMP_NUM_THREADS='2',MKL_NUM_THREADS='2')
+    command = [sys.executable,'-m','experiments.train','--config','configs/baseline.yaml',
+               '--data-root',str(tmp_path/'data'),'--size','64','--epochs','2',
+               '--warmup-epochs','0','--batch-size','2','--workers','0','--device','cpu']
+    def run(extra):
+        result = subprocess.run(command+extra,env=env,capture_output=True,text=True)
+        assert result.returncode == 0, result.stdout + result.stderr
+    run(['--output',str(tmp_path/'split'),'--stop-after-epoch','1'])
+    assert not (tmp_path/'split/final_results.json').exists()
+    run(['--output',str(tmp_path/'split'),'--resume'])
+    run(['--output',str(tmp_path/'whole')])
+    a = torch.load(tmp_path/'split/last_checkpoint.pth',weights_only=True)
+    b = torch.load(tmp_path/'whole/last_checkpoint.pth',weights_only=True)
+    assert a['epoch'] == b['epoch'] == 2
+    for key in a['model']:
+        torch.testing.assert_close(a['model'][key],b['model'][key],rtol=0,atol=0)
+    assert a['optimizer']['param_groups'] == b['optimizer']['param_groups']
+    for param_id, state in a['optimizer']['state'].items():
+        for key,value in state.items():
+            torch.testing.assert_close(value,b['optimizer']['state'][param_id][key],rtol=0,atol=0)
+    with (tmp_path/'split/metrics.csv').open() as f:
+        rows=list(csv.DictReader(f))
+    assert [r['epoch'] for r in rows] == ['1','2']
+    assert 'dice_water' in rows[0] and 'peak_cuda_mb' in rows[0]

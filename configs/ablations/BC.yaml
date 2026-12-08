@@ -1,0 +1,5 @@
+experiment:
+  name: unet_BC
+modules:
+  boundary_head: true
+  class_aware_sampling: true

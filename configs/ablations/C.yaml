@@ -1,0 +1,4 @@
+experiment:
+  name: unet_C
+modules:
+  class_aware_sampling: true

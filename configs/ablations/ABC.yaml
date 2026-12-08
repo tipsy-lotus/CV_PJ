@@ -1,0 +1,7 @@
+experiment:
+  name: unet_ABC
+modules:
+  color_jitter: true
+  mixstyle: true
+  boundary_head: true
+  class_aware_sampling: true

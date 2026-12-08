@@ -1,0 +1,5 @@
+experiment:
+  name: baseline_unet_local8gb
+training:
+  batch_size: 2
+  workers: 0

@@ -1,0 +1,4 @@
+experiment:
+  name: A_color_jitter
+modules:
+  color_jitter: true

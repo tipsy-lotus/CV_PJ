@@ -1,0 +1,5 @@
+experiment:
+  name: unet_A
+modules:
+  color_jitter: true
+  mixstyle: true

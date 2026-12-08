@@ -1,0 +1,6 @@
+experiment:
+  name: unet_AB
+modules:
+  color_jitter: true
+  mixstyle: true
+  boundary_head: true

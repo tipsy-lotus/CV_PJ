@@ -1,0 +1,4 @@
+experiment:
+  name: A_mixstyle
+modules:
+  mixstyle: true

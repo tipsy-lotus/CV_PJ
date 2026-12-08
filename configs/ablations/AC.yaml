@@ -1,0 +1,6 @@
+experiment:
+  name: unet_AC
+modules:
+  color_jitter: true
+  mixstyle: true
+  class_aware_sampling: true
