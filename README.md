@@ -99,4 +99,13 @@ python -m experiments.train --config configs/baseline.yaml --data-root .smoke/da
 
 ## 协作
 
-本地分支：`main`、`feature/domain-generalization`、`feature/boundary-enhancement`、`feature/class-scale`。公共 Dataset/指标/训练接口的变更必须在 PR 中明确说明。PR 模板和 CPU 测试 CI 已提供。开发规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。当前未创建或推送 GitHub 远程仓库；远程名称和公开/私有状态需用户确定。
+远程仓库：[tipsy-lotus/CV_PJ](https://github.com/tipsy-lotus/CV_PJ)（公开）。分支：`main`、`feature/domain-generalization`、`feature/boundary-enhancement`、`feature/class-scale`。公共 Dataset/指标/训练接口的变更必须在 PR 中明确说明。PR 模板和 CPU 测试 CI 已提供。开发规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+```bash
+git clone https://github.com/tipsy-lotus/CV_PJ.git
+cd CV_PJ
+# 按自己的研究方向选择分支，以下以成员 A 为例
+git switch feature/domain-generalization
+```
+
+克隆后各成员需自行配置 Python 环境及数据路径；数据和模型权重不在 Git 仓库中。远程分支保护尚未配置。

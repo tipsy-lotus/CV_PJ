@@ -9,4 +9,16 @@
 
 数据、模型、API key 不进入 Git。权重通过外部存储共享，记录哈希与配置；不要向公开 PR 粘贴敏感下载凭据。logs/checkpoints 仅保留空目录标记，实际运行统一保存 outputs/<experiment>。
 
-本地首次初始化不自动创建远程或推送。确认仓库名及公开/私有后才创建 GitHub 仓库，并在远程配置 main 分支保护与 PR 检查。
+远程为用户创建的公开仓库 [tipsy-lotus/CV_PJ](https://github.com/tipsy-lotus/CV_PJ)。成员从对应功能分支提交，通过 Pull Request 合并到 main。main 分支保护和强制 PR 检查尚未在远程配置；当前评审要求属于团队协作规范。
+
+同步公共代码示例（先提交或妥善保存自己的修改）：
+
+```bash
+git fetch origin
+git switch feature/domain-generalization
+git merge origin/main
+python -m pytest -q
+git push -u origin feature/domain-generalization
+```
+
+首次克隆后请安装依赖，并通过 `--data-root` 指定本机数据目录。不要将个人路径、账号或密钥写入公共配置。
