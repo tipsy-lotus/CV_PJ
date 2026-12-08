@@ -1,3 +1,5 @@
+import pytest
+import yaml
 import csv
 import os
 import subprocess
@@ -25,10 +27,16 @@ def test_sampler_and_weighted_loss(tmp_path):
     assert torch.isfinite(x.grad).all()
 
 
-def test_epoch_resume_equivalence(tmp_path):
+@pytest.mark.parametrize("method", ["baseline", "csas"])
+def test_epoch_resume_equivalence(tmp_path, method):
     create(tmp_path/'data')
     env = dict(os.environ,OMP_NUM_THREADS='2',MKL_NUM_THREADS='2')
-    command = [sys.executable,'-m','experiments.train','--config','configs/baseline.yaml',
+    config_path='configs/baseline.yaml'
+    if method=='csas':
+        path=tmp_path/'csas.yaml'
+        path.write_text(yaml.safe_dump({'modules':{'csas':True},'class_scale':{'enabled':True,'cache':str(tmp_path/'cache')}}))
+        config_path=str(path)
+    command = [sys.executable,'-m','experiments.train','--config',config_path,
                '--data-root',str(tmp_path/'data'),'--size','64','--epochs','2',
                '--warmup-epochs','0','--batch-size','2','--workers','0','--device','cpu']
     def run(extra):

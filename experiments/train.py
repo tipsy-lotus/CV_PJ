@@ -119,6 +119,9 @@ def main():
         "manifest_sha256": hashlib.sha256((root / "pairs.csv").read_bytes()).hexdigest(),
     })
     train_set = SyntheWorld(train_pairs, size, crop_min_scale=config["data"]["crop_min_scale"], color_jitter=config["modules"]["color_jitter"])
+    if config.get("class_scale", {}).get("enabled"):
+        from experiments.prepare_c import prepare_c
+        prepare_c(train_set, config, root)
     val_set = SyntheWorld(val_pairs, size)
     val_loader = make_loader(val_set, config, device)
     output = args.output or Path("outputs") / config["experiment"]["name"]
@@ -171,6 +174,8 @@ def main():
     )
     from experiments.provenance import provenance
     replace_json(output / ("resume_environment.json" if args.resume else "environment.json"), provenance())
+    if hasattr(train_set, "sampling_diagnostics"):
+        replace_json(output / "sampling_diagnostics.json", train_set.sampling_diagnostics)
     params = sum(parameter.numel() for parameter in model.parameters())
     logging.info("%s | %s | %s parameters | train=%s val=%s | seed=%s",
                  config["model"]["name"], device, params, len(train_pairs), len(val_pairs), seed)
@@ -187,6 +192,9 @@ def main():
         epoch_seed = seed + epoch
         seed_everything(epoch_seed)
         train_loader = make_loader(train_set, config, device, train_seed=epoch_seed)
+        if hasattr(train_set, "sampling_probability"):
+            from experiments.prepare_c import epoch_exposure
+            replace_json(output / f"sampling_epoch_{epoch}.json", epoch_exposure(train_set, train_loader, epoch_seed))
         rate = learning_rate(epoch, training)
         for group in optimizer.param_groups:
             group["lr"] = rate
@@ -202,6 +210,8 @@ def main():
         row.update({f"iou_{name}": scores["class_iou"][name] for name in CLASSES})
         row.update({f"dice_{name}": scores["class_dice"][name] for name in CLASSES})
         row["peak_cuda_mb"] = torch.cuda.max_memory_allocated(device)/1024**2 if device.type == "cuda" else 0
+        if "small_region_f1" in scores:
+            row["small_region_f1"] = scores["small_region_f1"]
         history.append(row)
         improved = scores["mean_dice"] > best_mean_dice
         if improved:
@@ -216,7 +226,7 @@ def main():
         write_history(output, history)
         logging.info("epoch=%d train_loss=%.4f val_mean_dice=%.4f val_mIoU=%.4f time=%.1fs",
                      epoch, train_loss, scores["mean_dice"], scores["miou"], elapsed)
-        if args.stop_after_epoch is not None and epoch >= args.stop_after_epoch and epoch < training["epochs"]:
+        if epoch < training["epochs"] and ((args.stop_after_epoch is not None and epoch >= args.stop_after_epoch) or (output / "STOP_AFTER_EPOCH").exists()):
             logging.info("Stopped after saved epoch %d; use --resume with the same configuration", epoch)
             return
 

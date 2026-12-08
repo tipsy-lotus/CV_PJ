@@ -38,7 +38,12 @@ def make_loader(dataset, config, device, *, train_seed=None):
     batch_size = config["training"]["batch_size"]
     train = train_seed is not None
     from datasets.sampling import class_aware_sampler
-    sampler = class_aware_sampler(dataset, train_seed) if train and config["modules"]["class_aware_sampling"] else None
+    if train and hasattr(dataset, "sampling_probability"):
+        from torch.utils.data import WeightedRandomSampler
+        sampler = WeightedRandomSampler(dataset.sampling_probability, len(dataset), replacement=True,
+                                        generator=torch.Generator().manual_seed(train_seed))
+    else:
+        sampler = class_aware_sampler(dataset, train_seed) if train and config["modules"]["class_aware_sampling"] else None
     return DataLoader(
         dataset,
         batch_size=batch_size,
@@ -89,6 +94,10 @@ def evaluate(model, loader, config, device, description="validation", *, with_lo
     model.eval()
     radius = config["evaluation"]["boundary_radius"] if with_boundary else None
     metrics = SegmentationMetrics(device, radius)
+    regions = None
+    if config["evaluation"].get("region_thresholds") is not None:
+        from metrics.regions import RegionMetrics
+        regions = RegionMetrics(config["evaluation"]["region_thresholds"], min_area=config["evaluation"].get("region_min_area", 0.0))
     total_loss = torch.zeros((), device=device)
     for images, targets in tqdm(loader, desc=description, leave=False):
         images = images.to(device, non_blocking=True)
@@ -97,8 +106,16 @@ def evaluate(model, loader, config, device, description="validation", *, with_lo
             logits = model(images)
         if with_loss:
             total_loss += segmentation_loss(logits, targets, config["loss"]) * len(images)
-        metrics.update(logits.argmax(1), targets)
+        prediction = logits.argmax(1)
+        metrics.update(prediction, targets)
+        if regions is not None:
+            for pred, truth in zip(prediction.cpu().numpy(), targets.cpu().numpy()):
+                regions.update(pred, truth)
     results = metrics.compute()
+    if regions is not None:
+        results["region_metrics"] = regions.compute()
+        values = [v["small"]["f1"] for v in results["region_metrics"].values() if v["small"]["f1"] is not None]
+        results["small_region_f1"] = sum(values)/len(values) if values else None
     if with_loss:
         results["loss"] = total_loss.item() / len(loader.dataset)
     return results

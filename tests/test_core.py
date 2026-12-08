@@ -52,5 +52,5 @@ def test_ignored_loss_and_boundary():
     value=boundary_loss(edge,y);assert value==0;value.backward()
 
 def test_todo_rejected(tmp_path):
-    p=tmp_path/'todo.yaml';p.write_text('modules:\n  csas: true\n')
+    p=tmp_path/'todo.yaml';p.write_text('modules:\n  fourier_style_mix: true\n')
     with pytest.raises(NotImplementedError):read_config(p)

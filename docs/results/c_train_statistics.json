@@ -1,0 +1,63 @@
+{
+  "version": "class-scale-v1",
+  "implementation_sha256": "998a16f6de3a81a5a0ae382c703accbe21de33992e8c425f4888e8c42d6a0898",
+  "fingerprint": "474c395a43e94fec83d756b237d88f21ae6e117aff2a5e9b77d463365c8a34ba",
+  "split": "train",
+  "samples": 24080,
+  "pixels": [
+    2595717476,
+    1738735077,
+    95442681,
+    1881157782
+  ],
+  "fractions": [
+    0.4112970481184752,
+    0.2755063335059773,
+    0.015123099228929057,
+    0.29807351914661845
+  ],
+  "ignored": 1374504,
+  "image_presence": [
+    24080,
+    24080,
+    10185,
+    24080
+  ],
+  "region_counts": [
+    27923210,
+    1892515,
+    63697,
+    1389734
+  ],
+  "normalized_area_q25_q75": [
+    [
+      3.814697265625e-06,
+      7.62939453125e-06
+    ],
+    [
+      3.814697265625e-06,
+      0.00394439697265625
+    ],
+    [
+      3.814697265625e-06,
+      0.010974884033203125
+    ],
+    [
+      3.814697265625e-06,
+      0.005069732666015625
+    ]
+  ],
+  "area_definition": "region pixels / original image pixels; eight-connected semantic regions, not instances",
+  "old_sampler": {
+    "min_probability": 3.1146179401993345e-05,
+    "max_probability": 5.569208023655396e-05,
+    "effective_sample_size": 22188.102117553946,
+    "unique_fraction_seed42": 0.6190614617940199,
+    "sampled_pixel_fractions": [
+      0.41782957875862803,
+      0.25292818838548703,
+      0.020330097332373585,
+      0.3089121355235113
+    ]
+  }
+}

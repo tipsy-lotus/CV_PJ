@@ -1,0 +1,18 @@
+experiment:
+  name: C2_class_sampling_short_seed42
+data:
+  root: ../data/syntheworld
+training:
+  epochs: 5
+  batch_size: 8
+  workers: 0
+  warmup_epochs: 1
+modules:
+  class_aware_sampling: true
+class_scale:
+  enabled: true
+  auto_weights: false
+  uniform_mix: 0.5
+  cap: 3.0
+  min_region_area: 6.103515625e-05
+  expected_fingerprint: 474c395a43e94fec83d756b237d88f21ae6e117aff2a5e9b77d463365c8a34ba
