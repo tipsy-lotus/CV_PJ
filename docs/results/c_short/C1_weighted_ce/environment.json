@@ -1,0 +1,18 @@
+{
+  "git_commit": "4e8bed2fa19b4e3ba823a8b342b1952614d5179f",
+  "git_dirty": false,
+  "python": "3.9.25",
+  "packages": {
+    "torch": "2.5.1",
+    "torchvision": "0.20.1",
+    "segmentation-models-pytorch": "0.5.0",
+    "timm": "1.0.30",
+    "numpy": "2.0.2",
+    "Pillow": "11.3.0",
+    "PyYAML": "6.0.2",
+    "scipy": "1.13.1"
+  },
+  "torch": "2.5.1",
+  "cuda": "12.1",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+}

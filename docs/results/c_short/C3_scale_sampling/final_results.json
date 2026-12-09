@@ -1,0 +1,157 @@
+{
+  "model": {
+    "name": "unet",
+    "encoder": "resnet34"
+  },
+  "parameters": 24436804,
+  "seed": 42,
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "torch_version": "2.5.1",
+  "git_commit": "4e8bed2fa19b4e3ba823a8b342b1952614d5179f",
+  "selection_metric": "mean_dice",
+  "best_mean_dice": 0.9374320099529458,
+  "best_epoch": 5,
+  "validation": {
+    "miou": 0.8833272239078331,
+    "mean_dice": 0.9374320099529458,
+    "pixel_accuracy": 0.9239990984062361,
+    "class_iou": {
+      "other": 0.8397975673426004,
+      "buildings": 0.9031585012105701,
+      "water": 0.9487787591612984,
+      "trees": 0.8415740679168636
+    },
+    "class_dice": {
+      "other": 0.91292388059367,
+      "buildings": 0.9491153791300985,
+      "water": 0.9737162360796945,
+      "trees": 0.9139725440083204
+    },
+    "boundary_f1": 0.8616833226605544,
+    "class_boundary_f1": {
+      "other": 0.8326265674156755,
+      "buildings": 0.8971493345410646,
+      "water": 0.9308401236514806,
+      "trees": 0.7861172650339968
+    },
+    "region_metrics": {
+      "buildings": {
+        "micro": {
+          "predicted": 58657,
+          "truth": 225269,
+          "matched_pred": 453,
+          "matched_truth": 351,
+          "precision": 0.007722863426360025,
+          "recall": 0.0015581371604614926,
+          "f1": 0.002593099823065863
+        },
+        "small": {
+          "predicted": 65495,
+          "truth": 63488,
+          "matched_pred": 44199,
+          "matched_truth": 43115,
+          "precision": 0.6748454080464158,
+          "recall": 0.6791047127016129,
+          "f1": 0.6769683608376474
+        },
+        "medium": {
+          "predicted": 121561,
+          "truth": 127304,
+          "matched_pred": 115805,
+          "matched_truth": 116510,
+          "precision": 0.9526492871891479,
+          "recall": 0.9152108339093823,
+          "f1": 0.9335548617407063
+        },
+        "large": {
+          "predicted": 59284,
+          "truth": 62084,
+          "matched_pred": 55276,
+          "matched_truth": 55757,
+          "precision": 0.9323932258282167,
+          "recall": 0.8980896849429805,
+          "f1": 0.9149200284795236
+        }
+      },
+      "water": {
+        "micro": {
+          "predicted": 664,
+          "truth": 10530,
+          "matched_pred": 0,
+          "matched_truth": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "small": {
+          "predicted": 1475,
+          "truth": 1432,
+          "matched_pred": 965,
+          "matched_truth": 963,
+          "precision": 0.6542372881355932,
+          "recall": 0.672486033519553,
+          "f1": 0.6632361573775873
+        },
+        "medium": {
+          "predicted": 2939,
+          "truth": 2953,
+          "matched_pred": 2928,
+          "matched_truth": 2940,
+          "precision": 0.9962572303504593,
+          "recall": 0.9955976972570267,
+          "f1": 0.9959273546130849
+        },
+        "large": {
+          "predicted": 1406,
+          "truth": 1399,
+          "matched_pred": 1400,
+          "matched_truth": 1390,
+          "precision": 0.9957325746799431,
+          "recall": 0.993566833452466,
+          "f1": 0.9946485251498872
+        }
+      },
+      "trees": {
+        "micro": {
+          "predicted": 61274,
+          "truth": 138639,
+          "matched_pred": 570,
+          "matched_truth": 439,
+          "precision": 0.00930247739661194,
+          "recall": 0.0031664971616933188,
+          "f1": 0.004724729870182935
+        },
+        "small": {
+          "predicted": 50257,
+          "truth": 51760,
+          "matched_pred": 30244,
+          "matched_truth": 30923,
+          "precision": 0.6017868157669578,
+          "recall": 0.5974304482225656,
+          "f1": 0.5996007193592653
+        },
+        "medium": {
+          "predicted": 99907,
+          "truth": 104155,
+          "matched_pred": 93375,
+          "matched_truth": 95543,
+          "precision": 0.9346191958521425,
+          "recall": 0.9173155393404061,
+          "f1": 0.9258865287516361
+        },
+        "large": {
+          "predicted": 55177,
+          "truth": 52542,
+          "matched_pred": 52841,
+          "matched_truth": 50125,
+          "precision": 0.9576635192199648,
+          "recall": 0.953998705797267,
+          "f1": 0.9558275996345195
+        }
+      }
+    },
+    "small_region_f1": 0.6466017458581667,
+    "loss": 0.2796012396828281
+  },
+  "total_seconds": 5910.060169100001
+}
