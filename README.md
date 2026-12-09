@@ -43,6 +43,30 @@ python -m scripts.analyze_data --data-root ../data/syntheworld --output logs/tra
 
 统计仅访问训练集，包括像素占比及八邻域连通区域面积分位数。连通区域是语义区域，不等于物体实例。样本采样也仅计算训练集统计。
 
+## A 方向训练集风格分析
+
+在训练风格增强模型前，可以单独运行 RGB 外观统计。脚本从 `pairs.csv` 的 `train` 划分读取图像，统一转换为 RGB 并双线性缩放到 256×256。分析在 CPU 上运行，安装以下依赖即可。
+
+```bash
+python -m pip install -r requirements-domain.txt
+python -m scripts.analyze_domain --data-root ../data/syntheworld
+```
+
+快速检查可追加 `--limit 200 --output logs/domain_smoke`。正式分析默认使用全部训练图像。可用 `--size`、`--clusters`、`--representatives`、`--seed` 调整分辨率、簇数、每簇示例数和抽样/聚类种子。比较不同数据子集时应使用相同的分析分辨率。
+
+默认结果保存在 `logs/domain_analysis`。
+
+| 结果 | 内容 |
+| --- | --- |
+| `01_color_distributions.png` | 逐图 RGB 均值与标准差、亮度与 HSV 饱和度、局部对比度与梯度，以及 RGB、亮度、饱和度的像素直方图 |
+| `02_frequency_distributions.png` | 平均归一化 FFT 幅度谱、低频/中频/高频能量占比。频段边界为 0.10 和 0.25 cycles/pixel |
+| `03_style_clusters.png` | 标准化外观特征上的 K-means 聚类，用二维 PCA 展示 |
+| `04_cluster_representatives.png` | 每个簇中距聚类中心最近的训练图像 |
+| `style_features.csv`、`style_histograms.npz` | 逐图特征、聚类和 PCA 坐标，以及按图像 ID 对齐的 32 档像素计数 |
+| `summary.json` | 分析参数、训练清单哈希、特征的 5%、50%、95% 分位数、簇大小及代表图像 ID |
+
+FFT 对亮度去均值并加 Hann 窗，使用幅度平方计算频段能量，排除直流分量。零频谱能量的图片保留在逐图统计里，频段占比记 0，频段箱线图仅使用有频谱能量的样本。簇表示合成训练集内部的潜在外观子群，Kaggle 真实航拍表现需要通过目标评测确认。
+
 ## 训练与恢复
 
 公共基线保留原设置：512×512、batch 8、40 epochs、AdamW 3e-4、warmup 3 epochs＋cosine、CE＋Dice、AMP、seed 42。
