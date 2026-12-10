@@ -35,6 +35,6 @@ python -m scripts.sync_remote_score --host user@server --remote-run /home/user/w
 
 ## AI 研究代理状态
 
-接管时服务器有 tmux，但没有 codex、node、npm，也没有 Codex 登录文件。当前训练、预测和上传已经独立部署；“读取结果后自主改代码”的服务器代理尚未安装或认证，不能将 shell watcher 或 tmux 描述成研究代理。已向用户询问是否安装 Codex CLI 并完成一次登录，不擅自开通付费服务。认证完成后仍需按四轮预算交接，防止本地和服务器同时启动下一轮。
+接管时服务器有 tmux，但没有 codex、node、npm，也没有 Codex 登录文件。后续已从 OpenAI 官方发布包安装 Codex CLI 0.175.0 到服务器用户目录，下载与迁移后均验证官方 SHA-256；没有修改 ROCm 环境或启用付费 API。`codex login status` 实际返回 `Not logged in`。当前训练、预测和上传已经独立部署；“读取结果后自主改代码”的代理仍缺少本人登录，不能将 shell watcher 或 tmux 描述成已运行的研究代理。已通知用户在服务器执行 `~/.local/bin/codex login --device-auth` 并本人完成浏览器登录，不收集密码、验证码或令牌。认证完成后仍需按四轮预算交接，防止本地和服务器同时启动下一轮。
 
 后续候选在 C1b 完成后依据训练/验证诊断及其一次探索性提交确定；当前不预先宣称某模块有效，不直接重复已在真实域退步的 C3 组合。
