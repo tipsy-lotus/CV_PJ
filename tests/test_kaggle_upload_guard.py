@@ -177,6 +177,20 @@ def test_server_exact_config_authorization_accepts_a_new_c_method(tmp_path):
     assert ready_csv(folder, auth)[1] == sha
 
 
+def test_downloaded_research_method_requires_exact_config_hash(tmp_path):
+    folder, auth, sha = ready_fixture(tmp_path)
+    config = research_config()
+    config.update(model=dict(name='unet', encoder='resnet34'), experiment=dict(seed=42))
+    config['training']['epochs'] = 40
+    path = folder / 'config.yaml';path.write_text(yaml.safe_dump(config))
+    auth.update(research_method='C scale range', submission_prefix='C_scale', config_sha256=digest(path))
+    assert ready_csv(folder, auth)[1] == sha
+    with path.open('a') as stream:
+        stream.write('\n# unapproved byte change\n')
+    with pytest.raises(ValueError):
+        ready_csv(folder, auth)
+
+
 @pytest.mark.parametrize('problem', ['A_module', 'B_module', 'baseline', 'batch_change', 'invalid_scale'])
 def test_research_phase_rejects_out_of_scope_configuration(problem):
     config = research_config()

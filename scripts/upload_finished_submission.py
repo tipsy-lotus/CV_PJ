@@ -149,12 +149,12 @@ def ready_csv(folder, authorization):
     if len(artifacts) != 1 or artifacts[0]['sha256'] != actual:
         raise ValueError('CSV is absent from the verified artifact list')
     config = yaml.safe_load((folder / 'config.yaml').read_text(encoding='utf-8'))
-    if server and digest(folder / 'config.yaml') != authorization.get('config_sha256'):
+    if (server or authorization.get('research_method')) and digest(folder / 'config.yaml') != authorization.get('config_sha256'):
         raise ValueError('Server configuration was not authorized')
     if (config['model'] != {'name': 'unet', 'encoder': 'resnet34'}
             or config['training']['epochs'] != 40 or config['experiment']['seed'] != 42):
         raise ValueError('Unexpected experiment configuration')
-    if server and authorization.get('research_method'):
+    if authorization.get('research_method'):
         submission_identity(authorization)
         validate_research_config(config)
     elif not config['modules']['weighted_ce'] or sum(config['modules'].values()) != 1:

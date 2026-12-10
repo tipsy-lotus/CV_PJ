@@ -1,0 +1,37 @@
+{
+  "purpose": "engineering parity only; no optimizer step, no baseline experiment or score",
+  "device": "cpu",
+  "torch_version": "2.15.0+rocm10.2.0",
+  "legacy_archive_sha256": "8be9742b2ae4444a1e209bd32f60aefb7518b8098124388c8c0b1b2d4cc4d16c",
+  "source_sha256": {
+    "pj/train.py": "6e32ea0afecbe9a0bcee7ff4c451bbef81fd83e6d11f831c04fcd851345e1cdf",
+    "pj/groundcover/data.py": "84ad1a551acba7f81171d85a173fb67df382fc7a7903774ec62aff0190f8f64c",
+    "pj/groundcover/runtime.py": "b12a5b4124c3a43923b3a02c476ec1e661c9fbe5b69b64a1a166273fb368052c",
+    "pj/groundcover/models.py": "8087b8ae91da24dd9bccad3bf1e5d5ee1eece970d7dd302fd158e33de5e9d991",
+    "pj/groundcover/metrics.py": "8e1b20617eb3cc7504238ced891791e4ad4c21ce06092025418bcef56189f667"
+  },
+  "static": {
+    "unet_train_epoch_ast_equal": true,
+    "augmentation_ast_equal": true,
+    "learning_rate_max_difference": 0.0
+  },
+  "real_training_batches": 2,
+  "batch_size": 8,
+  "workers": 4,
+  "batch_exact_equality": [
+    {
+      "images": true,
+      "labels": true
+    },
+    {
+      "images": true,
+      "labels": true
+    }
+  ],
+  "initialization_exact_equality": true,
+  "mock_train_logits_max_difference": 0.0,
+  "mock_loss_absolute_difference": 0.0,
+  "mock_gradients_exact_equality": true,
+  "limitation": "Same-environment check of supplied ZIP; does not establish old run Git identity or cross-hardware trajectories",
+  "passed": true
+}
