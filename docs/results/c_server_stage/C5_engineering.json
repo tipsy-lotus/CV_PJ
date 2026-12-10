@@ -1,0 +1,15 @@
+{
+  "purpose": "C5 real-data engineering check only; two batches; no checkpoint or validation score",
+  "batches": 2,
+  "batch_size": 8,
+  "size": 512,
+  "crop_min_scale": 0.5,
+  "amp": true,
+  "mean_training_loss": 2.5841498374938965,
+  "peak_allocated_mib": 2115.50732421875,
+  "seconds": 1.9085392500055605,
+  "gpu": "AMD Radeon RX 7800 XT",
+  "labels_valid": true,
+  "sampling": "uniform image shuffle; no image reweighting",
+  "passed": true
+}
