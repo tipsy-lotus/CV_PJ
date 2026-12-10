@@ -6,7 +6,9 @@ import sys
 import pytest
 import yaml
 
-from scripts.upload_finished_submission import ready_csv, submission_identity, validate_research_config
+from scripts.upload_finished_submission import (
+    ready_csv, submission_identity, validate_research_config, verified_pre_submission_recovery,
+)
 from scripts.upload_finished_submission import main as uploader_main
 from scripts.watch_submission import digest
 
@@ -195,3 +197,43 @@ def test_research_phase_rejects_out_of_scope_configuration(problem):
 def test_submission_prefix_cannot_escape_run_folder():
     with pytest.raises(ValueError):
         submission_identity(dict(submission_prefix='../outside'))
+
+
+def recovery_fixture(tmp_path):
+    folder, auth, sha = server_fixture(tmp_path)
+    size = (folder / 'submission.csv').stat().st_size
+    ledger = dict(upload_attempts=1, csv_sha256=sha, state='manual_review_required')
+    proof = dict(run=folder.name, csv_sha256=sha, csv_bytes=size,
+                 observed_csv_positions=[0], process_rchar=0, official_kaggle_version='2.2.5',
+                 original_cli_stopped_before_csv_read=True, original_uploader_exited=True,
+                 kaggle_history_verified_empty_after_stop=True, ipv4_transport_preflight_passed=True,
+                 original_cli_pid=999999998, original_uploader_pid=999999999, original_ledger=ledger)
+    path = folder / 'pre_submission_transport_proof.json'
+    path.write_text(json.dumps(proof))
+    auth.update(transport_recovery_proof=path.name, transport_recovery_proof_sha256=digest(path))
+    return folder, auth, ledger, sha, size, proof
+
+
+def test_proven_zero_byte_pre_submission_abort_has_one_recovery(tmp_path):
+    folder, auth, ledger, sha, size, _ = recovery_fixture(tmp_path)
+    assert verified_pre_submission_recovery(folder, auth, ledger, sha, size)
+    ledger['upload_attempts'] = 2
+    assert not verified_pre_submission_recovery(folder, auth, ledger, sha, size)
+
+
+@pytest.mark.parametrize('problem', ['no_history_proof', 'file_already_read', 'hash_tampered', 'unknown_pid_state'])
+def test_ambiguous_or_unverified_upload_never_gets_transport_recovery(tmp_path, problem):
+    folder, auth, ledger, sha, size, proof = recovery_fixture(tmp_path)
+    path = folder / auth['transport_recovery_proof']
+    if problem == 'no_history_proof':
+        proof['kaggle_history_verified_empty_after_stop'] = False
+    elif problem == 'file_already_read':
+        proof['observed_csv_positions'] = [100]
+    elif problem == 'unknown_pid_state':
+        proof['original_uploader_exited'] = False
+    else:
+        auth['transport_recovery_proof_sha256'] = '0' * 64
+    path.write_text(json.dumps(proof))
+    if problem != 'hash_tampered':
+        auth['transport_recovery_proof_sha256'] = digest(path)
+    assert not verified_pre_submission_recovery(folder, auth, ledger, sha, size)

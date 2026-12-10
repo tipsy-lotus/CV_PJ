@@ -50,6 +50,37 @@ def validate_research_config(config):
         raise ValueError('Baseline repetition is outside this phase authorization')
 
 
+def verified_pre_submission_recovery(folder, authorization, ledger, sha, size):
+    """Only recover a proven zero-byte transport abort, never an unknown POST."""
+    if (authorization.get('execution_location') != 'server'
+            or ledger.get('upload_attempts') != 1 or ledger.get('transport_recoveries_used', 0)
+            or ledger.get('submission_ref') or ledger.get('csv_sha256') != sha):
+        return False
+    filename = authorization.get('transport_recovery_proof')
+    if filename != 'pre_submission_transport_proof.json':
+        return False
+    path = folder / filename
+    if not path.is_file() or digest(path) != authorization.get('transport_recovery_proof_sha256'):
+        return False
+    proof = json.loads(path.read_text())
+    if (proof.get('run') != folder.name or proof.get('csv_sha256') != sha
+            or proof.get('csv_bytes') != size or proof.get('observed_csv_positions') != [0]
+            or not 0 <= proof.get('process_rchar', size) < size
+            or proof.get('official_kaggle_version') != '2.2.5'
+            or proof.get('original_cli_stopped_before_csv_read') is not True
+            or proof.get('original_uploader_exited') is not True
+            or proof.get('kaggle_history_verified_empty_after_stop') is not True
+            or proof.get('ipv4_transport_preflight_passed') is not True):
+        return False
+    for name in ('original_cli_pid', 'original_uploader_pid'):
+        pid = proof.get(name)
+        if type(pid) is not int or pid < 1 or (Path('/proc') / str(pid)).exists():
+            return False
+    original = proof.get('original_ledger', {})
+    return (original.get('upload_attempts') == 1 and not original.get('submission_ref')
+            and original.get('csv_sha256') == sha)
+
+
 def ready_csv(folder, authorization):
     if not authorization.get('user_authorized') or authorization.get('max_new_submissions') != 1:
         raise ValueError('A single explicit upload authorization is required')
@@ -165,7 +196,8 @@ def main():
                 or auth.get('execution_location') != initial.get('execution_location')
                 or auth.get('config_sha256') != initial.get('config_sha256')
                 or auth.get('research_method') != initial.get('research_method')
-                or auth.get('submission_prefix') != initial.get('submission_prefix')):
+                or auth.get('submission_prefix') != initial.get('submission_prefix')
+                or auth.get('transport_recovery_proof_sha256') != initial.get('transport_recovery_proof_sha256')):
             raise ValueError('Upload authorization was revoked or changed')
         return auth
 
@@ -223,12 +255,16 @@ def main():
         if matches:
             ref = int(matches[0]['ref'])
             state('submitted', submission_ref=ref, recovered_existing_submission=True)
-        elif ledger.get('upload_attempts', 0):
+        elif ledger.get('upload_attempts', 0) and not verified_pre_submission_recovery(
+                folder, auth, ledger, sha, source.stat().st_size):
             state('manual_review_required', reason='A previous upload may have reached Kaggle; no automatic re-upload.')
             return
         else:
-            state('upload_started', upload_attempts=1, csv_sha256=sha, marker=marker,
-                  competition=auth['competition'], upload_file=str(staged))
+            recovering = bool(ledger.get('upload_attempts', 0))
+            state('upload_started', upload_attempts=ledger.get('upload_attempts', 0) + 1,
+                  transport_recoveries_used=1 if recovering else 0,
+                  recovery_proof_sha256=auth.get('transport_recovery_proof_sha256') if recovering else None,
+                  csv_sha256=sha, marker=marker, competition=auth['competition'], upload_file=str(staged))
             # Mark the intent durably before the single non-idempotent request.
             response = cli(['competitions', 'submit', auth['competition'], '-f', str(staged), '-m', message], timeout=1800)
             (folder / 'kaggle_submit_receipt.txt').write_text(
