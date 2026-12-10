@@ -1,0 +1,145 @@
+{
+  "validation_count": 6020,
+  "checkpoint": "outputs\\baseline_reference_20261210\\compatible_checkpoint.pth",
+  "clean": {
+    "miou": 0.9262144334024753,
+    "mean_dice": 0.9613308195602417,
+    "pixel_accuracy": 0.9519894298127528,
+    "class_iou": {
+      "other": 0.8959297272246869,
+      "buildings": 0.9488730094068659,
+      "water": 0.9732895098560769,
+      "trees": 0.8867654871222718
+    },
+    "class_dice": {
+      "other": 0.9451085811457506,
+      "buildings": 0.9737658686090099,
+      "water": 0.9864639780374288,
+      "trees": 0.9399848504487776
+    },
+    "boundary_f1": 0.9375338561437817,
+    "class_boundary_f1": {
+      "other": 0.9192400721218273,
+      "buildings": 0.9664240992279481,
+      "water": 0.9817969743095211,
+      "trees": 0.8826742789158302
+    },
+    "region_metrics": {
+      "buildings": {
+        "micro": {
+          "predicted": 62575,
+          "truth": 225269,
+          "matched_pred": 4357,
+          "matched_truth": 3876,
+          "precision": 0.06962844586496204,
+          "recall": 0.0172060958232158,
+          "f1": 0.027593482692089527
+        },
+        "small": {
+          "predicted": 64751,
+          "truth": 63488,
+          "matched_pred": 53363,
+          "matched_truth": 52904,
+          "precision": 0.8241262683201804,
+          "recall": 0.8332913306451613,
+          "f1": 0.8286834593488768
+        },
+        "medium": {
+          "predicted": 124834,
+          "truth": 127304,
+          "matched_pred": 121773,
+          "matched_truth": 122431,
+          "precision": 0.9754794366919268,
+          "recall": 0.9617215484195312,
+          "f1": 0.9685516386961732
+        },
+        "large": {
+          "predicted": 60492,
+          "truth": 62084,
+          "matched_pred": 58810,
+          "matched_truth": 59092,
+          "precision": 0.9721946703696357,
+          "recall": 0.9518072289156626,
+          "f1": 0.9618929331772824
+        }
+      },
+      "water": {
+        "micro": {
+          "predicted": 897,
+          "truth": 10530,
+          "matched_pred": 116,
+          "matched_truth": 116,
+          "precision": 0.12931995540691194,
+          "recall": 0.011016144349477683,
+          "f1": 0.020302791633849657
+        },
+        "small": {
+          "predicted": 1264,
+          "truth": 1432,
+          "matched_pred": 1146,
+          "matched_truth": 1146,
+          "precision": 0.9066455696202531,
+          "recall": 0.8002793296089385,
+          "f1": 0.8501483679525222
+        },
+        "medium": {
+          "predicted": 2950,
+          "truth": 2953,
+          "matched_pred": 2946,
+          "matched_truth": 2948,
+          "precision": 0.9986440677966102,
+          "recall": 0.998306806637318,
+          "f1": 0.9984754087372726
+        },
+        "large": {
+          "predicted": 1402,
+          "truth": 1399,
+          "matched_pred": 1399,
+          "matched_truth": 1397,
+          "precision": 0.9978601997146933,
+          "recall": 0.9985704074338814,
+          "f1": 0.9982151772500858
+        }
+      },
+      "trees": {
+        "micro": {
+          "predicted": 51992,
+          "truth": 138639,
+          "matched_pred": 2644,
+          "matched_truth": 2588,
+          "precision": 0.05085397753500539,
+          "recall": 0.018667186001053094,
+          "f1": 0.027309688424502508
+        },
+        "small": {
+          "predicted": 47086,
+          "truth": 51760,
+          "matched_pred": 37963,
+          "matched_truth": 38654,
+          "precision": 0.8062481416981693,
+          "recall": 0.7467928902627512,
+          "f1": 0.7753824498088326
+        },
+        "medium": {
+          "predicted": 101559,
+          "truth": 104155,
+          "matched_pred": 98830,
+          "matched_truth": 100511,
+          "precision": 0.9731289201350939,
+          "recall": 0.9650136815323316,
+          "f1": 0.9690543110886023
+        },
+        "large": {
+          "predicted": 54853,
+          "truth": 52542,
+          "matched_pred": 54139,
+          "matched_truth": 51823,
+          "precision": 0.9869833919749148,
+          "recall": 0.9863157093372921,
+          "f1": 0.9866494376980364
+        }
+      }
+    },
+    "small_region_f1": 0.8180714257034106
+  }
+}

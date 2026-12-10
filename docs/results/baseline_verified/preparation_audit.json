@@ -1,0 +1,79 @@
+{
+  "source": "..\\best_checkpoint.pth",
+  "source_sha256": "915ef5f0c856775e2a98febe30290bdb063816190bc2ab1a108c1e144ff7339f",
+  "epoch": 40,
+  "model": {
+    "name": "unet",
+    "encoder": "resnet34"
+  },
+  "source_config": {
+    "experiment": {
+      "seed": 42,
+      "name": "E01_unet"
+    },
+    "data": {
+      "root": "data/syntheworld",
+      "size": 512,
+      "crop_min_scale": 0.8,
+      "train_count": 24080,
+      "val_count": 6020,
+      "manifest_sha256": "15ea8103792d9399242d8c1434c85a46e92aeb342fc4696aeee127853a8926d7"
+    },
+    "training": {
+      "epochs": 40,
+      "batch_size": 8,
+      "workers": 4,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.0001,
+      "warmup_epochs": 3,
+      "amp": true
+    },
+    "loss": {
+      "ce_weight": 1.0,
+      "dice_weight": 1.0,
+      "aux_weight": 0.4
+    },
+    "evaluation": {
+      "boundary_radius": 2,
+      "perturbation_seed": 42
+    },
+    "model": {
+      "name": "unet",
+      "encoder": "resnet34"
+    }
+  },
+  "added_modules": {
+    "color_jitter": false,
+    "mixstyle": false,
+    "boundary_head": false,
+    "weighted_ce": false,
+    "class_aware_sampling": false,
+    "fourier_style_mix": false,
+    "adaptive_style": false,
+    "boundary_guided_skip": false,
+    "scale_aware_sampling": false,
+    "csas": false
+  },
+  "added_evaluation": {
+    "region_thresholds": [
+      null,
+      [
+        0.002178192138671875,
+        0.0065765380859375
+      ],
+      [
+        0.009402275085449219,
+        0.021209716796875
+      ],
+      [
+        0.001338958740234375,
+        0.00972747802734375
+      ]
+    ],
+    "region_min_area": 6.103515625e-05
+  },
+  "model_state_tensors_equal": true,
+  "cpu_fp32_forward_exact_match": true,
+  "original_file_unchanged": true,
+  "note": "Metadata compatibility and common region diagnostics only; no training or weight update"
+}

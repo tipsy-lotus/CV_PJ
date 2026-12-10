@@ -4,6 +4,8 @@
 
 补充结论：用户更正 Baseline 截图后，C3 的实际提交低于统一 U-Net Baseline，应保留为负结果，不默认推进 C3 组合实验。合成初筛的推荐已被这项真实域负结果更新；先核对 Baseline 权重及推理流程，不能再用“架构不同”解释差距。
 
+后续资产核验已完成：原 E01_unet 权重重评 Dice=0.96133082，原提交与重建预测像素一致率 99.9837%；C3 与原提交有约 22.50% 像素类别变化。兼容副本权重及 CPU 前向逐值不变，未重新训练。最新对照证据与结论见 [Baseline/C3 核验报告](baseline_c3_audit.md)，下文“待取得权重/待核对推理”的步骤状态由该报告更新。
+
 ## 研究设置与证据边界
 
 统一模型为随机初始化的 ResNet34-U-Net，24,436,804 个参数，复用公共 Dataset、训练和评价实现。Other/Buildings/Water/Trees 为 0/1/2/3，ignore_index=255；C 实验中 A/B 全部关闭。模型构造明确使用 `encoder_weights=None`。全部候选使用 seed 42、512×512、batch 8、AMP、AdamW、学习率 3e-4、weight decay 1e-4、workers 0。训练/验证分别为 24,080/6,020 张；验证不采样。短实验各五轮、warmup 1；正式实验四十轮、warmup 3，从新的随机初始化开始。

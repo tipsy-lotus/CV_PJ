@@ -10,6 +10,8 @@ C 方向的新实验与本历史记录分开登记，入口为 [C 阶段报告](
 
 本次 C3 为 Private=0.49337、Public=0.43494，差值分别为 -0.08623/-0.08111。截图来源与更正记录见 `kaggle_comparison.json`。历史 CSV 与截图提交的 checkpoint 对应关系仍未直接核验，不回填未知元数据。
 
+权重与原提交后续核验已完成：用户提供 E01_unet 第 40 轮 checkpoint 与原 submission.csv，配置/清单哈希已读取；重评 Dice 0.96133082 与历史值高度一致，重建测试预测与原提交有 99.9837% 像素一致。上述“未直接核验”是此前状态，当前证据见 [Baseline/C3 资产核验](../baseline_c3_audit.md) 与 `baseline_verified/`。原始配置明确可读，不再以“完整配置缺失”解释 C3 退步。
+
 原文件 SHA-256：`5f8b7a736cdaf6ba2af2657435734fc81ce75f8cf3ea32310c167523668cdcc1`。
 
 共 40 轮，epoch 连续且无重复，字段均为有限数值。按 CSV 的 mean_dice 选择最佳轮：40。

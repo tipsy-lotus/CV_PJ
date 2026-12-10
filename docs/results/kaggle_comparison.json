@@ -6,7 +6,9 @@
     "description": "User-corrected unified ResNet34-U-Net baseline; earlier DeepLabV3+ screenshot was sent in error",
     "private_score": 0.57960,
     "public_score": 0.51605,
-    "architecture_evidence": "User identifies the replacement screenshot as the project baseline; original shared defaults alone do not select architecture"
+    "architecture_evidence": "User-provided checkpoint config confirms E01_unet, ResNet34-U-Net, epoch 40; see baseline_verified/preparation_audit.json",
+    "checkpoint_sha256": "915ef5f0c856775e2a98febe30290bdb063816190bc2ab1a108c1e144ff7339f",
+    "submission_sha256": "c9f94b1166e6311e1aee714abdbf8f9894e14eba7ee6962ebefdd8e437cfdc37"
   },
   "current": {
     "filename": "C3_scale_epoch40_submission.csv",
@@ -25,5 +27,5 @@
     "private_score": 0.55261,
     "public_score": 0.50661
   },
-  "interpretation": "C3 run is worse than the user-confirmed U-Net baseline on both splits. Architecture mismatch is not an explanation for this corrected baseline comparison; checkpoint and inference provenance still require a matched audit."
+  "interpretation": "C3 run is worse on both splits. E01 checkpoint and original CSV are now audited; rebuilt baseline predictions agree on 99.9837% of pixels. Architecture mismatch and gross CSV-format changes are not supported explanations; sampler causality remains confounded by workers/random trajectory."
 }

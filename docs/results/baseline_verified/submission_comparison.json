@@ -1,0 +1,19 @@
+{
+  "original_submission_sha256": "c9f94b1166e6311e1aee714abdbf8f9894e14eba7ee6962ebefdd8e437cfdc37",
+  "rebuilt_submission_sha256": "118d2afd1fec931704d58df632278354ae18f1535539d42c38ebb8b0270e0a46",
+  "rows": 3784,
+  "different_rows": 2270,
+  "first_different_ids": [
+    "0023_0",
+    "0023_3",
+    "0024_0",
+    "0024_3",
+    "0029_0",
+    "0029_3",
+    "0034_0",
+    "0034_3",
+    "0035_0",
+    "0035_3"
+  ],
+  "all_rle_rows_identical": false
+}
