@@ -6,7 +6,7 @@ import sys
 import pytest
 import yaml
 
-from scripts.upload_finished_submission import ready_csv
+from scripts.upload_finished_submission import ready_csv, submission_identity, validate_research_config
 from scripts.upload_finished_submission import main as uploader_main
 from scripts.watch_submission import digest
 
@@ -141,3 +141,57 @@ def test_server_ready_checks_authorized_config_and_all_artifacts(tmp_path, probl
         path.write_text(json.dumps(manifest))
     with pytest.raises(ValueError):
         ready_csv(folder, auth)
+
+
+def research_config():
+    return dict(modules={key: False for key in (
+        'weighted_ce', 'class_aware_sampling', 'scale_aware_sampling', 'csas',
+        'color_jitter', 'mixstyle', 'fourier_style_mix', 'adaptive_style',
+        'boundary_head', 'boundary_guided_skip')},
+        training=dict(batch_size=8, workers=4, amp=True, warmup_epochs=3,
+                      learning_rate=.0003, weight_decay=.0001),
+        data=dict(size=512, crop_min_scale=.5))
+
+
+def test_only_scale_change_can_be_authorized_without_weighted_ce():
+    validate_research_config(research_config())
+    assert submission_identity(dict(research_method='C scale range', submission_prefix='C_scale')) == ('C scale range', 'C_scale')
+
+
+def test_server_exact_config_authorization_accepts_a_new_c_method(tmp_path):
+    folder, auth, sha = server_fixture(tmp_path)
+    config = research_config()
+    config.update(model=dict(name='unet', encoder='resnet34'), experiment=dict(seed=42))
+    config['training']['epochs'] = 40
+    path = folder / 'config.yaml'
+    path.write_text(yaml.safe_dump(config))
+    manifest_path = folder / 'submission_ready.json'
+    manifest = json.loads(manifest_path.read_text())
+    for item in manifest['artifacts']:
+        if item['path'].endswith('/config.yaml'):
+            item.update(sha256=digest(path), bytes=path.stat().st_size)
+    manifest_path.write_text(json.dumps(manifest))
+    auth.update(config_sha256=digest(path), research_method='C scale range', submission_prefix='C_scale')
+    assert ready_csv(folder, auth)[1] == sha
+
+
+@pytest.mark.parametrize('problem', ['A_module', 'B_module', 'baseline', 'batch_change', 'invalid_scale'])
+def test_research_phase_rejects_out_of_scope_configuration(problem):
+    config = research_config()
+    if problem == 'A_module':
+        config['modules']['mixstyle'] = True
+    elif problem == 'B_module':
+        config['modules']['boundary_head'] = True
+    elif problem == 'baseline':
+        config['data']['crop_min_scale'] = .8
+    elif problem == 'batch_change':
+        config['training']['batch_size'] = 16
+    else:
+        config['data']['crop_min_scale'] = float('nan')
+    with pytest.raises(ValueError):
+        validate_research_config(config)
+
+
+def test_submission_prefix_cannot_escape_run_folder():
+    with pytest.raises(ValueError):
+        submission_identity(dict(submission_prefix='../outside'))

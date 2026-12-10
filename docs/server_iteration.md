@@ -19,7 +19,7 @@
 
 ## 部署与记录
 
-`scripts/upload_finished_submission.py` 保留原本下载后提交模式，同时支持授权文件 `execution_location: server`。服务器直接读取同一运行的 `submission_ready.json`，验证全部 artifact 的路径、大小和 SHA，并校验已授权配置 SHA，然后复用一次 POST 和只读评分轮询逻辑。目前配置验证仍专用于 C1b，其他候选必须先明确配置、更新验证和测试后才能登记授权，不能直接复用 C1b 身份。
+`scripts/upload_finished_submission.py` 保留原本下载后提交模式，同时支持授权文件 `execution_location: server`。服务器直接读取同一运行的 `submission_ready.json`，验证全部 artifact 的路径、大小和 SHA，并校验已授权配置 SHA，然后复用一次 POST 和只读评分轮询逻辑。当前运行的 C1b 继续使用原部署版本；后续候选使用新配置授权，必须显式提供 `research_method`、`submission_prefix` 和完整配置 SHA。通用路径强制 C-only、固定模型/训练公共设置，拒绝重跑未加 C 因素的 Baseline。提交文件按方法前缀命名，不冒用 C1b 身份。新增路径及原 C1b 兼容模式共 40 项针对性测试通过；尚未发生新的真实提交。
 
 实际地址、私有授权、四轮预算、凭据和后台 PID 均存于忽略目录 `logs/automation/`，不写入公共配置。凭据经 SSH 加密传输，目录 0700、文件 0600。CLI 使用隔离环境，提交代码副本部署在忽略目录，不切换正在训练的仓库 HEAD。
 
@@ -36,6 +36,8 @@ python -m scripts.sync_remote_score --host user@server --remote-run /home/user/w
 ## AI 研究代理状态
 
 接管时服务器有 tmux，但没有 codex、node、npm，也没有 Codex 登录文件。后续已从 OpenAI 官方发布包安装 Codex CLI 0.175.0 到服务器用户目录，下载与迁移后均验证官方 SHA-256；没有修改 ROCm 环境或启用付费 API。`codex login status` 实际返回 `Not logged in`。当前训练、预测和上传已经独立部署；“读取结果后自主改代码”的代理仍缺少本人登录，不能将 shell watcher 或 tmux 描述成已运行的研究代理。已通知用户在服务器执行 `~/.local/bin/codex login --device-auth` 并本人完成浏览器登录，不收集密码、验证码或令牌。认证完成后仍需按四轮预算交接，防止本地和服务器同时启动下一轮。
+
+后续本人登录返回 403。一次无凭据、无效 client ID 的官方认证端点诊断返回 JSON 403，并明确包含地区不受支持错误；未创建实际设备登录码。当前未认证原因已登记为网络访问条件受限，需要用户解决服务器访问条件。未启动研究代理，也不重复申请设备码；本机研究控制及服务器 GPU 训练/预测/Kaggle 上传不依赖该认证。
 
 后续候选在 C1b 完成后依据训练/验证诊断及其一次探索性提交确定；当前不预先宣称某模块有效，不直接重复已在真实域退步的 C3 组合。
 

@@ -1,7 +1,8 @@
-"""One explicitly authorized Kaggle upload after a verified remote-run download."""
+"""One authorized Kaggle upload after verified artifacts; never blindly retry POST."""
 import argparse
 import csv
 import json
+import math
 import os
 from pathlib import Path, PurePosixPath
 import re
@@ -12,6 +13,41 @@ from datetime import datetime, timezone
 
 import yaml
 from scripts.watch_submission import atomic_json, digest
+
+
+def submission_identity(authorization):
+    if 'research_method' in authorization and 'submission_prefix' not in authorization:
+        raise ValueError('Research methods require an explicit submission filename prefix')
+    method = authorization.get('research_method', 'C1b mild weighted CE')
+    prefix = authorization.get('submission_prefix', 'C1b_mild_ce')
+    if (not isinstance(method, str) or not method.strip() or len(method) > 80
+            or any(ord(char) < 32 for char in method)
+            or not isinstance(prefix, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', prefix)):
+        raise ValueError('Invalid research submission identity')
+    return method, prefix
+
+
+def validate_research_config(config):
+    """Exact config hash is required separately; also enforce the C-only phase."""
+    allowed = {'weighted_ce', 'class_aware_sampling', 'scale_aware_sampling', 'csas'}
+    forbidden = {'color_jitter', 'mixstyle', 'fourier_style_mix', 'adaptive_style',
+                 'boundary_head', 'boundary_guided_skip'}
+    modules = config['modules']
+    if set(modules) != allowed | forbidden or any(type(v) is not bool for v in modules.values()):
+        raise ValueError('Expected complete boolean C-only module configuration')
+    if any(modules[name] for name in forbidden):
+        raise ValueError('A/B modules are outside this phase authorization')
+    training, data = config['training'], config['data']
+    if (training.get('batch_size') != 8 or training.get('workers') != 4
+            or training.get('amp') is not True or training.get('warmup_epochs') != 3
+            or training.get('learning_rate') != .0003 or training.get('weight_decay') != .0001
+            or data.get('size') != 512):
+        raise ValueError('Shared phase training settings changed')
+    scale = data.get('crop_min_scale', .8)
+    if not isinstance(scale, (int, float)) or not math.isfinite(scale) or not 0 < scale <= 1:
+        raise ValueError('Invalid crop scale')
+    if not any(modules[name] for name in allowed) and scale == .8:
+        raise ValueError('Baseline repetition is outside this phase authorization')
 
 
 def ready_csv(folder, authorization):
@@ -58,9 +94,13 @@ def ready_csv(folder, authorization):
     if server and digest(folder / 'config.yaml') != authorization.get('config_sha256'):
         raise ValueError('Server configuration was not authorized')
     if (config['model'] != {'name': 'unet', 'encoder': 'resnet34'}
-            or config['training']['epochs'] != 40 or config['experiment']['seed'] != 42
-            or not config['modules']['weighted_ce'] or sum(config['modules'].values()) != 1):
+            or config['training']['epochs'] != 40 or config['experiment']['seed'] != 42):
         raise ValueError('Unexpected experiment configuration')
+    if server and authorization.get('research_method'):
+        submission_identity(authorization)
+        validate_research_config(config)
+    elif not config['modules']['weighted_ce'] or sum(config['modules'].values()) != 1:
+        raise ValueError('Legacy single-run authorization is restricted to C1b')
     best_epoch = int(validation['best_epoch'])
     if not 1 <= best_epoch <= 40:
         raise ValueError('Invalid selected epoch')
@@ -123,7 +163,9 @@ def main():
                 or auth.get('competition') != initial['competition']
                 or auth.get('allowed_run') != initial['allowed_run']
                 or auth.get('execution_location') != initial.get('execution_location')
-                or auth.get('config_sha256') != initial.get('config_sha256')):
+                or auth.get('config_sha256') != initial.get('config_sha256')
+                or auth.get('research_method') != initial.get('research_method')
+                or auth.get('submission_prefix') != initial.get('submission_prefix')):
             raise ValueError('Upload authorization was revoked or changed')
         return auth
 
@@ -169,8 +211,9 @@ def main():
         auth = authorization()
         source, sha, epoch = ready_csv(folder, auth)
         marker = f"CV_PJ|{folder.name}|sha={sha[:16]}"
-        message = f"C1b mild weighted CE; seed42; best epoch {epoch}; {marker}"
-        staged = folder / f'C1b_mild_ce_epoch{epoch}_seed42_submission.csv'
+        method, prefix = submission_identity(auth)
+        message = f"{method}; seed42; best epoch {epoch}; {marker}"
+        staged = folder / f'{prefix}_epoch{epoch}_seed42_submission.csv'
         if not staged.exists() or digest(staged) != sha:
             shutil.copyfile(source, staged)
         if digest(staged) != sha:
