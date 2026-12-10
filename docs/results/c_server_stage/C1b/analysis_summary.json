@@ -1,0 +1,125 @@
+{
+  "record_type": "new_40_epoch_formal_run",
+  "phase_round_index": 1,
+  "phase_max_rounds": 4,
+  "model": "random-initialized ResNet34-U-Net",
+  "ignore_index": 255,
+  "class_order": [
+    "other",
+    "buildings",
+    "water",
+    "trees"
+  ],
+  "data_manifest_sha256": "15ea8103792d9399242d8c1434c85a46e92aeb342fc4696aeee127853a8926d7",
+  "baseline_reference": "docs/results/baseline_verified/evaluation_verified.json; existing weights re-evaluated without training",
+  "validation_comparison": {
+    "mean_dice": {
+      "baseline": 0.9613308195602417,
+      "C1b": 0.9611479015218557,
+      "delta": -0.00018291803838599296
+    },
+    "miou": {
+      "baseline": 0.9262144334024753,
+      "C1b": 0.9258917861563525,
+      "delta": -0.00032264724612285356
+    },
+    "small_region_f1": {
+      "baseline": 0.8180714257034106,
+      "C1b": 0.8211370064435028,
+      "delta": 0.003065580740092222
+    },
+    "boundary_f1": {
+      "baseline": 0.9375338561437817,
+      "C1b": 0.9337144158536089,
+      "delta": -0.003819440290172782
+    }
+  },
+  "class_dice_comparison": {
+    "other": {
+      "baseline": 0.9451085811457506,
+      "C1b": 0.9445692853855902,
+      "delta": -0.0005392957601604298
+    },
+    "buildings": {
+      "baseline": 0.9737658686090099,
+      "C1b": 0.9737422745031923,
+      "delta": -2.3594105817648092e-05
+    },
+    "water": {
+      "baseline": 0.9864639780374288,
+      "C1b": 0.9866029676509539,
+      "delta": 0.00013898961352509787
+    },
+    "trees": {
+      "baseline": 0.9399848504487776,
+      "C1b": 0.9396770785476863,
+      "delta": -0.0003077719010912139
+    }
+  },
+  "resources": {
+    "training_seconds": 23383.191878720987,
+    "training_hours": 6.495331077422496,
+    "peak_allocated_mib": 2115.5078125
+  },
+  "late_schedule_dice_gain_epoch36_to40": 0.00013858952972778393,
+  "failure_analysis": {
+    "samples": 32,
+    "selection": "fixed seed42 validation subset; cases selected within this subset",
+    "cases": {
+      "buildings_small": {
+        "id": "512-3/0000003100-1",
+        "score": 0.28571428571428575,
+        "counts": {
+          "predicted": 8,
+          "truth": 6,
+          "matched_pred": 2,
+          "matched_truth": 2,
+          "precision": 0.25,
+          "recall": 0.3333333333333333,
+          "f1": 0.28571428571428575
+        }
+      },
+      "water_small": {
+        "id": "512-1/0000004103-1",
+        "score": 0.0,
+        "counts": {
+          "predicted": 1,
+          "truth": 0,
+          "matched_pred": 0,
+          "matched_truth": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        }
+      },
+      "trees_small": {
+        "id": "512-2/0000020039-1",
+        "score": 0.0,
+        "counts": {
+          "predicted": 2,
+          "truth": 1,
+          "matched_pred": 0,
+          "matched_truth": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    }
+  },
+  "kaggle": {
+    "submission_ref": 59664191,
+    "state": "complete",
+    "private_score": 0.48999,
+    "public_score": 0.44124,
+    "csv_sha256": "40c8bd8f95ada9448addb64355d76a045ba9781224d181f6ccca623ba6ca4c6b",
+    "delta_private_vs_baseline": -0.08961000000000002,
+    "delta_public_vs_baseline": -0.07480999999999999
+  },
+  "limitations": [
+    "single seed; baseline NVIDIA/CUDA vs new AMD/ROCm environment",
+    "synthetic validation does not establish real-domain improvement",
+    "training-statistics fingerprint is archived provenance, not a fresh full-label fingerprint verification for this run"
+  ],
+  "decision": "negative real-domain result; do not retain mild weighted CE by default; audit baseline training parity before next method"
+}

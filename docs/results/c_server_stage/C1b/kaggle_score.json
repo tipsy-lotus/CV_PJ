@@ -1,0 +1,9 @@
+{
+  "ref": 59664191,
+  "fileName": "C1b_mild_ce_epoch40_seed42_submission.csv",
+  "date": "2026-12-10T17:22:13.870000",
+  "description": "C1b mild weighted CE; seed42; best epoch 40; CV_PJ|C1b_mild_ce_rocm_seed42_20261210_183107|sha=40c8bd8f95ada944",
+  "status": "SubmissionStatus.COMPLETE",
+  "publicScore": "0.44124",
+  "privateScore": "0.48999"
+}

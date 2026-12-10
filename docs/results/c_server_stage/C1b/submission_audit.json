@@ -1,0 +1,10 @@
+{
+  "submission_ref": 59664191,
+  "matching_experiment_submissions": 1,
+  "csv_sha256": "40c8bd8f95ada9448addb64355d76a045ba9781224d181f6ccca623ba6ca4c6b",
+  "verified_utc": "2026-12-10T17:28:24.553589+00:00",
+  "transport_attempts": 2,
+  "aborted_server_transport_bytes": 0,
+  "actual_competition_submissions": 1,
+  "successful_execution_location": "local fallback after server queue revocation"
+}
