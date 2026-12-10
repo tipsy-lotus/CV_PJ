@@ -237,3 +237,25 @@ def test_ambiguous_or_unverified_upload_never_gets_transport_recovery(tmp_path, 
     if problem != 'hash_tampered':
         auth['transport_recovery_proof_sha256'] = digest(path)
     assert not verified_pre_submission_recovery(folder, auth, ledger, sha, size)
+
+
+@pytest.mark.parametrize('remote_state,expected', [
+    (dict(revoked=True, original_processes_absent=True), True),
+    (dict(revoked=False, original_processes_absent=True), False),
+    (dict(revoked=True, original_processes_absent=False), False),
+])
+def test_cross_host_recovery_checks_live_remote_revocation(tmp_path, monkeypatch, remote_state, expected):
+    folder, auth, ledger, sha, size, proof = recovery_fixture(tmp_path)
+    auth.update(execution_location='download', recovery_from_remote_server=True,
+                recovery_remote_host='unit-test-host', recovery_remote_authorization='/repo/logs/auth.json')
+    proof['original_upload_queue_revoked'] = True
+    path = folder / auth['transport_recovery_proof'];path.write_text(json.dumps(proof))
+    auth['transport_recovery_proof_sha256'] = digest(path)
+
+    def read_only_ssh(command, **kwargs):
+        assert command[0] == 'ssh' and command[-2:] == ['python3', '-']
+        assert 'revoked=' in kwargs['input']
+        return subprocess.CompletedProcess(command, 0, json.dumps(remote_state), '')
+
+    monkeypatch.setattr(subprocess, 'run', read_only_ssh)
+    assert verified_pre_submission_recovery(folder, auth, ledger, sha, size) is expected

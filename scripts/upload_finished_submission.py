@@ -50,10 +50,39 @@ def validate_research_config(config):
         raise ValueError('Baseline repetition is outside this phase authorization')
 
 
+def original_recovery_queue_stopped(authorization, proof):
+    pids = [proof.get(name) for name in ('original_cli_pid', 'original_uploader_pid')]
+    if any(type(pid) is not int or pid < 1 for pid in pids):
+        return False
+    if authorization.get('execution_location') == 'server':
+        return all(not (Path('/proc') / str(pid)).exists() for pid in pids)
+    if (authorization.get('recovery_from_remote_server') is not True
+            or proof.get('original_upload_queue_revoked') is not True):
+        return False
+    host = authorization.get('recovery_remote_host', '')
+    remote_auth = PurePosixPath(authorization.get('recovery_remote_authorization', ''))
+    if not re.fullmatch(r'[A-Za-z0-9_.@-]+', host) or not remote_auth.is_absolute() or '..' in remote_auth.parts:
+        return False
+    code = (
+        'import pathlib,json\n'
+        f'auth=json.loads(pathlib.Path({str(remote_auth)!r}).read_text())\n'
+        f'absent=all(not (pathlib.Path("/proc")/str(pid)).exists() for pid in {pids!r})\n'
+        'print(json.dumps(dict(revoked=auth.get("user_authorized") is False,original_processes_absent=absent)))\n'
+    )
+    hidden = dict(creationflags=subprocess.CREATE_NO_WINDOW) if os.name == 'nt' else {}
+    try:
+        result = subprocess.run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10',
+                                 host, 'python3', '-'], input=code, capture_output=True,
+                                text=True, timeout=40, **hidden)
+        value = json.loads(result.stdout) if result.returncode == 0 else {}
+        return value.get('revoked') is True and value.get('original_processes_absent') is True
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return False
+
+
 def verified_pre_submission_recovery(folder, authorization, ledger, sha, size):
     """Only recover a proven zero-byte transport abort, never an unknown POST."""
-    if (authorization.get('execution_location') != 'server'
-            or ledger.get('upload_attempts') != 1 or ledger.get('transport_recoveries_used', 0)
+    if (ledger.get('upload_attempts') != 1 or ledger.get('transport_recoveries_used', 0)
             or ledger.get('submission_ref') or ledger.get('csv_sha256') != sha):
         return False
     filename = authorization.get('transport_recovery_proof')
@@ -72,10 +101,8 @@ def verified_pre_submission_recovery(folder, authorization, ledger, sha, size):
             or proof.get('kaggle_history_verified_empty_after_stop') is not True
             or proof.get('ipv4_transport_preflight_passed') is not True):
         return False
-    for name in ('original_cli_pid', 'original_uploader_pid'):
-        pid = proof.get(name)
-        if type(pid) is not int or pid < 1 or (Path('/proc') / str(pid)).exists():
-            return False
+    if not original_recovery_queue_stopped(authorization, proof):
+        return False
     original = proof.get('original_ledger', {})
     return (original.get('upload_attempts') == 1 and not original.get('submission_ref')
             and original.get('csv_sha256') == sha)
@@ -197,7 +224,10 @@ def main():
                 or auth.get('config_sha256') != initial.get('config_sha256')
                 or auth.get('research_method') != initial.get('research_method')
                 or auth.get('submission_prefix') != initial.get('submission_prefix')
-                or auth.get('transport_recovery_proof_sha256') != initial.get('transport_recovery_proof_sha256')):
+                or auth.get('transport_recovery_proof_sha256') != initial.get('transport_recovery_proof_sha256')
+                or any(auth.get(key) != initial.get(key) for key in (
+                    'recovery_from_remote_server', 'recovery_remote_host', 'recovery_remote_authorization',
+                    'cli_executable', 'cli_command', 'credentials_directory'))):
             raise ValueError('Upload authorization was revoked or changed')
         return auth
 
@@ -205,7 +235,16 @@ def main():
         auth = authorization()
         environment = dict(os.environ, KAGGLE_CONFIG_DIR=str(repo / auth['credentials_directory']),
                            PYTHONIOENCODING='utf-8')
-        result = subprocess.run([str(repo / auth['cli_executable']), *parts], cwd=repo,
+        command = auth.get('cli_command')
+        if command is None:
+            prefix = [str(repo / auth['cli_executable'])]
+        else:
+            if (not isinstance(command, list) or len(command) != 3
+                    or command[1:] != ['-m', 'scripts.kaggle_ipv4_cli']
+                    or not isinstance(command[0], str)):
+                raise ValueError('Only the official Kaggle IPv4 module wrapper is supported')
+            prefix = [str(repo / command[0]), *command[1:]]
+        result = subprocess.run([*prefix, *parts], cwd=repo,
                                 env=environment, capture_output=True, text=True,
                                 encoding='utf-8', errors='replace', timeout=timeout, **hidden)
         # Do not retain credentials even if a dependency accidentally prints them.
