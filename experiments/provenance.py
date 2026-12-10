@@ -30,5 +30,7 @@ def provenance():
         "git_commit": commit, "git_dirty": dirty,
         "python": platform.python_version(), "packages": packages,
         "torch": str(torch.__version__), "cuda": torch.version.cuda,
+        "hip": torch.version.hip,
+        "platform": platform.system(),
         "gpu": torch.cuda.get_device_name() if torch.cuda.is_available() else None,
     }
