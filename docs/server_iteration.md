@@ -25,7 +25,13 @@
 
 实验目录保存 `postprocess_status.json`、`submission_ready.json`、`kaggle_upload_status.json`、`kaggle_submit_receipt.txt` 和 `kaggle_score.json`；后两项只有实际发生后才存在。训练本身保留完整 best/last checkpoint、配置、环境、历史指标和日志。单实例锁与上传前持久化 ledger 共同防止重启后重复提交；未知响应要求只读核对，不自动重传。
 
-现有本地同步客户端继续下载并验证训练/预测资产。笔记本关机后客户端需要重新启动，已通过 SHA 校验的文件会跳过；提交评分文件可从对应服务器运行目录追加同步。服务器停机后不能假定任务仍在运行，须先检查真实进程，再使用原配置从完整 checkpoint 恢复。
+现有本地同步客户端继续下载并验证训练/预测资产。独立的 `scripts.sync_remote_score` 客户端通过只读 SSH 同步上传 ledger、回执和评分，验证逐文件 SHA-256 和提交 ref 一致性；没有任何上传权限或 POST 逻辑。笔记本关机后客户端需要重新启动，已通过 SHA 校验的训练资产会跳过。服务器停机后不能假定任务仍在运行，须先检查真实进程，再使用原配置从完整 checkpoint 恢复。
+
+```bash
+python -m scripts.sync_remote_score --host user@server --remote-run /home/user/workspace/CV_PJ/outputs/run --output outputs/remote_runs/run
+```
+
+只读评分回传另外四项测试通过，涵盖成功同步、错误 ref、摘要篡改和越界文件名；加上提交验证共 20 项针对性测试通过。
 
 ## AI 研究代理状态
 
