@@ -97,6 +97,20 @@ python -m experiments.train --config configs/baseline.yaml --data-root .smoke/da
 
 模拟数据指标仅检查工程流程，不能作为科研结果。真实全量训练需另行运行，仓库搭建不会自动启动耗时实验。
 
+## C 方向研究记录
+
+C1 Weighted CE、C2 类别采样、C3 尺度采样和 C4 CSAS 的独立配置位于 `configs/class_scale/`。旧的 `configs/ablations/C.yaml` 保留为类别出现频率采样兼容模板；新研究不应混用两个配置体系。方法定义见 [C 实验协议](docs/c_protocol.md)，数据诊断见 [训练数据报告](docs/c_data_diagnosis.md)，五轮筛选见 [短实验结果](docs/results/c_short/README.md)，组合接口见 [C 集成说明](docs/c_integration.md)。正式实验尚在进行，完整结果以完成后的记录为准。
+
+以下命令只汇总已有文件，不启动训练；未完成实验的最终分数标记为 pending：
+
+```bash
+python -m scripts.summarize_c --root outputs/c_stage_20261209 --output logs/c_stage_status
+# 绘图额外需要 matplotlib，仅读取缓存摘要，不扫描标签。
+python -m scripts.plot_c_diagnosis --output outputs/c_stage_20261209/data_figures
+```
+
+每项实验使用新目录；恢复现有实验使用相同配置与 `--resume`。8GB 本机已用 batch 8、AMP 通过真实批次检查，峰值 allocated 约 2.12 GiB；其他 GPU、实现或输入尺寸仍应先检查。历史 CSV 不包含完整配置，不能据此断言新方法优于或劣于历史 Baseline。
+
 ## 协作
 
 远程仓库：[tipsy-lotus/CV_PJ](https://github.com/tipsy-lotus/CV_PJ)（公开）。分支：`main`、`feature/domain-generalization`、`feature/boundary-enhancement`、`feature/class-scale`。公共 Dataset/指标/训练接口的变更必须在 PR 中明确说明。PR 模板和 CPU 测试 CI 已提供。开发规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
