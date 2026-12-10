@@ -15,7 +15,7 @@ import scipy
 from scipy.ndimage import label
 import yaml
 
-VERSION = 'crop-exposure-v1'
+VERSION = 'crop-exposure-v2'
 NAMES = ('buildings', 'water', 'trees')
 
 
@@ -57,7 +57,9 @@ def analyze_mask(mask, augment, size, thresholds, minimum):
     visible = np.bincount(np.asarray(visible_ids).ravel(), minlength=offset + 1)
     transformed = np.asarray(cropped.resize((size, size), Image.Resampling.NEAREST))
     pixels = [int((transformed == c).sum()) for c in range(4)]
-    result = dict(pixel_counts=pixels, ignored=int((transformed == 255).sum()),
+    result = dict(original_pixel_counts=[int((source == c).sum()) for c in range(4)],
+                  original_ignored=int((source == 255).sum()),
+                  pixel_counts=pixels, ignored=int((transformed == 255).sum()),
                   crop_area_fraction=cropped.width * cropped.height / source.size,
                   original_regions_by_size={}, transformed_regions_by_size={}, small_retention_counts={})
     for cls, (areas, indices) in enumerate(components, 1):
@@ -80,7 +82,12 @@ def analyze_mask(mask, augment, size, thresholds, minimum):
 
 
 def summarize(records, scales):
-    result = {}
+    original = np.asarray([row['variants'][str(scales[0])]['original_pixel_counts'] for row in records], dtype=np.int64)
+    totals = original.sum(0)
+    result = {'original': dict(pixel_counts=totals.tolist(),
+        pixel_fractions=(totals/totals.sum()).tolist() if totals.sum() else [None]*4,
+        image_presence=(original > 0).sum(0).tolist(),
+        ignored=sum(row['variants'][str(scales[0])]['original_ignored'] for row in records))}
     for scale in scales:
         values = [row['variants'][str(scale)] for row in records]
         counts = np.asarray([v['pixel_counts'] for v in values], dtype=np.int64)

@@ -28,6 +28,7 @@ def test_retention_distinguishes_full_partial_lost_and_excludes_other():
     assert counts['water']['lost'] == 1 and counts['water']['visible_after_resize'] == 0
     assert counts['trees']['partially_retained'] == 1 and counts['trees']['fully_retained'] == 0
     assert result['pixel_counts'] == [48, 8, 0, 8]
+    assert result['original_pixel_counts'] == [48, 4, 4, 8]
 
 
 def test_diagonal_pixels_are_one_semantic_region_and_ignore_is_preserved():
