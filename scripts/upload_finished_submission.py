@@ -1,0 +1,210 @@
+"""One explicitly authorized Kaggle upload after a verified remote-run download."""
+import argparse
+import csv
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import subprocess
+import time
+from datetime import datetime, timezone
+
+import yaml
+from scripts.watch_submission import atomic_json, digest
+
+
+def ready_csv(folder, authorization):
+    if not authorization.get('user_authorized') or authorization.get('max_new_submissions') != 1:
+        raise ValueError('A single explicit upload authorization is required')
+    if folder.name != authorization['allowed_run']:
+        raise ValueError('Run is outside the upload authorization')
+    sync = json.loads((folder / 'sync_status.json').read_text(encoding='utf-8'))
+    if sync.get('state') != 'completed' or not sync.get('all_sha256_verified'):
+        raise ValueError('Download is not fully verified')
+    manifest = json.loads((folder / 'download_manifest.json').read_text(encoding='utf-8'))
+    if PurePosixPath(manifest['run_dir']).name != folder.name:
+        raise ValueError('Manifest run identity mismatch')
+    validation = json.loads((folder / 'submission_validation.json').read_text(encoding='utf-8'))
+    if validation != manifest['validation']:
+        raise ValueError('Submission validation report mismatch')
+    if (validation.get('images') != 946 or validation.get('rows') != 3784
+            or not validation.get('all_rle_round_trips')):
+        raise ValueError('Expected fully validated 946-image submission')
+    path = folder / 'submission.csv'
+    actual = digest(path)
+    if actual != validation['submission_sha256']:
+        raise ValueError('CSV digest mismatch')
+    artifacts = [item for item in manifest['artifacts']
+                 if PurePosixPath(item['path']).name == 'submission.csv']
+    if len(artifacts) != 1 or artifacts[0]['sha256'] != actual:
+        raise ValueError('CSV is absent from the verified artifact list')
+    config = yaml.safe_load((folder / 'config.yaml').read_text(encoding='utf-8'))
+    if (config['model'] != {'name': 'unet', 'encoder': 'resnet34'}
+            or config['training']['epochs'] != 40 or config['experiment']['seed'] != 42
+            or not config['modules']['weighted_ce'] or sum(config['modules'].values()) != 1):
+        raise ValueError('Unexpected experiment configuration')
+    best_epoch = int(validation['best_epoch'])
+    if not 1 <= best_epoch <= 40:
+        raise ValueError('Invalid selected epoch')
+    csv.field_size_limit(20000000)
+    seen = set()
+    with path.open(encoding='utf-8', newline='') as stream:
+        reader = csv.DictReader(stream)
+        if reader.fieldnames != ['id', 'class', 'predicted']:
+            raise ValueError('Unexpected CSV header')
+        for row in reader:
+            stem, _, suffix = row['id'].rpartition('_')
+            cls = int(row['class'])
+            if not stem or cls not in range(4) or suffix != str(cls) or row['id'] in seen:
+                raise ValueError('Invalid or duplicate prediction ID')
+            seen.add(row['id'])
+    if len(seen) != 3784:
+        raise ValueError('Unexpected CSV row count')
+    return path, actual, best_epoch
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--repo', type=Path, required=True)
+    parser.add_argument('--authorization', type=Path, required=True)
+    parser.add_argument('--poll-seconds', type=int, default=60)
+    args = parser.parse_args()
+    repo = args.repo.resolve()
+    auth_path = args.authorization.resolve()
+    initial = json.loads(auth_path.read_text(encoding='utf-8'))
+    if Path(initial['allowed_run']).name != initial['allowed_run']:
+        raise ValueError('Expected a single authorized run basename')
+    folder = repo / 'outputs' / 'remote_runs' / initial['allowed_run']
+    folder.mkdir(parents=True, exist_ok=True)
+    lock = (folder / '.kaggle_upload.lock').open('a+b')
+    try:
+        if os.name == 'nt':
+            import msvcrt
+            lock.write(b'1'); lock.flush(); lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        raise SystemExit('Another uploader already owns this run')
+    ledger_path = folder / 'kaggle_upload_status.json'
+    ledger = json.loads(ledger_path.read_text(encoding='utf-8')) if ledger_path.exists() else {}
+    hidden = dict(creationflags=subprocess.CREATE_NO_WINDOW) if os.name == 'nt' else {}
+
+    def state(stage, **extra):
+        changed = stage != ledger.get('state')
+        ledger.update(state=stage, uploader_pid=os.getpid(), updated_utc=datetime.now(timezone.utc).isoformat(), **extra)
+        atomic_json(ledger_path, ledger)
+        if changed:
+            print(json.dumps(ledger), flush=True)
+
+    def authorization():
+        auth = json.loads(auth_path.read_text(encoding='utf-8'))
+        if (not auth.get('user_authorized') or auth.get('max_new_submissions') != 1
+                or auth.get('competition') != initial['competition']
+                or auth.get('allowed_run') != initial['allowed_run']):
+            raise ValueError('Upload authorization was revoked or changed')
+        return auth
+
+    def cli(parts, timeout=90):
+        auth = authorization()
+        environment = dict(os.environ, KAGGLE_CONFIG_DIR=str(repo / auth['credentials_directory']),
+                           PYTHONIOENCODING='utf-8')
+        result = subprocess.run([str(repo / auth['cli_executable']), *parts], cwd=repo,
+                                env=environment, capture_output=True, text=True,
+                                encoding='utf-8', errors='replace', timeout=timeout, **hidden)
+        # Do not retain credentials even if a dependency accidentally prints them.
+        secret = json.loads((Path(environment['KAGGLE_CONFIG_DIR']) / 'kaggle.json').read_text())
+        for value in [secret.get('key')]:
+            if value:
+                result.stdout = result.stdout.replace(value, '<redacted>')
+                result.stderr = result.stderr.replace(value, '<redacted>')
+        return result
+
+    def history():
+        for attempt in range(5):
+            try:
+                response = cli(['competitions', 'submissions', initial['competition'], '--format', 'json'])
+                if response.returncode:
+                    raise RuntimeError(response.stderr.strip()[-1500:] or 'Unable to read submission history')
+                return json.loads(response.stdout)
+            except (RuntimeError, subprocess.TimeoutExpired, json.JSONDecodeError):
+                if attempt == 4:
+                    raise
+                time.sleep(min(30, 5 * 2**attempt))
+
+    try:
+        if ledger.get('state') == 'scored':
+            return
+        while not (folder / 'download_manifest.json').exists():
+            authorization()
+            sync_path = folder / 'sync_status.json'
+            if sync_path.exists() and json.loads(sync_path.read_text()).get('state') == 'server_postprocess_failed':
+                state('needs_attention', note='Server submission generation failed; no upload attempted.')
+                return
+            state('waiting_for_validated_download')
+            time.sleep(max(10, args.poll_seconds))
+        auth = authorization()
+        source, sha, epoch = ready_csv(folder, auth)
+        marker = f"CV_PJ|{folder.name}|sha={sha[:16]}"
+        message = f"C1b mild weighted CE; seed42; best epoch {epoch}; {marker}"
+        staged = folder / f'C1b_mild_ce_epoch{epoch}_seed42_submission.csv'
+        if not staged.exists() or digest(staged) != sha:
+            shutil.copyfile(source, staged)
+        if digest(staged) != sha:
+            raise ValueError('Upload staging changed CSV bytes')
+        rows = history()
+        matches = [row for row in rows if marker in (row.get('description') or '')]
+        if matches:
+            ref = int(matches[0]['ref'])
+            state('submitted', submission_ref=ref, recovered_existing_submission=True)
+        elif ledger.get('upload_attempts', 0):
+            state('manual_review_required', reason='A previous upload may have reached Kaggle; no automatic re-upload.')
+            return
+        else:
+            state('upload_started', upload_attempts=1, csv_sha256=sha, marker=marker,
+                  competition=auth['competition'], upload_file=str(staged))
+            # Mark the intent durably before the single non-idempotent request.
+            response = cli(['competitions', 'submit', auth['competition'], '-f', str(staged), '-m', message], timeout=1800)
+            (folder / 'kaggle_submit_receipt.txt').write_text(
+                response.stdout + '\n' + response.stderr, encoding='utf-8')
+            match = re.search(r'Submission ref:\s*(\d+)', response.stdout, re.IGNORECASE)
+            if match:
+                ref = int(match.group(1))
+            else:
+                rows = history()
+                matches = [row for row in rows if marker in (row.get('description') or '')]
+                if not matches:
+                    state('manual_review_required', reason='Upload response did not identify a submission; no automatic re-upload.',
+                          cli_exit_code=response.returncode)
+                    return
+                ref = int(matches[0]['ref'])
+            state('submitted', submission_ref=ref)
+        auth = authorization()
+        auth['upload_performed'] = True
+        auth['submission_ref'] = ref
+        auth['state'] = 'submitted'
+        atomic_json(auth_path, auth)
+        for _ in range(60):
+            rows = history()
+            row = next((row for row in rows if int(row['ref']) == ref), None)
+            if row:
+                atomic_json(folder / 'kaggle_score.json', row)
+                status = str(row.get('status', '')).upper().split('.')[-1]
+                if status == 'COMPLETE':
+                    state('scored', submission_ref=ref, public_score=row.get('publicScore'), private_score=row.get('privateScore'))
+                    return
+                if status in {'ERROR', 'FAILED', 'CANCELLED', 'CANCELED'}:
+                    state('scoring_failed', submission_ref=ref, kaggle_status=status)
+                    return
+            time.sleep(max(10, args.poll_seconds))
+        state('scoring_pending', submission_ref=ref)
+    except Exception as error:
+        state('needs_attention', error_type=type(error).__name__,
+              note='Stopped without automatic submission retry; inspect local receipt or read-only Kaggle status.')
+        raise
+
+
+if __name__ == '__main__':
+    main()
