@@ -1,0 +1,5 @@
+experiment:
+  name: E02_deeplabv3plus
+model:
+  name: deeplabv3plus
+  encoder: resnet34

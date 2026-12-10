@@ -2,11 +2,23 @@
 
 本轮完成类别不平衡与尺度增强的实现、数据诊断、四个五轮候选实验和一个四十轮正式实验。暂推荐 **C3 尺度采样作为后续组合候选**，不默认叠加 Weighted CE 或 CSAS。推荐依据是本轮同预算候选的排名与资源成本；目前没有严格匹配的真实 Baseline 对照和多种子证据，不能据此宣称方法已稳定涨分或改善真实域泛化。
 
+补充结论：用户提供 Kaggle 结果后，C3 应仅保留为合成初筛候选，不作为已验证的真实域改进模块。它的实际提交低于 DeepLabV3+ 参考提交，下一步先厘清同架构对照，而非直接增加组合实验。
+
 ## 研究设置与证据边界
 
 统一模型为随机初始化的 ResNet34-U-Net，24,436,804 个参数，复用公共 Dataset、训练和评价实现。Other/Buildings/Water/Trees 为 0/1/2/3，ignore_index=255；C 实验中 A/B 全部关闭。模型构造明确使用 `encoder_weights=None`。全部候选使用 seed 42、512×512、batch 8、AMP、AdamW、学习率 3e-4、weight decay 1e-4、workers 0。训练/验证分别为 24,080/6,020 张；验证不采样。短实验各五轮、warmup 1；正式实验四十轮、warmup 3，从新的随机初始化开始。
 
-历史 `baseline_metrics.csv` 由用户确认是 Baseline，但缺少完整配置、初始化与环境，因此独立列为历史参考。本轮没有重跑该 Baseline，也没有使用 Kaggle 测试集调参或获得新的 Kaggle 分数。短实验比较属于候选方法间的单模块筛选；缺少统一新对照时，不能把候选间差异称为相对 Baseline 的独立消融收益。
+用户于 2026-12-10 确认历史 Baseline 使用默认公共配置，随后提供的 Kaggle 基准截图标注为 DeepLabV3+、ResNet34。原始 pj.zip 中旧 defaults 不包含模型，架构由实验 YAML 单独指定；不能将其等同于当前包含 U-Net 设置的 defaults。主要训练参数相同，但真实域比较同时改变了架构与采样策略，另有 workers 4→0。本轮没有重跑 Baseline；历史 CSV 与截图提交的 checkpoint 对应关系未直接核验，详见 [来源说明](results/README.md)。
+
+## 用户补充的 Kaggle 实测结果
+
+| 提交 | Private | Public |
+|---|---:|---:|
+| E02，截图标注 DeepLabV3+ ResNet34，40 轮 | 0.55261 | 0.50661 |
+| 本次 C3_scale_epoch40_submission.csv | 0.49337 | 0.43494 |
+| 本次减去 E02 | -0.05924 | -0.07167 |
+
+这是真实域负结果。本次提交没有超过用户比较的 DeepLabV3+ 基准；合成验证的高 Dice 没有转化为更高的 Kaggle 分数。架构与采样同时变化，不能将差值单独归因于 C3，也不能把 C3 的合成候选排名解释为真实域方法有效。应先核对/取得同架构 U-Net 无 C 的已有提交与 checkpoint，再判断 C3 的独立影响；不据此自动新增训练或反复调 Kaggle 测试集。来源为用户提供的两张评分截图，见 `docs/results/kaggle_comparison.json`。
 
 主指标是全验证集混淆矩阵计算的四类 Macro Global Dice，非逐图 Dice 的均值。完整参数、四类指标和环境见 [机器可读汇总](results/c_stage/results.json)，方法及区域指标定义见 [实验协议](c_protocol.md)。
 
@@ -27,7 +39,7 @@
 
 | 记录 | 预算 | Macro Global Dice | mIoU | Small-region F1 |
 |---|---:|---:|---:|---:|
-| 历史 Baseline，配置缺失 | 40 轮 | 0.96133057 | 0.92621397 | 未记录 |
+| 历史 Baseline，用户确认默认配置 | 40 轮 | 0.96133057 | 0.92621397 | 未记录 |
 | C1 Weighted CE | 5 轮 | 0.93439149 | 0.87800462 | 0.62944263 |
 | C2 类别采样 | 5 轮 | 0.93665920 | 0.88195520 | 0.64048200 |
 | C3 尺度采样 | 5 轮 | 0.93743201 | 0.88332722 | 0.64660175 |

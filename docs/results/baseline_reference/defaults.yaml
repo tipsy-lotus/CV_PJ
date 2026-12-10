@@ -1,0 +1,21 @@
+experiment:
+  seed: 42
+data:
+  root: data/syntheworld
+  size: 512
+  crop_min_scale: 0.8
+training:
+  epochs: 40
+  batch_size: 8
+  workers: 4
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  warmup_epochs: 3
+  amp: true
+loss:
+  ce_weight: 1.0
+  dice_weight: 1.0
+  aux_weight: 0.4
+evaluation:
+  boundary_radius: 2
+  perturbation_seed: 42

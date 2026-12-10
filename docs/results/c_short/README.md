@@ -1,6 +1,6 @@
 # C 短实验结果与筛选
 
-四项均为 seed 42、512×512、batch 8、AMP、5 轮、warmup 1；完整训练/验证划分。历史 Baseline 的 40 轮 CSV 缺失完整配置，不作为严格对照。
+四项均为 seed 42、512×512、batch 8、AMP、5 轮、warmup 1；完整训练/验证划分。用户已确认历史 Baseline 使用默认配置，但其预算为 40 轮，不能与这些五轮结果直接作方法归因；来源说明见 ../README.md。
 
 | 方法 | Macro Global Dice | mIoU | Small-region F1 |
 |---|---:|---:|---:|

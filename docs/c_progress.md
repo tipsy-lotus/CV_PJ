@@ -2,6 +2,8 @@
 
 本文件按时间保留开发过程；早期“待实现”、batch 2 和初版公式不代表最终设置。当前方法和预算以 [实验协议](c_protocol.md) 与已保存配置为准。
 
+2026-12-10 补充：用户确认 Baseline 使用默认公共配置，随后截图标注 DeepLabV3+。原始 pj.zip 的 defaults 只含公共参数，模型由 deeplabv3plus.yaml 指定，不能等同于当前加入 U-Net 设置的 defaults。下文按时间保留；当前来源与 Kaggle 负结果见 `docs/results/README.md`、`docs/c_stage_report.md`。
+
 ## 2026-12-09：启动
 
 工作分支 feature/class-scale，起点 20cd504。main 不变。已有工作区干净，无现存训练进程。

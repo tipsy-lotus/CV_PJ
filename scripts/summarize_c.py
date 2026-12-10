@@ -47,7 +47,7 @@ def collect(root, baseline):
     best = max(history, key=lambda row: float(row["mean_dice"]))
     return dict(historical_baseline=dict(
         source=str(baseline), epoch=int(best["epoch"]), mean_dice=float(best["mean_dice"]),
-        miou=float(best["miou"]), configuration="unknown; not a controlled rerun",
+        miou=float(best["miou"]), configuration="user-confirmed shared defaults; model selected separately by experiment YAML; see docs/results/README.md",
     ), runs=records)
 
 
@@ -62,7 +62,7 @@ def main():
     (args.output / "results.json").write_text(
         json.dumps(report, indent=2, allow_nan=False), encoding="utf-8")
     lines = ["# C experiment ledger", "",
-             "Historical baseline has missing configuration and is reported separately.", "",
+             "Historical baseline uses user-confirmed shared defaults; model provenance and the DeepLabV3+ Kaggle reference are documented in docs/results/README.md.", "",
              "| Experiment | Stage | Status | Epochs | Macro Global Dice | mIoU | Small-region F1 | Peak MiB |",
              "|---|---|---|---:|---:|---:|---:|---:|"]
 

@@ -4,7 +4,7 @@
     "epoch": 40,
     "mean_dice": 0.9613305732827127,
     "miou": 0.926213969115693,
-    "configuration": "unknown; not a controlled rerun"
+    "configuration": "user-confirmed shared defaults; model selected separately by experiment YAML; see docs/results/README.md"
   },
   "runs": [
     {

@@ -1,0 +1,23 @@
+{
+  "recorded_date": "2026-12-10",
+  "source": "User-provided Kaggle submission screenshots; no account API query",
+  "baseline": {
+    "filename": "E02-DeepLabV3plus-submission.zip",
+    "description": "E02 DeepLabV3+ ResNet34 epoch 40",
+    "private_score": 0.55261,
+    "public_score": 0.50661,
+    "architecture_evidence": "Screenshot description and original pj.zip configs/deeplabv3plus.yaml; original defaults.yaml contains common settings only"
+  },
+  "current": {
+    "filename": "C3_scale_epoch40_submission.csv",
+    "model": "ResNet34-U-Net plus scale-aware sampling",
+    "private_score": 0.49337,
+    "public_score": 0.43494,
+    "submission_sha256": "1cf5db42501875de8c9e3907bebb6852f0534d53ed08aa4da25958aa6ce0155a"
+  },
+  "current_minus_baseline": {
+    "private": -0.05924,
+    "public": -0.07167
+  },
+  "interpretation": "Negative real-domain comparison; architecture and sampler both differ, so this is not a controlled C3 ablation"
+}
