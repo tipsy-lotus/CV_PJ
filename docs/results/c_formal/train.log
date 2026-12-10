@@ -1,0 +1,46 @@
+2026-12-09 15:07:40,745 unet | cuda | 24436804 parameters | train=24080 val=6020 | seed=42
+2026-12-09 15:26:54,612 epoch=1 train_loss=0.7454 val_mean_dice=0.8830 val_mIoU=0.7920 time=1153.5s
+2026-12-09 15:47:18,620 epoch=2 train_loss=0.4744 val_mean_dice=0.9059 val_mIoU=0.8290 time=1223.4s
+2026-12-09 16:24:10,714 epoch=3 train_loss=0.3975 val_mean_dice=0.9228 val_mIoU=0.8576 time=2211.7s
+2026-12-09 19:59:35,405 epoch=4 train_loss=0.3431 val_mean_dice=0.9178 val_mIoU=0.8492 time=12924.4s
+2026-12-09 20:17:17,800 epoch=5 train_loss=0.3125 val_mean_dice=0.9288 val_mIoU=0.8677 time=1061.8s
+2026-12-09 20:35:54,295 epoch=6 train_loss=0.2894 val_mean_dice=0.9316 val_mIoU=0.8725 time=1115.9s
+2026-12-09 20:52:59,896 epoch=7 train_loss=0.2807 val_mean_dice=0.9429 val_mIoU=0.8930 time=1025.2s
+2026-12-09 21:18:08,642 epoch=8 train_loss=0.2666 val_mean_dice=0.9426 val_mIoU=0.8922 time=1507.9s
+2026-12-09 21:35:19,102 epoch=9 train_loss=0.2526 val_mean_dice=0.9472 val_mIoU=0.9006 time=1030.1s
+2026-12-09 21:35:19,103 Stopped after saved epoch 9; use --resume with the same configuration
+2026-12-09 22:01:34,375 unet | cuda | 24436804 parameters | train=24080 val=6020 | seed=42
+2026-12-09 22:18:06,176 epoch=10 train_loss=0.2470 val_mean_dice=0.9500 val_mIoU=0.9057 time=991.4s
+2026-12-09 22:36:01,698 epoch=11 train_loss=0.2362 val_mean_dice=0.9475 val_mIoU=0.9012 time=1075.3s
+2026-12-09 22:53:37,658 epoch=12 train_loss=0.2295 val_mean_dice=0.9513 val_mIoU=0.9079 time=1055.6s
+2026-12-09 23:11:15,712 epoch=13 train_loss=0.2243 val_mean_dice=0.9524 val_mIoU=0.9100 time=1057.6s
+2026-12-09 23:30:14,935 epoch=14 train_loss=0.2209 val_mean_dice=0.9542 val_mIoU=0.9132 time=1138.5s
+2026-12-09 23:49:27,319 epoch=15 train_loss=0.2178 val_mean_dice=0.9550 val_mIoU=0.9146 time=1151.9s
+2026-12-09 23:49:27,319 Stopped after saved epoch 15; use --resume with the same configuration
+2026-12-10 04:03:28,003 unet | cuda | 24436804 parameters | train=24080 val=6020 | seed=42
+2026-12-10 04:22:43,671 epoch=16 train_loss=0.2143 val_mean_dice=0.9547 val_mIoU=0.9140 time=1155.1s
+2026-12-10 04:44:59,823 epoch=17 train_loss=0.2079 val_mean_dice=0.9562 val_mIoU=0.9168 time=1335.3s
+2026-12-10 05:06:51,453 epoch=18 train_loss=0.2064 val_mean_dice=0.9563 val_mIoU=0.9169 time=1311.0s
+2026-12-10 05:29:49,463 epoch=19 train_loss=0.2038 val_mean_dice=0.9565 val_mIoU=0.9174 time=1377.2s
+2026-12-10 05:51:42,727 epoch=20 train_loss=0.2016 val_mean_dice=0.9567 val_mIoU=0.9177 time=1312.7s
+2026-12-10 06:13:58,207 epoch=21 train_loss=0.1994 val_mean_dice=0.9575 val_mIoU=0.9192 time=1334.9s
+2026-12-10 06:36:13,533 epoch=22 train_loss=0.1966 val_mean_dice=0.9588 val_mIoU=0.9216 time=1334.7s
+2026-12-10 06:58:58,261 epoch=23 train_loss=0.1932 val_mean_dice=0.9595 val_mIoU=0.9228 time=1364.1s
+2026-12-10 07:20:45,283 epoch=24 train_loss=0.1917 val_mean_dice=0.9597 val_mIoU=0.9233 time=1306.5s
+2026-12-10 07:42:53,765 epoch=25 train_loss=0.1904 val_mean_dice=0.9602 val_mIoU=0.9242 time=1327.9s
+2026-12-10 08:04:44,273 epoch=26 train_loss=0.1887 val_mean_dice=0.9597 val_mIoU=0.9232 time=1310.0s
+2026-12-10 08:26:29,965 epoch=27 train_loss=0.1874 val_mean_dice=0.9607 val_mIoU=0.9250 time=1305.0s
+2026-12-10 08:49:45,599 epoch=28 train_loss=0.1864 val_mean_dice=0.9609 val_mIoU=0.9255 time=1394.9s
+2026-12-10 09:11:47,166 epoch=29 train_loss=0.1843 val_mean_dice=0.9611 val_mIoU=0.9259 time=1320.8s
+2026-12-10 09:33:56,954 epoch=30 train_loss=0.1840 val_mean_dice=0.9613 val_mIoU=0.9261 time=1329.2s
+2026-12-10 09:55:33,926 epoch=31 train_loss=0.1830 val_mean_dice=0.9614 val_mIoU=0.9264 time=1296.4s
+2026-12-10 10:17:06,817 epoch=32 train_loss=0.1830 val_mean_dice=0.9617 val_mIoU=0.9268 time=1292.3s
+2026-12-10 10:39:05,406 epoch=33 train_loss=0.1824 val_mean_dice=0.9617 val_mIoU=0.9269 time=1318.0s
+2026-12-10 11:00:45,220 epoch=34 train_loss=0.1813 val_mean_dice=0.9618 val_mIoU=0.9270 time=1299.3s
+2026-12-10 11:22:36,438 epoch=35 train_loss=0.1806 val_mean_dice=0.9620 val_mIoU=0.9275 time=1310.6s
+2026-12-10 11:44:49,654 epoch=36 train_loss=0.1810 val_mean_dice=0.9621 val_mIoU=0.9277 time=1332.6s
+2026-12-10 12:06:43,173 epoch=37 train_loss=0.1809 val_mean_dice=0.9621 val_mIoU=0.9276 time=1313.0s
+2026-12-10 12:29:19,103 epoch=38 train_loss=0.1800 val_mean_dice=0.9622 val_mIoU=0.9278 time=1355.0s
+2026-12-10 12:50:16,889 epoch=39 train_loss=0.1801 val_mean_dice=0.9622 val_mIoU=0.9278 time=1257.4s
+2026-12-10 13:07:45,307 epoch=40 train_loss=0.1809 val_mean_dice=0.9622 val_mIoU=0.9278 time=1047.2s
+2026-12-10 13:07:45,488 Best validation mean Dice 0.9622 at epoch 40 | outputs\c_stage_20261209\C3_scale_formal

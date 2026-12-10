@@ -1,0 +1,14 @@
+{
+  "purpose": "real-data engineering check only",
+  "batch_size": 8,
+  "steps": 2,
+  "losses": [
+    2.5743765830993652,
+    2.386115074157715
+  ],
+  "seconds": 1.6487312999999997,
+  "peak_allocated_mib": 2167.87939453125,
+  "peak_reserved_mib": 2240.0,
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "amp": true
+}

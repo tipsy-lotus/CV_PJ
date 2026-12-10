@@ -1,5 +1,7 @@
 # 已有 Baseline 结果登记
 
+C 方向的新实验与本历史记录分开登记，入口为 [C 阶段报告](../c_stage_report.md)、[完整汇总](c_stage/results.md) 和 [正式实验原始记录](c_formal/final_results.json)。
+
 来源：用户于 2026-12-09 确认上级 `metrics (1).csv` 是小组 Baseline 的结果。本目录 `baseline_metrics.csv` 为逐字节归档副本，未重新训练。
 
 原文件 SHA-256：`5f8b7a736cdaf6ba2af2657435734fc81ce75f8cf3ea32310c167523668cdcc1`。

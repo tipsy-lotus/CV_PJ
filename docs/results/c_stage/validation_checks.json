@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-10",
+  "pytest_command": "OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 python -m pytest -q --basetemp .smoke/c_final_20261210",
+  "pytest_passed": 20,
+  "pytest_seconds": 79.81,
+  "checkpoint_audit": "checkpoint_audit.json",
+  "independent_validation": "../c_formal/evaluation_verified.json",
+  "validation_images": 6020,
+  "validation_exact_match_excluding_unrequested_loss": true,
+  "training_runs": 5,
+  "short_epochs": [5, 5, 5, 5],
+  "formal_epochs": 40,
+  "baseline_retrained": false,
+  "kaggle_test_used_for_tuning": false
+}

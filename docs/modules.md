@@ -12,12 +12,12 @@
 | Boundary Loss | 已实现，类别平衡 BCE，排除 255 邻域 | B，losses/boundary.py |
 | Boundary-Guided Skip Fusion | TODO，开启报错 | B；逐级输入/输出形状须保持兼容 |
 | Weighted CE | 已实现，四个正有限权重 | C，losses/segmentation.py |
-| Class-aware Sampling | 已实现，按训练图片类别出现频率逆频率求和，有放回 | C，datasets/sampling.py |
-| Scale-aware Sampling | C 分支已实现图像级采样，工程验证中 | C；需启用 class_scale.enabled，详见 c_protocol.md |
-| CSAS | C 分支已实现类别/尺度分布混合，工程验证中 | C；不预设有效，需独立实验筛选 |
+| Class-aware Sampling | C2 以图内像素占比相对全局占比采样；兼容模式保留旧出现频率实现 | C，datasets/class_scale.py、datasets/sampling.py；五轮验证完成 |
+| Scale-aware Sampling | C3 区域信息引导图像级采样，五轮筛选及四十轮正式实验完成 | C；需启用 class_scale.enabled，详见 c_protocol.md |
+| CSAS | C4 类别/尺度分布等权混合，五轮验证未超过 C3，暂不默认采用 | C；保留独立接口，不宣称稳定收益 |
 
 统一模型：eval 返回 `[B,4,H,W]` logits；开启边界训练时返回 `{'logits':..., 'boundary':[B,1,H,W]}`。边界损失额外系数默认 0.1，未经过效果验证。当前边界头通道 16 对应原 SMP 默认 U-Net decoder；若更改 decoder 通道必须同步修改。
 
-Weighted CE 的归一化沿用原有效像素数量，而非权重总和；实验报告应说明该定义。权重绝对尺度会影响 CE 与 Dice 的相对强度，建议预先规范权重均值。采样器每轮重新扫描训练标签的实现便于审计但有额外 IO，缓存优化属于后续任务，缓存必须绑定训练清单哈希。
+Weighted CE 的归一化沿用原有效像素数量，而非权重总和。C1 按训练像素分布将权重期望归一化为 1，保留 Dice 定义。启用 class_scale.enabled 后，统计缓存绑定清单、标签内容和实现，启动时核验，每轮不再扫描全部训练标签；旧出现频率兼容模式仍可能扫描标签。结果与适用范围见 [C 阶段报告](c_stage_report.md)。
 
 专项评价：A 使用五种固定扰动的独立结果及平均 mIoU；B 使用 Boundary F1；C 分支新增 micro/small/medium/large 语义区域检测精确率、召回率与 F1，完整定义见 [C 协议](c_protocol.md)。不是尺度像素 IoU。

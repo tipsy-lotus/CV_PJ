@@ -4,7 +4,7 @@ SyntheWorld → real aerial imagery 的四分类语义分割研究仓库。统�
 
 ## 结构
 
-已登记用户提供的 40 轮 Baseline 记录，见 [已有结果及来源说明](docs/results/README.md)。本次只搭建与测试工程，没有重跑真实数据 Baseline。工程验证见 [验证记录](docs/validation.md)。
+已登记用户提供的 40 轮 Baseline 记录，见 [已有结果及来源说明](docs/results/README.md)，没有重跑真实数据 Baseline。C 分支已完成四个候选五轮实验和一个四十轮正式实验，见 [C 阶段报告](docs/c_stage_report.md)。初始工程验证见 [验证记录](docs/validation.md)。
 
 ```text
 configs/       公共默认配置、baseline、本地资源配置、A/B/C 组合
@@ -99,7 +99,7 @@ python -m experiments.train --config configs/baseline.yaml --data-root .smoke/da
 
 ## C 方向研究记录
 
-C1 Weighted CE、C2 类别采样、C3 尺度采样和 C4 CSAS 的独立配置位于 `configs/class_scale/`。旧的 `configs/ablations/C.yaml` 保留为类别出现频率采样兼容模板；新研究不应混用两个配置体系。方法定义见 [C 实验协议](docs/c_protocol.md)，数据诊断见 [训练数据报告](docs/c_data_diagnosis.md)，五轮筛选见 [短实验结果](docs/results/c_short/README.md)，组合接口见 [C 集成说明](docs/c_integration.md)。正式实验尚在进行，完整结果以完成后的记录为准。
+C1 Weighted CE、C2 类别采样、C3 尺度采样和 C4 CSAS 的独立配置位于 `configs/class_scale/`。旧的 `configs/ablations/C.yaml` 保留为类别出现频率采样兼容模板；新研究不应混用两个配置体系。方法定义见 [C 实验协议](docs/c_protocol.md)，数据诊断见 [训练数据报告](docs/c_data_diagnosis.md)，五轮筛选见 [短实验结果](docs/results/c_short/README.md)，组合接口见 [C 集成说明](docs/c_integration.md)。四十轮正式结果与限制见 [C 阶段报告](docs/c_stage_report.md)：合成验证 Macro Global Dice 0.96217191，尚无严格 Baseline 收益或真实域改善证据。
 
 以下命令只汇总已有文件，不启动训练；未完成实验的最终分数标记为 pending：
 

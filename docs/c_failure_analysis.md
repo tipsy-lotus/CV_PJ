@@ -25,3 +25,13 @@
 本地诊断位于 `outputs/c_stage_20261209/C1_final_error_analysis/` 至 `C4_final_error_analysis/`，包括 `analysis.json`、四类别以及三个 small 桶的图像。每张面板从左到右为 RGB、真值、预测、错误；Other 灰、Buildings 红、Water 蓝、Trees 绿，忽略标签黑。原始数据和这些本地含 RGB 的面板不进入 Git。
 
 复现时对四个短实验分别调用 `python -m scripts.error_analysis`，指定对应 `best_checkpoint.pth`、相同数据根目录、`--limit 32` 和新的 `--output` 目录。脚本内部固定选择种子 42，不使用 Kaggle 测试图像。
+
+## 正式模型：40 轮后仍存在的错误
+
+第 40 轮最佳模型使用同一 32 图子集重新分析，逐图结果见 `docs/results/c_formal/error_analysis.json`，本地面板在 `outputs/c_stage_20261209/C3_formal_error_analysis/`。
+
+- `512-2/0000021274-1`：small Buildings F1=0.4，预测 9 个、真值 6 个，同桶匹配各 3 个，precision=1/3、recall=1/2。建筑主体较完整，但阴影、邻接树木和边缘仍造成错误。五轮 C3 同图为 0.30769；这是学习时长变化，不能作为采样方法相对 Baseline 的消融收益。
+- `512-1/0000003501-1`：small Trees F1=0，预测和真值各 5 个。small 预测中有 1 个匹配到了其他尺度的真值，small 真值没有任何匹配；按约定 precision=0.2、recall=0。大尺度树木分割较好，不能掩盖这一小尺度失败。
+- `512-1/0000004103-1`：主体水体在 medium 桶正确匹配，但额外预测出 1 个 small 水体区域，而该桶真值为 0，因此 small Water F1=0。这里是误报，不是把无目标样本记为正确，也不是漏掉图中的主体水体。
+
+全量验证的 micro F1 分别为 Buildings 0.02960、Water 0.02771、Trees 0.02420，远低于 small/medium/large。单像素和极小语义碎片仍是明显弱项，不能因为主 small 指标设了面积下限就宣称所有小区域均已解决。

@@ -1,0 +1,191 @@
+{
+  "definition": "Actual draws before geometric augmentation; image, not instance, exposure",
+  "classes": [
+    "other",
+    "buildings",
+    "water",
+    "trees"
+  ],
+  "region_classes": [
+    "buildings",
+    "water",
+    "trees"
+  ],
+  "region_bins": [
+    "micro",
+    "small",
+    "medium",
+    "large"
+  ],
+  "runs": [
+    {
+      "name": "C1_weighted_ce_short",
+      "mode": null,
+      "epochs": 0,
+      "preparation_seconds": 150.007899,
+      "coverage_range": null,
+      "maximum_repeat": null,
+      "mean_pixel_fraction": null,
+      "mean_region_counts": null
+    },
+    {
+      "name": "C2_class_sampling_short",
+      "mode": "class",
+      "epochs": 5,
+      "preparation_seconds": 145.90638109999998,
+      "coverage_range": [
+        0.6199750830564784,
+        0.6233388704318937
+      ],
+      "maximum_repeat": 9,
+      "mean_pixel_fraction": [
+        0.40217635255759976,
+        0.2688452453679226,
+        0.020528115944376167,
+        0.3084502861301014
+      ],
+      "mean_region_counts": [
+        [
+          883843.6,
+          233882.0,
+          512149.8,
+          242680.4
+        ],
+        [
+          56276.6,
+          6549.6,
+          14321.8,
+          7922.0
+        ],
+        [
+          564782.0,
+          185621.8,
+          397598.6,
+          217033.8
+        ]
+      ]
+    },
+    {
+      "name": "C3_scale_formal",
+      "mode": "scale",
+      "epochs": 40,
+      "preparation_seconds": 116.1175032,
+      "coverage_range": [
+        0.6073504983388704,
+        0.6147840531561461
+      ],
+      "maximum_repeat": 11,
+      "mean_pixel_fraction": [
+        0.42034251634666325,
+        0.2595936135279306,
+        0.01761954082474006,
+        0.3024443293006661
+      ],
+      "mean_region_counts": [
+        [
+          937852.275,
+          276393.2,
+          558577.675,
+          224480.025
+        ],
+        [
+          49389.075,
+          10012.025,
+          13999.2,
+          5664.8
+        ],
+        [
+          545057.975,
+          224931.725,
+          431718.075,
+          210275.275
+        ]
+      ]
+    },
+    {
+      "name": "C3_scale_sampling_short",
+      "mode": "scale",
+      "epochs": 5,
+      "preparation_seconds": 143.7793125,
+      "coverage_range": [
+        0.608139534883721,
+        0.6134551495016611
+      ],
+      "maximum_repeat": 9,
+      "mean_pixel_fraction": [
+        0.4209222421077641,
+        0.2593970973081368,
+        0.017594690236518763,
+        0.3020859703475804
+      ],
+      "mean_region_counts": [
+        [
+          938382.0,
+          277714.0,
+          559134.2,
+          223963.6
+        ],
+        [
+          49535.0,
+          10019.2,
+          14009.2,
+          5633.4
+        ],
+        [
+          544620.8,
+          226450.8,
+          432185.8,
+          210105.8
+        ]
+      ]
+    },
+    {
+      "name": "C4_csas_short",
+      "mode": "csas",
+      "epochs": 5,
+      "preparation_seconds": 114.26716920000001,
+      "coverage_range": [
+        0.6201827242524917,
+        0.6227990033222591
+      ],
+      "maximum_repeat": 8,
+      "mean_pixel_fraction": [
+        0.4107025565730189,
+        0.26435117219361925,
+        0.01905205663554951,
+        0.30589421459781235
+      ],
+      "mean_region_counts": [
+        [
+          911972.2,
+          254160.2,
+          533766.4,
+          234221.6
+        ],
+        [
+          53007.4,
+          8258.4,
+          14125.6,
+          6786.6
+        ],
+        [
+          556172.0,
+          204556.8,
+          412884.6,
+          214127.6
+        ]
+      ]
+    }
+  ],
+  "preparation_note": "Last startup preparation, includes fingerprint verification/cache access; not epoch sampling time",
+  "isolated_cpu_benchmark": {
+    "samples": 24080,
+    "repetitions": 20,
+    "torch_threads": 1,
+    "cached_json_parse_seconds": 2.1448242,
+    "probability_scoring_seconds": 0.3998482000000001,
+    "median_draw_seconds": 0.0012393999999997796,
+    "max_draw_seconds": 0.001866200000000262,
+    "excludes": "Image IO, augmentation, exposure-log serialization, training, validation; post-training measurement"
+  }
+}
