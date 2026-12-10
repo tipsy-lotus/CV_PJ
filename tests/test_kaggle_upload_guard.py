@@ -107,3 +107,37 @@ def test_uncertain_previous_attempt_requires_review_not_reupload(tmp_path, monke
     uploader_main()
     assert not any(command[2] == 'submit' for command in calls)
     assert json.loads((folder / 'kaggle_upload_status.json').read_text())['state'] == 'manual_review_required'
+
+
+def server_fixture(tmp_path):
+    folder, auth, sha = ready_fixture(tmp_path)
+    files = [folder / name for name in ('submission.csv', 'submission_validation.json', 'config.yaml')]
+    validation = json.loads(files[1].read_text())
+    manifest = dict(run_dir=folder.as_posix(), validation=validation,
+                    artifacts=[dict(path=p.as_posix(), sha256=digest(p), bytes=p.stat().st_size) for p in files])
+    (folder / 'submission_ready.json').write_text(json.dumps(manifest))
+    auth.update(execution_location='server', config_sha256=digest(folder / 'config.yaml'))
+    return folder, auth, sha
+
+
+def test_server_ready_does_not_require_laptop_download(tmp_path):
+    folder, auth, sha = server_fixture(tmp_path)
+    (folder / 'download_manifest.json').unlink()
+    (folder / 'sync_status.json').unlink()
+    assert ready_csv(folder, auth)[1] == sha
+
+
+@pytest.mark.parametrize('problem', ['changed_config', 'changed_artifact', 'escaping_path'])
+def test_server_ready_checks_authorized_config_and_all_artifacts(tmp_path, problem):
+    folder, auth, _ = server_fixture(tmp_path)
+    if problem == 'changed_config':
+        auth['config_sha256'] = '0' * 64
+    elif problem == 'changed_artifact':
+        (folder / 'config.yaml').write_text('modified')
+    else:
+        path = folder / 'submission_ready.json'
+        manifest = json.loads(path.read_text())
+        manifest['artifacts'][0]['path'] = str(tmp_path / 'outside.csv')
+        path.write_text(json.dumps(manifest))
+    with pytest.raises(ValueError):
+        ready_csv(folder, auth)

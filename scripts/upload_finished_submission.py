@@ -19,27 +19,44 @@ def ready_csv(folder, authorization):
         raise ValueError('A single explicit upload authorization is required')
     if folder.name != authorization['allowed_run']:
         raise ValueError('Run is outside the upload authorization')
-    sync = json.loads((folder / 'sync_status.json').read_text(encoding='utf-8'))
-    if sync.get('state') != 'completed' or not sync.get('all_sha256_verified'):
-        raise ValueError('Download is not fully verified')
-    manifest = json.loads((folder / 'download_manifest.json').read_text(encoding='utf-8'))
+    server = authorization.get('execution_location') == 'server'
+    if server:
+        manifest = json.loads((folder / 'submission_ready.json').read_text(encoding='utf-8'))
+        # Server artifacts have never passed through the download verifier.
+        # Verify every file locally, including config and checkpoint, before POST.
+        for item in manifest['artifacts']:
+            artifact = Path(item['path']).resolve()
+            if not artifact.is_relative_to(folder.resolve()):
+                raise ValueError('Artifact escapes authorized server run')
+            if artifact.stat().st_size != item['bytes'] or digest(artifact) != item['sha256']:
+                raise ValueError('Server artifact digest mismatch')
+    else:
+        sync = json.loads((folder / 'sync_status.json').read_text(encoding='utf-8'))
+        if sync.get('state') != 'completed' or not sync.get('all_sha256_verified'):
+            raise ValueError('Download is not fully verified')
+        manifest = json.loads((folder / 'download_manifest.json').read_text(encoding='utf-8'))
     if PurePosixPath(manifest['run_dir']).name != folder.name:
         raise ValueError('Manifest run identity mismatch')
-    validation = json.loads((folder / 'submission_validation.json').read_text(encoding='utf-8'))
+    artifacts = [item for item in manifest['artifacts']
+                 if PurePosixPath(item['path']).name == 'submission.csv']
+    if len(artifacts) != 1:
+        raise ValueError('Expected exactly one submission artifact')
+    path = Path(artifacts[0]['path']) if server else folder / 'submission.csv'
+    validation_path = path.parent / 'submission_validation.json' if server else folder / 'submission_validation.json'
+    validation = json.loads(validation_path.read_text(encoding='utf-8'))
     if validation != manifest['validation']:
         raise ValueError('Submission validation report mismatch')
     if (validation.get('images') != 946 or validation.get('rows') != 3784
             or not validation.get('all_rle_round_trips')):
         raise ValueError('Expected fully validated 946-image submission')
-    path = folder / 'submission.csv'
     actual = digest(path)
     if actual != validation['submission_sha256']:
         raise ValueError('CSV digest mismatch')
-    artifacts = [item for item in manifest['artifacts']
-                 if PurePosixPath(item['path']).name == 'submission.csv']
     if len(artifacts) != 1 or artifacts[0]['sha256'] != actual:
         raise ValueError('CSV is absent from the verified artifact list')
     config = yaml.safe_load((folder / 'config.yaml').read_text(encoding='utf-8'))
+    if server and digest(folder / 'config.yaml') != authorization.get('config_sha256'):
+        raise ValueError('Server configuration was not authorized')
     if (config['model'] != {'name': 'unet', 'encoder': 'resnet34'}
             or config['training']['epochs'] != 40 or config['experiment']['seed'] != 42
             or not config['modules']['weighted_ce'] or sum(config['modules'].values()) != 1):
@@ -75,7 +92,8 @@ def main():
     initial = json.loads(auth_path.read_text(encoding='utf-8'))
     if Path(initial['allowed_run']).name != initial['allowed_run']:
         raise ValueError('Expected a single authorized run basename')
-    folder = repo / 'outputs' / 'remote_runs' / initial['allowed_run']
+    server = initial.get('execution_location') == 'server'
+    folder = repo / 'outputs' / initial['allowed_run'] if server else repo / 'outputs' / 'remote_runs' / initial['allowed_run']
     folder.mkdir(parents=True, exist_ok=True)
     lock = (folder / '.kaggle_upload.lock').open('a+b')
     try:
@@ -103,7 +121,9 @@ def main():
         auth = json.loads(auth_path.read_text(encoding='utf-8'))
         if (not auth.get('user_authorized') or auth.get('max_new_submissions') != 1
                 or auth.get('competition') != initial['competition']
-                or auth.get('allowed_run') != initial['allowed_run']):
+                or auth.get('allowed_run') != initial['allowed_run']
+                or auth.get('execution_location') != initial.get('execution_location')
+                or auth.get('config_sha256') != initial.get('config_sha256')):
             raise ValueError('Upload authorization was revoked or changed')
         return auth
 
@@ -137,13 +157,14 @@ def main():
     try:
         if ledger.get('state') == 'scored':
             return
-        while not (folder / 'download_manifest.json').exists():
+        manifest_name = 'submission_ready.json' if server else 'download_manifest.json'
+        while not (folder / manifest_name).exists():
             authorization()
-            sync_path = folder / 'sync_status.json'
-            if sync_path.exists() and json.loads(sync_path.read_text()).get('state') == 'server_postprocess_failed':
+            sync_path = folder / ('postprocess_status.json' if server else 'sync_status.json')
+            if sync_path.exists() and json.loads(sync_path.read_text()).get('state') in {'server_postprocess_failed', 'failed'}:
                 state('needs_attention', note='Server submission generation failed; no upload attempted.')
                 return
-            state('waiting_for_validated_download')
+            state('waiting_for_validated_server_artifacts' if server else 'waiting_for_validated_download')
             time.sleep(max(10, args.poll_seconds))
         auth = authorization()
         source, sha, epoch = ready_csv(folder, auth)

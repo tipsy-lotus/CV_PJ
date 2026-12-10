@@ -1,0 +1,34 @@
+# 服务器研究迭代阶段
+
+用户于 2026-12-10 授权本阶段最多四个正式实验（包含已经运行的 C1b），每个最多 40 epoch、一次 Kaggle 提交。目标 Private >= 0.65，历史 U-Net 为 Private 0.57960 / Public 0.51605。目标不代表预期收益，也不是已取得的结果。
+
+## 固定设置
+
+随机初始化 ResNet34-U-Net、四类别、ignore_index=255；默认仅研究 C，A/B 关闭。复用训练、评价与推理入口。统计只使用训练集，固定验证 Macro Global Dice 选择最佳权重。每轮改变一个主要因素，正式启动前提交代码，使用唯一输出目录。单次一个 AMP 训练进程，不重跑 Baseline、不修改 main、不删除旧资产。
+
+每轮结束生成并校验一次 CSV，提交一次并记录 SHA-256、提交 ref、回执和评分。不根据测试阈值搜索或试交多个 epoch；榜单反馈作为探索证据，不能当作独立最终测试。四轮预算用尽或连续三轮未改善时停止新增实验并报告，不为达到目标自行追加预算。未达到 0.65 不宣称评分目标完成。
+
+## 接管证据
+
+- C1b 的原训练进程与预测 watcher 已通过 `/proc/<pid>/cmdline` 核验，未重复启动或修改其运行源码及 Git HEAD。
+- 本次检查时完成 28/40 epoch：验证 Dice 0.96002424、mIoU 0.92381834、small-region F1 0.80987910、峰值 allocated 2114.38 MiB。这是中途合成验证结果，不是 Kaggle 成绩。
+- 服务器独立 Kaggle CLI 环境只读认证成功，既有提交历史两条，无当前 C1b 提交。训练 ROCm 环境未改变。
+- 本地单次上传授权已撤销，两个 Windows Python launcher/worker 进程已停止；随后才启动服务器 uploader。
+- 服务器 uploader 已核验真实进程，处于 `waiting_for_validated_server_artifacts`。训练、预测、提交通过独立会话运行，不依赖笔记本 SSH 连接。
+- 本机针对既有及服务器提交路径的 16 项测试通过：授权、SHA、文件路径约束、去重、响应不明确禁止重传、946 图 / 3784 行和 RLE 回环。
+
+## 部署与记录
+
+`scripts/upload_finished_submission.py` 保留原本下载后提交模式，同时支持授权文件 `execution_location: server`。服务器直接读取同一运行的 `submission_ready.json`，验证全部 artifact 的路径、大小和 SHA，并校验已授权配置 SHA，然后复用一次 POST 和只读评分轮询逻辑。目前配置验证仍专用于 C1b，其他候选必须先明确配置、更新验证和测试后才能登记授权，不能直接复用 C1b 身份。
+
+实际地址、私有授权、四轮预算、凭据和后台 PID 均存于忽略目录 `logs/automation/`，不写入公共配置。凭据经 SSH 加密传输，目录 0700、文件 0600。CLI 使用隔离环境，提交代码副本部署在忽略目录，不切换正在训练的仓库 HEAD。
+
+实验目录保存 `postprocess_status.json`、`submission_ready.json`、`kaggle_upload_status.json`、`kaggle_submit_receipt.txt` 和 `kaggle_score.json`；后两项只有实际发生后才存在。训练本身保留完整 best/last checkpoint、配置、环境、历史指标和日志。单实例锁与上传前持久化 ledger 共同防止重启后重复提交；未知响应要求只读核对，不自动重传。
+
+现有本地同步客户端继续下载并验证训练/预测资产。笔记本关机后客户端需要重新启动，已通过 SHA 校验的文件会跳过；提交评分文件可从对应服务器运行目录追加同步。服务器停机后不能假定任务仍在运行，须先检查真实进程，再使用原配置从完整 checkpoint 恢复。
+
+## AI 研究代理状态
+
+接管时服务器有 tmux，但没有 codex、node、npm，也没有 Codex 登录文件。当前训练、预测和上传已经独立部署；“读取结果后自主改代码”的服务器代理尚未安装或认证，不能将 shell watcher 或 tmux 描述成研究代理。已向用户询问是否安装 Codex CLI 并完成一次登录，不擅自开通付费服务。认证完成后仍需按四轮预算交接，防止本地和服务器同时启动下一轮。
+
+后续候选在 C1b 完成后依据训练/验证诊断及其一次探索性提交确定；当前不预先宣称某模块有效，不直接重复已在真实域退步的 C3 组合。
