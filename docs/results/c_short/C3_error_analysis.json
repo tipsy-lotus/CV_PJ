@@ -1,0 +1,4325 @@
+{
+  "checkpoint": "outputs\\c_stage_20261209\\C3_scale_sampling_short\\best_checkpoint.pth",
+  "subset": "fixed seed42 validation subset; not full validation",
+  "samples": 32,
+  "examples": {
+    "other": {
+      "id": "512-1/0000008938-1",
+      "score": 0.8222965307219203
+    },
+    "buildings": {
+      "id": "512-2/0000021274-1",
+      "score": 0.8481483327518318
+    },
+    "water": {
+      "id": "512-1/0000009522-1",
+      "score": 0.8470815243608297
+    },
+    "trees": {
+      "id": "512-1/0000001137-1",
+      "score": 0.8667323598793634
+    },
+    "buildings_small": {
+      "id": "512-2/0000021274-1",
+      "score": 0.30769230769230765
+    },
+    "trees_small": {
+      "id": "512-1/0000001137-1",
+      "score": 0.0
+    },
+    "water_small": {
+      "id": "512-2/0000027207-1",
+      "score": 0.0
+    }
+  },
+  "per_image": [
+    {
+      "id": "512-1/0000001081-1",
+      "miou": 0.8411653390123945,
+      "mean_dice": 0.9129743931746935,
+      "pixel_accuracy": 0.895904541015625,
+      "class_iou": {
+        "other": 0.7839612450205928,
+        "buildings": 0.8546560690805612,
+        "water": 0.9136309588152632,
+        "trees": 0.8124130831331612
+      },
+      "class_dice": {
+        "other": 0.8788994124270265,
+        "buildings": 0.9216329467535765,
+        "water": 0.9548664068237022,
+        "trees": 0.8964988066944689
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 9,
+            "truth": 26,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 6,
+            "truth": 8,
+            "matched_pred": 6,
+            "matched_truth": 6,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "medium": {
+            "predicted": 29,
+            "truth": 28,
+            "matched_pred": 29,
+            "matched_truth": 26,
+            "precision": 1.0,
+            "recall": 0.9285714285714286,
+            "f1": 0.962962962962963
+          },
+          "large": {
+            "predicted": 3,
+            "truth": 5,
+            "matched_pred": 2,
+            "matched_truth": 5,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 2,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 1,
+            "truth": 2,
+            "matched_pred": 1,
+            "matched_truth": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 1,
+            "truth": 0,
+            "matched_pred": 1,
+            "matched_truth": 0,
+            "precision": 1.0,
+            "recall": null,
+            "f1": 0.0
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 16,
+            "truth": 22,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 0.0625,
+            "recall": 0.045454545454545456,
+            "f1": 0.052631578947368425
+          },
+          "small": {
+            "predicted": 4,
+            "truth": 7,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 0.5,
+            "recall": 0.2857142857142857,
+            "f1": 0.36363636363636365
+          },
+          "medium": {
+            "predicted": 16,
+            "truth": 16,
+            "matched_pred": 16,
+            "matched_truth": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 8,
+            "truth": 9,
+            "matched_pred": 7,
+            "matched_truth": 7,
+            "precision": 0.875,
+            "recall": 0.7777777777777778,
+            "f1": 0.823529411764706
+          }
+        }
+      }
+    },
+    {
+      "id": "512-1/0000001137-1",
+      "miou": 0.8429478762650039,
+      "mean_dice": 0.9129876165973277,
+      "pixel_accuracy": 0.9177474975585938,
+      "class_iou": {
+        "other": 0.818928880192929,
+        "buildings": 0.945106569849975,
+        "water": null,
+        "trees": 0.7648081787521079
+      },
+      "class_dice": {
+        "other": 0.9004517868846718,
+        "buildings": 0.9717787030279482,
+        "water": null,
+        "trees": 0.8667323598793634
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 6,
+            "truth": 8,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 0.16666666666666666,
+            "recall": 0.125,
+            "f1": 0.14285714285714288
+          },
+          "small": {
+            "predicted": 5,
+            "truth": 7,
+            "matched_pred": 3,
+            "matched_truth": 3,
+            "precision": 0.6,
+            "recall": 0.42857142857142855,
+            "f1": 0.5
+          },
+          "medium": {
+            "predicted": 13,
+            "truth": 19,
+            "matched_pred": 12,
+            "matched_truth": 14,
+            "precision": 0.9230769230769231,
+            "recall": 0.7368421052631579,
+            "f1": 0.8195121951219513
+          },
+          "large": {
+            "predicted": 14,
+            "truth": 13,
+            "matched_pred": 14,
+            "matched_truth": 12,
+            "precision": 1.0,
+            "recall": 0.9230769230769231,
+            "f1": 0.9600000000000001
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 23,
+            "truth": 29,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 5,
+            "truth": 4,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "medium": {
+            "predicted": 14,
+            "truth": 14,
+            "matched_pred": 11,
+            "matched_truth": 13,
+            "precision": 0.7857142857142857,
+            "recall": 0.9285714285714286,
+            "f1": 0.851190476190476
+          },
+          "large": {
+            "predicted": 11,
+            "truth": 11,
+            "matched_pred": 11,
+            "matched_truth": 9,
+            "precision": 1.0,
+            "recall": 0.8181818181818182,
+            "f1": 0.9
+          }
+        }
+      }
+    },
+    {
+      "id": "512-1/0000001256-1",
+      "miou": 0.8896296797346931,
+      "mean_dice": 0.9408290145031103,
+      "pixel_accuracy": 0.9416270570911949,
+      "class_iou": {
+        "other": 0.8803924181351811,
+        "buildings": 0.95604248046875,
+        "water": null,
+        "trees": 0.8324541406001484
+      },
+      "class_dice": {
+        "other": 0.9363922228619513,
+        "buildings": 0.9775273185678892,
+        "water": null,
+        "trees": 0.9085675020794908
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 5,
+            "truth": 14,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 7,
+            "truth": 6,
+            "matched_pred": 5,
+            "matched_truth": 4,
+            "precision": 0.7142857142857143,
+            "recall": 0.6666666666666666,
+            "f1": 0.689655172413793
+          },
+          "medium": {
+            "predicted": 14,
+            "truth": 17,
+            "matched_pred": 14,
+            "matched_truth": 16,
+            "precision": 1.0,
+            "recall": 0.9411764705882353,
+            "f1": 0.9696969696969697
+          },
+          "large": {
+            "predicted": 20,
+            "truth": 19,
+            "matched_pred": 20,
+            "matched_truth": 19,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 16,
+            "truth": 20,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 11,
+            "truth": 11,
+            "matched_pred": 5,
+            "matched_truth": 5,
+            "precision": 0.45454545454545453,
+            "recall": 0.45454545454545453,
+            "f1": 0.45454545454545453
+          },
+          "medium": {
+            "predicted": 11,
+            "truth": 12,
+            "matched_pred": 11,
+            "matched_truth": 11,
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "f1": 0.9565217391304348
+          },
+          "large": {
+            "predicted": 9,
+            "truth": 9,
+            "matched_pred": 9,
+            "matched_truth": 9,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-1/0000001323-1",
+      "miou": 0.9102777559173953,
+      "mean_dice": 0.9523224771202033,
+      "pixel_accuracy": 0.9457359313964844,
+      "class_iou": {
+        "other": 0.912870484179581,
+        "buildings": 0.9067145481877401,
+        "water": 0.9809911744738629,
+        "trees": 0.8405348168283971
+      },
+      "class_dice": {
+        "other": 0.9544509068747599,
+        "buildings": 0.9510752923656433,
+        "water": 0.9904043865661412,
+        "trees": 0.9133593226742688
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 4,
+            "truth": 21,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 8,
+            "truth": 5,
+            "matched_pred": 5,
+            "matched_truth": 5,
+            "precision": 0.625,
+            "recall": 1.0,
+            "f1": 0.7692307692307693
+          },
+          "medium": {
+            "predicted": 9,
+            "truth": 10,
+            "matched_pred": 9,
+            "matched_truth": 9,
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9473684210526316
+          },
+          "large": {
+            "predicted": 14,
+            "truth": 14,
+            "matched_pred": 14,
+            "matched_truth": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 2,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 1,
+            "truth": 1,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 6,
+            "truth": 22,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 4,
+            "truth": 7,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 0.5,
+            "recall": 0.2857142857142857,
+            "f1": 0.36363636363636365
+          },
+          "medium": {
+            "predicted": 13,
+            "truth": 13,
+            "matched_pred": 13,
+            "matched_truth": 13,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 8,
+            "truth": 8,
+            "matched_pred": 8,
+            "matched_truth": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-1/0000003501-1",
+      "miou": 0.8197732421161645,
+      "mean_dice": 0.8986700403425557,
+      "pixel_accuracy": 0.9025764465332031,
+      "class_iou": {
+        "other": 0.7422501673415194,
+        "buildings": 0.9367242296230145,
+        "water": null,
+        "trees": 0.7803453293839596
+      },
+      "class_dice": {
+        "other": 0.8520592292140351,
+        "buildings": 0.9673284562617869,
+        "water": null,
+        "trees": 0.8766224355518455
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 4,
+            "truth": 29,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 11,
+            "truth": 14,
+            "matched_pred": 10,
+            "matched_truth": 11,
+            "precision": 0.9090909090909091,
+            "recall": 0.7857142857142857,
+            "f1": 0.842911877394636
+          },
+          "medium": {
+            "predicted": 14,
+            "truth": 17,
+            "matched_pred": 14,
+            "matched_truth": 13,
+            "precision": 1.0,
+            "recall": 0.7647058823529411,
+            "f1": 0.8666666666666666
+          },
+          "large": {
+            "predicted": 18,
+            "truth": 17,
+            "matched_pred": 15,
+            "matched_truth": 15,
+            "precision": 0.8333333333333334,
+            "recall": 0.8823529411764706,
+            "f1": 0.8571428571428571
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 27,
+            "truth": 36,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 11,
+            "truth": 5,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "medium": {
+            "predicted": 16,
+            "truth": 17,
+            "matched_pred": 16,
+            "matched_truth": 16,
+            "precision": 1.0,
+            "recall": 0.9411764705882353,
+            "f1": 0.9696969696969697
+          },
+          "large": {
+            "predicted": 12,
+            "truth": 12,
+            "matched_pred": 9,
+            "matched_truth": 9,
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75
+          }
+        }
+      }
+    },
+    {
+      "id": "512-1/0000003750-1",
+      "miou": 0.8785147552139437,
+      "mean_dice": 0.9350314436196541,
+      "pixel_accuracy": 0.9289779663085938,
+      "class_iou": {
+        "other": 0.8594183661156027,
+        "buildings": 0.8426935017664061,
+        "water": 0.926200451176281,
+        "trees": 0.8857467017974852
+      },
+      "class_dice": {
+        "other": 0.9243948341878123,
+        "buildings": 0.9146323042422412,
+        "water": 0.9616864647816631,
+        "trees": 0.9394121712668997
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 4,
+            "truth": 43,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 14,
+            "truth": 12,
+            "matched_pred": 10,
+            "matched_truth": 9,
+            "precision": 0.7142857142857143,
+            "recall": 0.75,
+            "f1": 0.7317073170731706
+          },
+          "medium": {
+            "predicted": 39,
+            "truth": 40,
+            "matched_pred": 39,
+            "matched_truth": 40,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 1,
+            "truth": 1,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 7,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 2,
+            "truth": 2,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 7,
+            "truth": 12,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 3,
+            "truth": 5,
+            "matched_pred": 3,
+            "matched_truth": 3,
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.7499999999999999
+          },
+          "medium": {
+            "predicted": 17,
+            "truth": 18,
+            "matched_pred": 17,
+            "matched_truth": 18,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 14,
+            "truth": 13,
+            "matched_pred": 14,
+            "matched_truth": 13,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-1/0000004103-1",
+      "miou": 0.8617729195386065,
+      "mean_dice": 0.924640328093111,
+      "pixel_accuracy": 0.9138447335996002,
+      "class_iou": {
+        "other": 0.8592852236324301,
+        "buildings": 0.8685712126365114,
+        "water": 0.9440203562340967,
+        "trees": 0.7752148856513875
+      },
+      "class_dice": {
+        "other": 0.9243178106408765,
+        "buildings": 0.9296634848729979,
+        "water": 0.9712041884816754,
+        "trees": 0.8733758283768946
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 14,
+            "truth": 20,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 3,
+            "truth": 5,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1": 0.5
+          },
+          "medium": {
+            "predicted": 35,
+            "truth": 41,
+            "matched_pred": 35,
+            "matched_truth": 37,
+            "precision": 1.0,
+            "recall": 0.9024390243902439,
+            "f1": 0.9487179487179488
+          },
+          "large": {
+            "predicted": 5,
+            "truth": 2,
+            "matched_pred": 4,
+            "matched_truth": 2,
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.888888888888889
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 1,
+            "truth": 1,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 11,
+            "truth": 21,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 7,
+            "truth": 12,
+            "matched_pred": 3,
+            "matched_truth": 3,
+            "precision": 0.42857142857142855,
+            "recall": 0.25,
+            "f1": 0.3157894736842105
+          },
+          "medium": {
+            "predicted": 44,
+            "truth": 47,
+            "matched_pred": 41,
+            "matched_truth": 42,
+            "precision": 0.9318181818181818,
+            "recall": 0.8936170212765957,
+            "f1": 0.9123178807947019
+          },
+          "large": {
+            "predicted": 4,
+            "truth": 3,
+            "matched_pred": 4,
+            "matched_truth": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-1/0000004480-1",
+      "miou": 0.9081613218118834,
+      "mean_dice": 0.9515089611078034,
+      "pixel_accuracy": 0.9415359497070312,
+      "class_iou": {
+        "other": 0.8800275379268586,
+        "buildings": 0.8871039056742815,
+        "water": 0.9693552341260113,
+        "trees": 0.896158609520382
+      },
+      "class_dice": {
+        "other": 0.9361857953392335,
+        "buildings": 0.9401749453295845,
+        "water": 0.9844391883480642,
+        "trees": 0.9452359154143314
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 2,
+            "truth": 25,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 3,
+            "truth": 4,
+            "matched_pred": 3,
+            "matched_truth": 3,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "medium": {
+            "predicted": 16,
+            "truth": 18,
+            "matched_pred": 16,
+            "matched_truth": 16,
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "f1": 0.9411764705882353
+          },
+          "large": {
+            "predicted": 13,
+            "truth": 12,
+            "matched_pred": 12,
+            "matched_truth": 12,
+            "precision": 0.9230769230769231,
+            "recall": 1.0,
+            "f1": 0.9600000000000001
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 4,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 1,
+            "truth": 1,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 9,
+            "truth": 22,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 7,
+            "truth": 7,
+            "matched_pred": 6,
+            "matched_truth": 7,
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.923076923076923
+          },
+          "medium": {
+            "predicted": 8,
+            "truth": 7,
+            "matched_pred": 8,
+            "matched_truth": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 10,
+            "truth": 10,
+            "matched_pred": 10,
+            "matched_truth": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-1/0000005622-1",
+      "miou": 0.8650808181858719,
+      "mean_dice": 0.9266220476696793,
+      "pixel_accuracy": 0.9151115417480469,
+      "class_iou": {
+        "other": 0.8071362601388115,
+        "buildings": 0.8189314106119431,
+        "water": 0.954358552631579,
+        "trees": 0.8798970493611545
+      },
+      "class_dice": {
+        "other": 0.8932765922994793,
+        "buildings": 0.9004533165287745,
+        "water": 0.9766463286345466,
+        "trees": 0.9361119532159168
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 12,
+            "truth": 34,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 29,
+            "truth": 29,
+            "matched_pred": 28,
+            "matched_truth": 26,
+            "precision": 0.9655172413793104,
+            "recall": 0.896551724137931,
+            "f1": 0.929757343550447
+          },
+          "medium": {
+            "predicted": 40,
+            "truth": 45,
+            "matched_pred": 39,
+            "matched_truth": 42,
+            "precision": 0.975,
+            "recall": 0.9333333333333333,
+            "f1": 0.9537117903930132
+          },
+          "large": {
+            "predicted": 2,
+            "truth": 1,
+            "matched_pred": 2,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 2,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 1,
+            "truth": 1,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "medium": {
+            "predicted": 3,
+            "truth": 3,
+            "matched_pred": 3,
+            "matched_truth": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 7,
+            "truth": 24,
+            "matched_pred": 0,
+            "matched_truth": 1,
+            "precision": 0.0,
+            "recall": 0.041666666666666664,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 3,
+            "truth": 3,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666
+          },
+          "medium": {
+            "predicted": 25,
+            "truth": 27,
+            "matched_pred": 25,
+            "matched_truth": 25,
+            "precision": 1.0,
+            "recall": 0.9259259259259259,
+            "f1": 0.9615384615384615
+          },
+          "large": {
+            "predicted": 11,
+            "truth": 10,
+            "matched_pred": 11,
+            "matched_truth": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-1/0000008067-1",
+      "miou": 0.8906822073551277,
+      "mean_dice": 0.9415855851087263,
+      "pixel_accuracy": 0.9318199157714844,
+      "class_iou": {
+        "other": 0.8512713556689594,
+        "buildings": 0.8556313825608798,
+        "water": 0.9642268769122146,
+        "trees": 0.891599214278457
+      },
+      "class_dice": {
+        "other": 0.91966134846974,
+        "buildings": 0.92219973277242,
+        "water": 0.9817876827222621,
+        "trees": 0.9426935764704829
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 4,
+            "truth": 26,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 14,
+            "truth": 12,
+            "matched_pred": 11,
+            "matched_truth": 10,
+            "precision": 0.7857142857142857,
+            "recall": 0.8333333333333334,
+            "f1": 0.8088235294117647
+          },
+          "medium": {
+            "predicted": 25,
+            "truth": 28,
+            "matched_pred": 25,
+            "matched_truth": 26,
+            "precision": 1.0,
+            "recall": 0.9285714285714286,
+            "f1": 0.962962962962963
+          },
+          "large": {
+            "predicted": 5,
+            "truth": 4,
+            "matched_pred": 4,
+            "matched_truth": 4,
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.888888888888889
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 6,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 2,
+            "truth": 2,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 7,
+            "truth": 21,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 3,
+            "truth": 3,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666
+          },
+          "medium": {
+            "predicted": 9,
+            "truth": 9,
+            "matched_pred": 9,
+            "matched_truth": 9,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 13,
+            "truth": 13,
+            "matched_pred": 13,
+            "matched_truth": 13,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-1/0000008938-1",
+      "miou": 0.7981974949552213,
+      "mean_dice": 0.8855320676532252,
+      "pixel_accuracy": 0.8969764709472656,
+      "class_iou": {
+        "other": 0.6982203518734472,
+        "buildings": 0.8954456216637191,
+        "water": null,
+        "trees": 0.8009265113284977
+      },
+      "class_dice": {
+        "other": 0.8222965307219203,
+        "buildings": 0.9448391570080978,
+        "water": null,
+        "trees": 0.8894605152296576
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 4,
+            "truth": 83,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 4,
+            "truth": 17,
+            "matched_pred": 4,
+            "matched_truth": 4,
+            "precision": 1.0,
+            "recall": 0.23529411764705882,
+            "f1": 0.38095238095238093
+          },
+          "medium": {
+            "predicted": 20,
+            "truth": 20,
+            "matched_pred": 18,
+            "matched_truth": 18,
+            "precision": 0.9,
+            "recall": 0.9,
+            "f1": 0.9
+          },
+          "large": {
+            "predicted": 19,
+            "truth": 20,
+            "matched_pred": 19,
+            "matched_truth": 19,
+            "precision": 1.0,
+            "recall": 0.95,
+            "f1": 0.9743589743589743
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 15,
+            "truth": 32,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 4,
+            "truth": 6,
+            "matched_pred": 2,
+            "matched_truth": 3,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5
+          },
+          "medium": {
+            "predicted": 24,
+            "truth": 22,
+            "matched_pred": 20,
+            "matched_truth": 21,
+            "precision": 0.8333333333333334,
+            "recall": 0.9545454545454546,
+            "f1": 0.8898305084745762
+          },
+          "large": {
+            "predicted": 9,
+            "truth": 8,
+            "matched_pred": 9,
+            "matched_truth": 7,
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1": 0.9333333333333333
+          }
+        }
+      }
+    },
+    {
+      "id": "512-1/0000008988-1",
+      "miou": 0.8501875239785863,
+      "mean_dice": 0.9182124787532091,
+      "pixel_accuracy": 0.9225425720214844,
+      "class_iou": {
+        "other": 0.8872128441220238,
+        "buildings": 0.7961499598414384,
+        "water": 0.913083118067163,
+        "trees": 0.8043041738837199
+      },
+      "class_dice": {
+        "other": 0.9402361232177564,
+        "buildings": 0.8865072267259037,
+        "water": 0.9545671167593328,
+        "trees": 0.8915394483098436
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 16,
+            "truth": 15,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 11,
+            "truth": 10,
+            "matched_pred": 4,
+            "matched_truth": 5,
+            "precision": 0.36363636363636365,
+            "recall": 0.5,
+            "f1": 0.4210526315789474
+          },
+          "medium": {
+            "predicted": 30,
+            "truth": 26,
+            "matched_pred": 27,
+            "matched_truth": 26,
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9473684210526316
+          },
+          "large": {
+            "predicted": 1,
+            "truth": 2,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 2,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 1,
+            "truth": 2,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "medium": {
+            "predicted": 1,
+            "truth": 1,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 7,
+            "truth": 16,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 14,
+            "truth": 10,
+            "matched_pred": 7,
+            "matched_truth": 5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5
+          },
+          "medium": {
+            "predicted": 40,
+            "truth": 44,
+            "matched_pred": 38,
+            "matched_truth": 41,
+            "precision": 0.95,
+            "recall": 0.9318181818181818,
+            "f1": 0.9408212560386472
+          },
+          "large": {
+            "predicted": 6,
+            "truth": 5,
+            "matched_pred": 6,
+            "matched_truth": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-1/0000009104-1",
+      "miou": 0.907943637239378,
+      "mean_dice": 0.951346830358653,
+      "pixel_accuracy": 0.9409024845218068,
+      "class_iou": {
+        "other": 0.8642592592592593,
+        "buildings": 0.9077293854363918,
+        "water": 0.9673237915203888,
+        "trees": 0.8924621127414721
+      },
+      "class_dice": {
+        "other": 0.9271878414622032,
+        "buildings": 0.9516332791914817,
+        "water": 0.9833905284831846,
+        "trees": 0.9431756722977426
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 1,
+            "truth": 25,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 4,
+            "truth": 3,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1": 0.5714285714285715
+          },
+          "medium": {
+            "predicted": 10,
+            "truth": 10,
+            "matched_pred": 10,
+            "matched_truth": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 9,
+            "truth": 9,
+            "matched_pred": 9,
+            "matched_truth": 9,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 28,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 2,
+            "truth": 2,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 5,
+            "truth": 23,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 2,
+            "truth": 3,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1": 0.4
+          },
+          "medium": {
+            "predicted": 5,
+            "truth": 5,
+            "matched_pred": 5,
+            "matched_truth": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 12,
+            "truth": 12,
+            "matched_pred": 12,
+            "matched_truth": 12,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-1/0000009522-1",
+      "miou": 0.8447488385286577,
+      "mean_dice": 0.9141620477443557,
+      "pixel_accuracy": 0.9293229345872998,
+      "class_iou": {
+        "other": 0.8488031641668379,
+        "buildings": 0.9363525329094047,
+        "water": 0.7347280334728034,
+        "trees": 0.859111623565585
+      },
+      "class_dice": {
+        "other": 0.9182190734180732,
+        "buildings": 0.9671302275753662,
+        "water": 0.8470815243608297,
+        "trees": 0.9242173656231542
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 2,
+            "truth": 29,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 21,
+            "truth": 23,
+            "matched_pred": 20,
+            "matched_truth": 21,
+            "precision": 0.9523809523809523,
+            "recall": 0.9130434782608695,
+            "f1": 0.9322974472807991
+          },
+          "medium": {
+            "predicted": 43,
+            "truth": 45,
+            "matched_pred": 43,
+            "matched_truth": 42,
+            "precision": 1.0,
+            "recall": 0.9333333333333333,
+            "f1": 0.9655172413793104
+          },
+          "large": {
+            "predicted": 2,
+            "truth": 1,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 2,
+            "truth": 2,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 6,
+            "truth": 20,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 11,
+            "truth": 8,
+            "matched_pred": 7,
+            "matched_truth": 6,
+            "precision": 0.6363636363636364,
+            "recall": 0.75,
+            "f1": 0.6885245901639345
+          },
+          "medium": {
+            "predicted": 23,
+            "truth": 23,
+            "matched_pred": 21,
+            "matched_truth": 22,
+            "precision": 0.9130434782608695,
+            "recall": 0.9565217391304348,
+            "f1": 0.9342770475227503
+          },
+          "large": {
+            "predicted": 14,
+            "truth": 15,
+            "matched_pred": 14,
+            "matched_truth": 14,
+            "precision": 1.0,
+            "recall": 0.9333333333333333,
+            "f1": 0.9655172413793104
+          }
+        }
+      }
+    },
+    {
+      "id": "512-2/0000020039-1",
+      "miou": 0.895608397784167,
+      "mean_dice": 0.9441256936435799,
+      "pixel_accuracy": 0.9485511779785156,
+      "class_iou": {
+        "other": 0.923838686559385,
+        "buildings": 0.9400859752821064,
+        "water": null,
+        "trees": 0.8229005315110098
+      },
+      "class_dice": {
+        "other": 0.9604117985708964,
+        "buildings": 0.9691178507131977,
+        "water": null,
+        "trees": 0.9028474316466453
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 7,
+            "truth": 17,
+            "matched_pred": 1,
+            "matched_truth": 0,
+            "precision": 0.14285714285714285,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 6,
+            "truth": 7,
+            "matched_pred": 3,
+            "matched_truth": 4,
+            "precision": 0.5,
+            "recall": 0.5714285714285714,
+            "f1": 0.5333333333333333
+          },
+          "medium": {
+            "predicted": 20,
+            "truth": 21,
+            "matched_pred": 20,
+            "matched_truth": 20,
+            "precision": 1.0,
+            "recall": 0.9523809523809523,
+            "f1": 0.975609756097561
+          },
+          "large": {
+            "predicted": 6,
+            "truth": 6,
+            "matched_pred": 6,
+            "matched_truth": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 7,
+            "truth": 18,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 2,
+            "truth": 1,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "medium": {
+            "predicted": 26,
+            "truth": 27,
+            "matched_pred": 26,
+            "matched_truth": 27,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 10,
+            "truth": 9,
+            "matched_pred": 10,
+            "matched_truth": 9,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-2/0000021274-1",
+      "miou": 0.8114528959668634,
+      "mean_dice": 0.8932459082195449,
+      "pixel_accuracy": 0.8708610534667969,
+      "class_iou": {
+        "other": 0.7359004311899813,
+        "buildings": 0.7363346834216083,
+        "water": 0.957952112127701,
+        "trees": 0.815624357128163
+      },
+      "class_dice": {
+        "other": 0.847860185950311,
+        "buildings": 0.8481483327518318,
+        "water": 0.9785245575661166,
+        "trees": 0.8984505566099198
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 19,
+            "truth": 46,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 14,
+            "truth": 6,
+            "matched_pred": 4,
+            "matched_truth": 2,
+            "precision": 0.2857142857142857,
+            "recall": 0.3333333333333333,
+            "f1": 0.30769230769230765
+          },
+          "medium": {
+            "predicted": 41,
+            "truth": 44,
+            "matched_pred": 41,
+            "matched_truth": 43,
+            "precision": 1.0,
+            "recall": 0.9772727272727273,
+            "f1": 0.9885057471264368
+          },
+          "large": {
+            "predicted": 2,
+            "truth": 2,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 1,
+            "truth": 1,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 1,
+            "truth": 1,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 12,
+            "truth": 30,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 0.08333333333333333,
+            "recall": 0.03333333333333333,
+            "f1": 0.04761904761904761
+          },
+          "small": {
+            "predicted": 4,
+            "truth": 6,
+            "matched_pred": 3,
+            "matched_truth": 3,
+            "precision": 0.75,
+            "recall": 0.5,
+            "f1": 0.6
+          },
+          "medium": {
+            "predicted": 17,
+            "truth": 16,
+            "matched_pred": 15,
+            "matched_truth": 15,
+            "precision": 0.8823529411764706,
+            "recall": 0.9375,
+            "f1": 0.9090909090909091
+          },
+          "large": {
+            "predicted": 8,
+            "truth": 9,
+            "matched_pred": 7,
+            "matched_truth": 7,
+            "precision": 0.875,
+            "recall": 0.7777777777777778,
+            "f1": 0.823529411764706
+          }
+        }
+      }
+    },
+    {
+      "id": "512-2/0000021381-1",
+      "miou": 0.8602336100382016,
+      "mean_dice": 0.9241092151600881,
+      "pixel_accuracy": 0.9405059814453125,
+      "class_iou": {
+        "other": 0.920291100796516,
+        "buildings": 0.7994850637466265,
+        "water": null,
+        "trees": 0.8609246655714621
+      },
+      "class_dice": {
+        "other": 0.9584912416818359,
+        "buildings": 0.8885709360455094,
+        "water": null,
+        "trees": 0.9252654677529195
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 66,
+            "truth": 216,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 0.015151515151515152,
+            "recall": 0.004629629629629629,
+            "f1": 0.007092198581560283
+          },
+          "small": {
+            "predicted": 45,
+            "truth": 26,
+            "matched_pred": 20,
+            "matched_truth": 19,
+            "precision": 0.4444444444444444,
+            "recall": 0.7307692307692307,
+            "f1": 0.5527272727272727
+          },
+          "medium": {
+            "predicted": 35,
+            "truth": 35,
+            "matched_pred": 29,
+            "matched_truth": 30,
+            "precision": 0.8285714285714286,
+            "recall": 0.8571428571428571,
+            "f1": 0.8426150121065374
+          },
+          "large": {
+            "predicted": 3,
+            "truth": 4,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285715
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 4,
+            "truth": 2,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 25,
+            "truth": 23,
+            "matched_pred": 21,
+            "matched_truth": 21,
+            "precision": 0.84,
+            "recall": 0.9130434782608695,
+            "f1": 0.8749999999999999
+          },
+          "medium": {
+            "predicted": 25,
+            "truth": 26,
+            "matched_pred": 25,
+            "matched_truth": 25,
+            "precision": 1.0,
+            "recall": 0.9615384615384616,
+            "f1": 0.9803921568627451
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        }
+      }
+    },
+    {
+      "id": "512-2/0000027207-1",
+      "miou": 0.8754083125712094,
+      "mean_dice": 0.9328532171344843,
+      "pixel_accuracy": 0.9348106384277344,
+      "class_iou": {
+        "other": 0.9054522403180226,
+        "buildings": 0.895475189234651,
+        "water": 0.9076302327257006,
+        "trees": 0.7930755880064636
+      },
+      "class_dice": {
+        "other": 0.950380409604915,
+        "buildings": 0.9448556164918446,
+        "water": 0.9515787883366067,
+        "trees": 0.884598054104571
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 4,
+            "truth": 12,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 3,
+            "truth": 1,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5
+          },
+          "medium": {
+            "predicted": 3,
+            "truth": 4,
+            "matched_pred": 3,
+            "matched_truth": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 9,
+            "truth": 8,
+            "matched_pred": 9,
+            "matched_truth": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 3,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 3,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 1,
+            "truth": 1,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 5,
+            "truth": 25,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 8,
+            "truth": 4,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 0.25,
+            "recall": 0.5,
+            "f1": 0.3333333333333333
+          },
+          "medium": {
+            "predicted": 15,
+            "truth": 13,
+            "matched_pred": 14,
+            "matched_truth": 13,
+            "precision": 0.9333333333333333,
+            "recall": 1.0,
+            "f1": 0.9655172413793104
+          },
+          "large": {
+            "predicted": 7,
+            "truth": 8,
+            "matched_pred": 7,
+            "matched_truth": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-2/0000027297-1",
+      "miou": 0.9107735314697597,
+      "mean_dice": 0.9524155202627654,
+      "pixel_accuracy": 0.96441650390625,
+      "class_iou": {
+        "other": 0.9485243377341812,
+        "buildings": 0.9508795098956327,
+        "water": null,
+        "trees": 0.8329167467794655
+      },
+      "class_dice": {
+        "other": 0.9735822328369392,
+        "buildings": 0.9748213614140654,
+        "water": null,
+        "trees": 0.9088429665372915
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 3,
+            "truth": 16,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 5,
+            "truth": 5,
+            "matched_pred": 4,
+            "matched_truth": 4,
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8000000000000002
+          },
+          "medium": {
+            "predicted": 23,
+            "truth": 26,
+            "matched_pred": 23,
+            "matched_truth": 23,
+            "precision": 1.0,
+            "recall": 0.8846153846153846,
+            "f1": 0.9387755102040816
+          },
+          "large": {
+            "predicted": 9,
+            "truth": 8,
+            "matched_pred": 8,
+            "matched_truth": 8,
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1": 0.9411764705882353
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 3,
+            "truth": 12,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 4,
+            "truth": 3,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1": 0.5714285714285715
+          },
+          "medium": {
+            "predicted": 32,
+            "truth": 33,
+            "matched_pred": 32,
+            "matched_truth": 32,
+            "precision": 1.0,
+            "recall": 0.9696969696969697,
+            "f1": 0.9846153846153847
+          },
+          "large": {
+            "predicted": 1,
+            "truth": 1,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-2/0000028505-1",
+      "miou": 0.8862623993051743,
+      "mean_dice": 0.9390071846320858,
+      "pixel_accuracy": 0.9446792602539062,
+      "class_iou": {
+        "other": 0.9110258553014764,
+        "buildings": 0.9284610215053763,
+        "water": null,
+        "trees": 0.8193003211086699
+      },
+      "class_dice": {
+        "other": 0.9534416845006592,
+        "buildings": 0.9629035911554077,
+        "water": null,
+        "trees": 0.9006762782401903
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 7,
+            "truth": 13,
+            "matched_pred": 1,
+            "matched_truth": 0,
+            "precision": 0.14285714285714285,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 2,
+            "truth": 5,
+            "matched_pred": 1,
+            "matched_truth": 2,
+            "precision": 0.5,
+            "recall": 0.4,
+            "f1": 0.4444444444444445
+          },
+          "medium": {
+            "predicted": 10,
+            "truth": 11,
+            "matched_pred": 10,
+            "matched_truth": 10,
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1": 0.9523809523809523
+          },
+          "large": {
+            "predicted": 17,
+            "truth": 17,
+            "matched_pred": 17,
+            "matched_truth": 17,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 0,
+            "truth": 15,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 6,
+            "truth": 5,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.4,
+            "f1": 0.3636363636363636
+          },
+          "medium": {
+            "predicted": 20,
+            "truth": 21,
+            "matched_pred": 18,
+            "matched_truth": 18,
+            "precision": 0.9,
+            "recall": 0.8571428571428571,
+            "f1": 0.8780487804878048
+          },
+          "large": {
+            "predicted": 7,
+            "truth": 7,
+            "matched_pred": 7,
+            "matched_truth": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-3/0000000768-1",
+      "miou": 0.9052471917025033,
+      "mean_dice": 0.9497939863059002,
+      "pixel_accuracy": 0.9425888061523438,
+      "class_iou": {
+        "other": 0.8737146586239131,
+        "buildings": 0.8684966548602913,
+        "water": 0.9707916243532085,
+        "trees": 0.9079858289726005
+      },
+      "class_dice": {
+        "other": 0.932601615302069,
+        "buildings": 0.9296207757195362,
+        "water": 0.9851793688963046,
+        "trees": 0.9517741853056914
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 2,
+            "truth": 45,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 1,
+            "truth": 4,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "medium": {
+            "predicted": 17,
+            "truth": 16,
+            "matched_pred": 16,
+            "matched_truth": 15,
+            "precision": 0.9411764705882353,
+            "recall": 0.9375,
+            "f1": 0.9393346379647749
+          },
+          "large": {
+            "predicted": 11,
+            "truth": 12,
+            "matched_pred": 11,
+            "matched_truth": 12,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 6,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 2,
+            "truth": 2,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 1,
+            "truth": 18,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 1,
+            "truth": 2,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "medium": {
+            "predicted": 7,
+            "truth": 8,
+            "matched_pred": 7,
+            "matched_truth": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 11,
+            "truth": 10,
+            "matched_pred": 11,
+            "matched_truth": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-3/0000002417-1",
+      "miou": 0.8302227893767542,
+      "mean_dice": 0.9059311638350787,
+      "pixel_accuracy": 0.9115257263183594,
+      "class_iou": {
+        "other": 0.7438676348397818,
+        "buildings": 0.8903870421269167,
+        "water": null,
+        "trees": 0.8564136911635641
+      },
+      "class_dice": {
+        "other": 0.8531239642028505,
+        "buildings": 0.9420156002816463,
+        "water": null,
+        "trees": 0.9226539270207392
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 12,
+            "truth": 40,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 8,
+            "truth": 12,
+            "matched_pred": 8,
+            "matched_truth": 8,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          },
+          "medium": {
+            "predicted": 9,
+            "truth": 15,
+            "matched_pred": 9,
+            "matched_truth": 10,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          },
+          "large": {
+            "predicted": 22,
+            "truth": 22,
+            "matched_pred": 21,
+            "matched_truth": 20,
+            "precision": 0.9545454545454546,
+            "recall": 0.9090909090909091,
+            "f1": 0.9312638580931263
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 8,
+            "truth": 40,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 9,
+            "truth": 12,
+            "matched_pred": 7,
+            "matched_truth": 7,
+            "precision": 0.7777777777777778,
+            "recall": 0.5833333333333334,
+            "f1": 0.6666666666666666
+          },
+          "medium": {
+            "predicted": 30,
+            "truth": 32,
+            "matched_pred": 30,
+            "matched_truth": 31,
+            "precision": 1.0,
+            "recall": 0.96875,
+            "f1": 0.9841269841269841
+          },
+          "large": {
+            "predicted": 12,
+            "truth": 11,
+            "matched_pred": 12,
+            "matched_truth": 11,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-3/0000002438-1",
+      "miou": 0.8379704253870502,
+      "mean_dice": 0.9104583115167998,
+      "pixel_accuracy": 0.9170684814453125,
+      "class_iou": {
+        "other": 0.7570307028859976,
+        "buildings": 0.9173661283467913,
+        "water": null,
+        "trees": 0.8395144449283617
+      },
+      "class_dice": {
+        "other": 0.861715963918607,
+        "buildings": 0.9569024035464432,
+        "water": null,
+        "trees": 0.9127565670853494
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 12,
+            "truth": 61,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 3,
+            "truth": 10,
+            "matched_pred": 3,
+            "matched_truth": 3,
+            "precision": 1.0,
+            "recall": 0.3,
+            "f1": 0.4615384615384615
+          },
+          "medium": {
+            "predicted": 18,
+            "truth": 17,
+            "matched_pred": 17,
+            "matched_truth": 13,
+            "precision": 0.9444444444444444,
+            "recall": 0.7647058823529411,
+            "f1": 0.8451242829827915
+          },
+          "large": {
+            "predicted": 20,
+            "truth": 24,
+            "matched_pred": 17,
+            "matched_truth": 21,
+            "precision": 0.85,
+            "recall": 0.875,
+            "f1": 0.8623188405797101
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 11,
+            "truth": 30,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 0.09090909090909091,
+            "recall": 0.03333333333333333,
+            "f1": 0.04878048780487805
+          },
+          "small": {
+            "predicted": 6,
+            "truth": 4,
+            "matched_pred": 4,
+            "matched_truth": 4,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "medium": {
+            "predicted": 10,
+            "truth": 9,
+            "matched_pred": 8,
+            "matched_truth": 8,
+            "precision": 0.8,
+            "recall": 0.8888888888888888,
+            "f1": 0.8421052631578948
+          },
+          "large": {
+            "predicted": 11,
+            "truth": 12,
+            "matched_pred": 10,
+            "matched_truth": 10,
+            "precision": 0.9090909090909091,
+            "recall": 0.8333333333333334,
+            "f1": 0.8695652173913043
+          }
+        }
+      }
+    },
+    {
+      "id": "512-3/0000003100-1",
+      "miou": 0.8676511692926685,
+      "mean_dice": 0.9274181277833051,
+      "pixel_accuracy": 0.9263569883613142,
+      "class_iou": {
+        "other": 0.8869349741428845,
+        "buildings": 0.7724725798760134,
+        "water": 0.9771348859776807,
+        "trees": 0.8340622371740959
+      },
+      "class_dice": {
+        "other": 0.9400800624258534,
+        "buildings": 0.8716327560114343,
+        "water": 0.9884352280744808,
+        "trees": 0.9095244646214519
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 15,
+            "truth": 17,
+            "matched_pred": 1,
+            "matched_truth": 0,
+            "precision": 0.06666666666666667,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 13,
+            "truth": 6,
+            "matched_pred": 3,
+            "matched_truth": 3,
+            "precision": 0.23076923076923078,
+            "recall": 0.5,
+            "f1": 0.3157894736842105
+          },
+          "medium": {
+            "predicted": 9,
+            "truth": 12,
+            "matched_pred": 7,
+            "matched_truth": 11,
+            "precision": 0.7777777777777778,
+            "recall": 0.9166666666666666,
+            "f1": 0.8415300546448087
+          },
+          "large": {
+            "predicted": 14,
+            "truth": 10,
+            "matched_pred": 13,
+            "matched_truth": 10,
+            "precision": 0.9285714285714286,
+            "recall": 1.0,
+            "f1": 0.962962962962963
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 4,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 1,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 2,
+            "truth": 2,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 8,
+            "truth": 20,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 2,
+            "truth": 2,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5
+          },
+          "medium": {
+            "predicted": 27,
+            "truth": 28,
+            "matched_pred": 26,
+            "matched_truth": 26,
+            "precision": 0.9629629629629629,
+            "recall": 0.9285714285714286,
+            "f1": 0.9454545454545454
+          },
+          "large": {
+            "predicted": 3,
+            "truth": 3,
+            "matched_pred": 3,
+            "matched_truth": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-3/0000004100-1",
+      "miou": 0.9081743647209428,
+      "mean_dice": 0.951182569282427,
+      "pixel_accuracy": 0.9364395141601562,
+      "class_iou": {
+        "other": 0.857787018036505,
+        "buildings": 0.9416068015553944,
+        "water": 0.9708916522611944,
+        "trees": 0.8624119870306775
+      },
+      "class_dice": {
+        "other": 0.9234503306445753,
+        "buildings": 0.9699253224711473,
+        "water": 0.9852308736985061,
+        "trees": 0.9261237503154793
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 2,
+            "truth": 37,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 4,
+            "truth": 4,
+            "matched_pred": 4,
+            "matched_truth": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "medium": {
+            "predicted": 31,
+            "truth": 35,
+            "matched_pred": 31,
+            "matched_truth": 34,
+            "precision": 1.0,
+            "recall": 0.9714285714285714,
+            "f1": 0.9855072463768115
+          },
+          "large": {
+            "predicted": 3,
+            "truth": 2,
+            "matched_pred": 3,
+            "matched_truth": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 1,
+            "truth": 11,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 1,
+            "truth": 4,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "medium": {
+            "predicted": 2,
+            "truth": 2,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 1,
+            "truth": 1,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 3,
+            "truth": 23,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 5,
+            "truth": 6,
+            "matched_pred": 4,
+            "matched_truth": 4,
+            "precision": 0.8,
+            "recall": 0.6666666666666666,
+            "f1": 0.7272727272727272
+          },
+          "medium": {
+            "predicted": 8,
+            "truth": 10,
+            "matched_pred": 8,
+            "matched_truth": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 12,
+            "truth": 10,
+            "matched_pred": 12,
+            "matched_truth": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-3/0000004155-1",
+      "miou": 0.9112962670861424,
+      "mean_dice": 0.9527214099724837,
+      "pixel_accuracy": 0.952484130859375,
+      "class_iou": {
+        "other": 0.9322485818058137,
+        "buildings": 0.9146973624028053,
+        "water": 0.9737788432724004,
+        "trees": 0.8244602808635506
+      },
+      "class_dice": {
+        "other": 0.9649364896255387,
+        "buildings": 0.9554485010152486,
+        "water": 0.986715250891976,
+        "trees": 0.9037853983571715
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 6,
+            "truth": 14,
+            "matched_pred": 1,
+            "matched_truth": 0,
+            "precision": 0.16666666666666666,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 8,
+            "truth": 6,
+            "matched_pred": 4,
+            "matched_truth": 5,
+            "precision": 0.5,
+            "recall": 0.8333333333333334,
+            "f1": 0.625
+          },
+          "medium": {
+            "predicted": 37,
+            "truth": 37,
+            "matched_pred": 37,
+            "matched_truth": 37,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 3,
+            "truth": 3,
+            "matched_pred": 3,
+            "matched_truth": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 11,
+            "truth": 16,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 3,
+            "truth": 9,
+            "matched_pred": 1,
+            "matched_truth": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.2222222222222222,
+            "f1": 0.26666666666666666
+          },
+          "medium": {
+            "predicted": 33,
+            "truth": 35,
+            "matched_pred": 33,
+            "matched_truth": 33,
+            "precision": 1.0,
+            "recall": 0.9428571428571428,
+            "f1": 0.9705882352941176
+          },
+          "large": {
+            "predicted": 6,
+            "truth": 5,
+            "matched_pred": 6,
+            "matched_truth": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-3/0000004706-1",
+      "miou": 0.8767909637024697,
+      "mean_dice": 0.9338645619990155,
+      "pixel_accuracy": 0.9232368469238281,
+      "class_iou": {
+        "other": 0.8306649860995646,
+        "buildings": 0.8553542193778836,
+        "water": 0.9391283175066959,
+        "trees": 0.8820163318257346
+      },
+      "class_dice": {
+        "other": 0.907500817907037,
+        "buildings": 0.9220387249445998,
+        "water": 0.9686087393269713,
+        "trees": 0.9373099658174538
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 6,
+            "truth": 32,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 12,
+            "truth": 12,
+            "matched_pred": 10,
+            "matched_truth": 9,
+            "precision": 0.8333333333333334,
+            "recall": 0.75,
+            "f1": 0.7894736842105262
+          },
+          "medium": {
+            "predicted": 48,
+            "truth": 46,
+            "matched_pred": 45,
+            "matched_truth": 46,
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1": 0.967741935483871
+          },
+          "large": {
+            "predicted": 2,
+            "truth": 3,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 1,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 1,
+            "truth": 1,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 5,
+            "truth": 20,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 0.2,
+            "recall": 0.05,
+            "f1": 0.08000000000000002
+          },
+          "small": {
+            "predicted": 5,
+            "truth": 6,
+            "matched_pred": 5,
+            "matched_truth": 5,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091
+          },
+          "medium": {
+            "predicted": 24,
+            "truth": 23,
+            "matched_pred": 23,
+            "matched_truth": 23,
+            "precision": 0.9583333333333334,
+            "recall": 1.0,
+            "f1": 0.9787234042553191
+          },
+          "large": {
+            "predicted": 13,
+            "truth": 13,
+            "matched_pred": 13,
+            "matched_truth": 13,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-3/0000006163-1",
+      "miou": 0.8607097598897968,
+      "mean_dice": 0.9239612177315094,
+      "pixel_accuracy": 0.930709574545191,
+      "class_iou": {
+        "other": 0.7750255188839742,
+        "buildings": 0.9115483470708144,
+        "water": null,
+        "trees": 0.8955554137146018
+      },
+      "class_dice": {
+        "other": 0.8732556356387057,
+        "buildings": 0.9537277448071216,
+        "water": null,
+        "trees": 0.9449002727487008
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 10,
+            "truth": 54,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 2,
+            "truth": 4,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333333333333333
+          },
+          "medium": {
+            "predicted": 9,
+            "truth": 8,
+            "matched_pred": 9,
+            "matched_truth": 8,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "large": {
+            "predicted": 13,
+            "truth": 14,
+            "matched_pred": 9,
+            "matched_truth": 10,
+            "precision": 0.6923076923076923,
+            "recall": 0.7142857142857143,
+            "f1": 0.7031250000000001
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 5,
+            "truth": 33,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 2,
+            "truth": 5,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285715
+          },
+          "medium": {
+            "predicted": 4,
+            "truth": 8,
+            "matched_pred": 4,
+            "matched_truth": 6,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "large": {
+            "predicted": 15,
+            "truth": 12,
+            "matched_pred": 14,
+            "matched_truth": 12,
+            "precision": 0.9333333333333333,
+            "recall": 1.0,
+            "f1": 0.9655172413793104
+          }
+        }
+      }
+    },
+    {
+      "id": "512-3/0000006610-1",
+      "miou": 0.857143584663706,
+      "mean_dice": 0.9221493296615444,
+      "pixel_accuracy": 0.92669677734375,
+      "class_iou": {
+        "other": 0.7844619551834523,
+        "buildings": 0.9144285335697119,
+        "water": null,
+        "trees": 0.8725402652379535
+      },
+      "class_dice": {
+        "other": 0.8792139870561773,
+        "buildings": 0.9553018224865628,
+        "water": null,
+        "trees": 0.9319321794418933
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 8,
+            "truth": 42,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 18,
+            "truth": 16,
+            "matched_pred": 7,
+            "matched_truth": 7,
+            "precision": 0.3888888888888889,
+            "recall": 0.4375,
+            "f1": 0.411764705882353
+          },
+          "medium": {
+            "predicted": 13,
+            "truth": 13,
+            "matched_pred": 12,
+            "matched_truth": 12,
+            "precision": 0.9230769230769231,
+            "recall": 0.9230769230769231,
+            "f1": 0.9230769230769231
+          },
+          "large": {
+            "predicted": 21,
+            "truth": 21,
+            "matched_pred": 15,
+            "matched_truth": 15,
+            "precision": 0.7142857142857143,
+            "recall": 0.7142857142857143,
+            "f1": 0.7142857142857143
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 8,
+            "truth": 22,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 8,
+            "truth": 2,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "medium": {
+            "predicted": 13,
+            "truth": 12,
+            "matched_pred": 11,
+            "matched_truth": 12,
+            "precision": 0.8461538461538461,
+            "recall": 1.0,
+            "f1": 0.9166666666666666
+          },
+          "large": {
+            "predicted": 13,
+            "truth": 12,
+            "matched_pred": 13,
+            "matched_truth": 12,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-3/0000007680-1",
+      "miou": 0.8640228836915306,
+      "mean_dice": 0.9259173160386657,
+      "pixel_accuracy": 0.9308090209960938,
+      "class_iou": {
+        "other": 0.8260415874085588,
+        "buildings": 0.9504526364909006,
+        "water": null,
+        "trees": 0.8155744271751322
+      },
+      "class_dice": {
+        "other": 0.904734692905699,
+        "buildings": 0.9745969922149758,
+        "water": null,
+        "trees": 0.8984202629953225
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 1,
+            "truth": 5,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 11,
+            "truth": 13,
+            "matched_pred": 11,
+            "matched_truth": 12,
+            "precision": 1.0,
+            "recall": 0.9230769230769231,
+            "f1": 0.9600000000000001
+          },
+          "medium": {
+            "predicted": 14,
+            "truth": 15,
+            "matched_pred": 14,
+            "matched_truth": 13,
+            "precision": 1.0,
+            "recall": 0.8666666666666667,
+            "f1": 0.9285714285714286
+          },
+          "large": {
+            "predicted": 17,
+            "truth": 18,
+            "matched_pred": 16,
+            "matched_truth": 16,
+            "precision": 0.9411764705882353,
+            "recall": 0.8888888888888888,
+            "f1": 0.9142857142857143
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 9,
+            "truth": 26,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 9,
+            "truth": 13,
+            "matched_pred": 4,
+            "matched_truth": 4,
+            "precision": 0.4444444444444444,
+            "recall": 0.3076923076923077,
+            "f1": 0.3636363636363637
+          },
+          "medium": {
+            "predicted": 25,
+            "truth": 24,
+            "matched_pred": 24,
+            "matched_truth": 24,
+            "precision": 0.96,
+            "recall": 1.0,
+            "f1": 0.9795918367346939
+          },
+          "large": {
+            "predicted": 6,
+            "truth": 6,
+            "matched_pred": 6,
+            "matched_truth": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-3/0000008602-1",
+      "miou": 0.8758387033778187,
+      "mean_dice": 0.9328369991753704,
+      "pixel_accuracy": 0.9384078979492188,
+      "class_iou": {
+        "other": 0.8482396793932604,
+        "buildings": 0.9554526599228585,
+        "water": null,
+        "trees": 0.8238237708173369
+      },
+      "class_dice": {
+        "other": 0.9178892638769883,
+        "buildings": 0.9772189115133584,
+        "water": null,
+        "trees": 0.9034028221357645
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 3,
+            "truth": 7,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 5,
+            "truth": 4,
+            "matched_pred": 3,
+            "matched_truth": 3,
+            "precision": 0.6,
+            "recall": 0.75,
+            "f1": 0.6666666666666665
+          },
+          "medium": {
+            "predicted": 12,
+            "truth": 9,
+            "matched_pred": 10,
+            "matched_truth": 8,
+            "precision": 0.8333333333333334,
+            "recall": 0.8888888888888888,
+            "f1": 0.8602150537634408
+          },
+          "large": {
+            "predicted": 16,
+            "truth": 19,
+            "matched_pred": 16,
+            "matched_truth": 18,
+            "precision": 1.0,
+            "recall": 0.9473684210526315,
+            "f1": 0.972972972972973
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 16,
+            "truth": 23,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 4,
+            "truth": 2,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 0.25,
+            "recall": 0.5,
+            "f1": 0.3333333333333333
+          },
+          "medium": {
+            "predicted": 20,
+            "truth": 20,
+            "matched_pred": 20,
+            "matched_truth": 19,
+            "precision": 1.0,
+            "recall": 0.95,
+            "f1": 0.9743589743589743
+          },
+          "large": {
+            "predicted": 5,
+            "truth": 6,
+            "matched_pred": 5,
+            "matched_truth": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    },
+    {
+      "id": "512-3/0000009322-1",
+      "miou": 0.9053175028670903,
+      "mean_dice": 0.9495906625840993,
+      "pixel_accuracy": 0.9546241760253906,
+      "class_iou": {
+        "other": 0.8805838029233327,
+        "buildings": 0.975222785570595,
+        "water": null,
+        "trees": 0.8601459201073435
+      },
+      "class_dice": {
+        "other": 0.9365004649667635,
+        "buildings": 0.9874559899721654,
+        "water": null,
+        "trees": 0.9248155328133688
+      },
+      "regions": {
+        "buildings": {
+          "micro": {
+            "predicted": 3,
+            "truth": 21,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "small": {
+            "predicted": 2,
+            "truth": 4,
+            "matched_pred": 2,
+            "matched_truth": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "medium": {
+            "predicted": 4,
+            "truth": 5,
+            "matched_pred": 4,
+            "matched_truth": 4,
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.888888888888889
+          },
+          "large": {
+            "predicted": 17,
+            "truth": 17,
+            "matched_pred": 17,
+            "matched_truth": 17,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "small": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "medium": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "large": {
+            "predicted": 0,
+            "truth": 0,
+            "matched_pred": 0,
+            "matched_truth": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 17,
+            "truth": 41,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 0.058823529411764705,
+            "recall": 0.024390243902439025,
+            "f1": 0.034482758620689655
+          },
+          "small": {
+            "predicted": 1,
+            "truth": 6,
+            "matched_pred": 1,
+            "matched_truth": 1,
+            "precision": 1.0,
+            "recall": 0.16666666666666666,
+            "f1": 0.2857142857142857
+          },
+          "medium": {
+            "predicted": 11,
+            "truth": 11,
+            "matched_pred": 11,
+            "matched_truth": 10,
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1": 0.9523809523809523
+          },
+          "large": {
+            "predicted": 7,
+            "truth": 9,
+            "matched_pred": 7,
+            "matched_truth": 8,
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "f1": 0.9411764705882353
+          }
+        }
+      }
+    }
+  ]
+}

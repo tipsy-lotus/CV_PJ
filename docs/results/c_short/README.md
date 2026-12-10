@@ -18,3 +18,5 @@ C4 未超过 C3，不推荐默认堆叠类别与尺度模块。C1 暂不采用�
 C4 曾在第二轮中断，从第 1 轮 checkpoint 恢复，最终总计 5 个完整 epoch。原始日志保留了中断与恢复记录。
 
 本阶段未使用 Kaggle 测试集选参数，尚无真实域改善证据。
+
+同一 32 图验证子集的逐图评价归档为 `C1_error_analysis.json` 至 `C4_error_analysis.json`，类别与尺度错误解释见 [错误案例分析](../../c_failure_analysis.md)。可视化面板只保存在本地 outputs，复现命令见该文档。
