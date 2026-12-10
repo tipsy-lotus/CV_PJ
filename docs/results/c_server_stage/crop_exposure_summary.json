@@ -1,0 +1,272 @@
+{
+  "fingerprint": "ac300897581f91380b002e80464573dbdc920e646389888a537d8cb44b37f15c",
+  "analysis_source_commit": "9e488ad",
+  "model_training_checkout_unchanged": "414aeca",
+  "binding": {
+    "version": "crop-exposure-v2",
+    "manifest_sha256": "15ea8103792d9399242d8c1434c85a46e92aeb342fc4696aeee127853a8926d7",
+    "samples": 512,
+    "seed": 42,
+    "size": 512,
+    "min_scales": [
+      0.8,
+      0.5
+    ],
+    "thresholds": [
+      null,
+      [
+        0.002178192138671875,
+        0.0065765380859375
+      ],
+      [
+        0.009402275085449219,
+        0.021209716796875
+      ],
+      [
+        0.001338958740234375,
+        0.00972747802734375
+      ]
+    ],
+    "region_min_area": 6.103515625e-05,
+    "script_sha256": "00d828836d1b337f19aed5081e2670180f58c92cf49d8efa84e4026136a0b3cd",
+    "augmentation_sha256": "2be383891fc81f257f1501b62c63acf91169c35a5bcea9673a8f70904f034fa1",
+    "runtime": {
+      "python": "3.12.3",
+      "pillow": "12.3.0",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  },
+  "selected_label_fingerprints": 512,
+  "cache_sha256": "437700ad00a78dcc4464e47a114d0e22d1dfc7079c6be72e9fd73b4649efb593",
+  "summary": {
+    "purpose": "fixed training-subset geometry simulation, not realized epoch exposure or model scores",
+    "training_images": 24080,
+    "selected_images": 512,
+    "selected_fraction": 0.0212624584717608,
+    "repeated_selected_images": 0,
+    "seed": 42,
+    "scale_bins": [
+      "micro",
+      "small",
+      "medium",
+      "large"
+    ],
+    "region_definition": "eight-connected semantic regions, not object instances; Other excluded from small retention",
+    "retention_definition": "any/full/partial/lost use original component pixels before resize; visibility after nearest resize is separate",
+    "geometry_input": "blank RGB with real image dimensions; only geometry and real training masks analyzed",
+    "variants": {
+      "original": {
+        "pixel_counts": [
+          55062881,
+          38069546,
+          1963902,
+          39101367
+        ],
+        "pixel_fractions": [
+          0.4103116718188664,
+          0.28368256039209494,
+          0.014634394319258656,
+          0.29137137346978
+        ],
+        "image_presence": [
+          512,
+          512,
+          196,
+          512
+        ],
+        "ignored": 20032
+      },
+      "0.8": {
+        "pixel_counts": [
+          55158788,
+          37963791,
+          1991761,
+          39090911
+        ],
+        "pixel_fractions": [
+          0.4110032028478528,
+          0.282878581256109,
+          0.014841155507395162,
+          0.29127706038864304
+        ],
+        "image_presence": [
+          512,
+          512,
+          190,
+          512
+        ],
+        "ignored": 12477,
+        "effective_crop_count": 269,
+        "mean_crop_area_fraction": 0.9045123308897018,
+        "small_retention": {
+          "buildings": {
+            "original": 5408,
+            "any_retained": 4337,
+            "fully_retained": 3710,
+            "partially_retained": 627,
+            "lost": 1071,
+            "visible_after_resize": 4337,
+            "any_retained_fraction": 0.8019600591715976,
+            "fully_retained_fraction": 0.6860207100591716
+          },
+          "water": {
+            "original": 90,
+            "any_retained": 68,
+            "fully_retained": 49,
+            "partially_retained": 19,
+            "lost": 22,
+            "visible_after_resize": 68,
+            "any_retained_fraction": 0.7555555555555555,
+            "fully_retained_fraction": 0.5444444444444444
+          },
+          "trees": {
+            "original": 4589,
+            "any_retained": 3540,
+            "fully_retained": 3083,
+            "partially_retained": 457,
+            "lost": 1049,
+            "visible_after_resize": 3540,
+            "any_retained_fraction": 0.7714098932229244,
+            "fully_retained_fraction": 0.6718239267814339
+          }
+        },
+        "original_regions_by_size": {
+          "buildings": [
+            19703,
+            5408,
+            9896,
+            5467
+          ],
+          "water": [
+            839,
+            90,
+            219,
+            119
+          ],
+          "trees": [
+            11819,
+            4589,
+            8992,
+            4434
+          ]
+        },
+        "transformed_regions_by_size": {
+          "buildings": [
+            17781,
+            4641,
+            8878,
+            5548
+          ],
+          "water": [
+            763,
+            89,
+            176,
+            135
+          ],
+          "trees": [
+            10892,
+            4071,
+            8217,
+            4382
+          ]
+        }
+      },
+      "0.5": {
+        "pixel_counts": [
+          55283519,
+          37800494,
+          1902771,
+          39219557
+        ],
+        "pixel_fractions": [
+          0.4119292619713103,
+          0.28165952307722925,
+          0.014177951547013713,
+          0.2922332634044467
+        ],
+        "image_presence": [
+          512,
+          512,
+          178,
+          512
+        ],
+        "ignored": 11387,
+        "effective_crop_count": 270,
+        "mean_crop_area_fraction": 0.7862161472439766,
+        "small_retention": {
+          "buildings": {
+            "original": 5408,
+            "any_retained": 3728,
+            "fully_retained": 3357,
+            "partially_retained": 371,
+            "lost": 1680,
+            "visible_after_resize": 3728,
+            "any_retained_fraction": 0.6893491124260355,
+            "fully_retained_fraction": 0.6207470414201184
+          },
+          "water": {
+            "original": 90,
+            "any_retained": 58,
+            "fully_retained": 47,
+            "partially_retained": 11,
+            "lost": 32,
+            "visible_after_resize": 58,
+            "any_retained_fraction": 0.6444444444444445,
+            "fully_retained_fraction": 0.5222222222222223
+          },
+          "trees": {
+            "original": 4589,
+            "any_retained": 3099,
+            "fully_retained": 2794,
+            "partially_retained": 305,
+            "lost": 1490,
+            "visible_after_resize": 3099,
+            "any_retained_fraction": 0.6753105251688821,
+            "fully_retained_fraction": 0.6088472434081499
+          }
+        },
+        "original_regions_by_size": {
+          "buildings": [
+            19703,
+            5408,
+            9896,
+            5467
+          ],
+          "water": [
+            839,
+            90,
+            219,
+            119
+          ],
+          "trees": [
+            11819,
+            4589,
+            8992,
+            4434
+          ]
+        },
+        "transformed_regions_by_size": {
+          "buildings": [
+            15547,
+            3998,
+            7390,
+            5487
+          ],
+          "water": [
+            644,
+            87,
+            136,
+            138
+          ],
+          "trees": [
+            9365,
+            3449,
+            7120,
+            4213
+          ]
+        }
+      }
+    }
+  }
+}
