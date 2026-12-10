@@ -15,6 +15,14 @@ import yaml
 from scripts.watch_submission import atomic_json, digest
 
 
+def sanitize_cli_text(text, api_key=None):
+    if api_key:
+        text = text.replace(api_key, '<redacted>')
+    # A resumable upload session URI also grants access; keep it out of receipts.
+    return re.sub(r'([?&](?:upload_id|x-goog-signature|x-goog-credential|googleaccessid|signature|access_token|token)=)[^&\s\'"<>]+',
+                  r'\1<redacted>', text, flags=re.IGNORECASE)
+
+
 def submission_identity(authorization):
     if 'research_method' in authorization and 'submission_prefix' not in authorization:
         raise ValueError('Research methods require an explicit submission filename prefix')
@@ -249,10 +257,8 @@ def main():
                                 encoding='utf-8', errors='replace', timeout=timeout, **hidden)
         # Do not retain credentials even if a dependency accidentally prints them.
         secret = json.loads((Path(environment['KAGGLE_CONFIG_DIR']) / 'kaggle.json').read_text())
-        for value in [secret.get('key')]:
-            if value:
-                result.stdout = result.stdout.replace(value, '<redacted>')
-                result.stderr = result.stderr.replace(value, '<redacted>')
+        result.stdout = sanitize_cli_text(result.stdout, secret.get('key'))
+        result.stderr = sanitize_cli_text(result.stderr, secret.get('key'))
         return result
 
     def history():
