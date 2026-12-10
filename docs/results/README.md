@@ -4,9 +4,11 @@ C 方向的新实验与本历史记录分开登记，入口为 [C 阶段报告](
 
 来源：用户于 2026-12-09 确认上级 `metrics (1).csv` 是小组 Baseline 的结果。本目录 `baseline_metrics.csv` 为逐字节归档副本，未重新训练。
 
-补充确认（2026-12-10）：用户确认 Baseline 使用默认配置，并提供了其 Kaggle 截图，提交标注为 `E02 DeepLabV3+ ResNet34 epoch 40`。重新检查原始 `archive/original/pj.zip` 后确认：旧 `pj/configs/defaults.yaml` 仅保存公共参数，模型另由 `pj/configs/deeplabv3plus.yaml` 指定为 DeepLabV3+、ResNet34。旧模型实现使用 encoder_weights=None。不能把旧公共 defaults 与当前仓库加入 U-Net 设置的 defaults 直接等同。
+最新确认（2026-12-10）：用户明确更正先前误发的 DeepLabV3+ 截图，真正的项目 Baseline 为本次提供的 `submission.csv`：Private=0.57960、Public=0.51605。按用户确认，将其作为统一 ResNet34-U-Net Baseline；旧 DeepLabV3+ 分数仅保留为另一模型参考，不再代表 Baseline。
 
-已知公共参数：四十轮、batch 8、seed 42、学习率 3e-4、warmup 3、AMP、CE+Dice。与 C3 正式实验比较，Kaggle 基准标注的模型是 DeepLabV3+，本次是 U-Net+C3，另有 workers 4→0；这不是只改变采样的同架构消融。截图分数见 `kaggle_comparison.json`。历史 CSV 与该次提交的权重对应关系未通过 checkpoint 直接核验，仍保留其原始来源边界。
+用户确认 Baseline 使用默认公共参数：四十轮、batch 8、seed 42、学习率 3e-4、warmup 3、AMP、CE+Dice。原始 pj.zip 的 defaults 仅包含公共参数，模型由实验 YAML 选择；这与用户已确认的 U-Net 身份不冲突。C3 与该 Baseline 架构一致，主要研究差异为尺度采样，另有 workers 4→0。不能再以“模型架构不同”解释这次分数下降；历史权重、运行环境及推理流程仍需对应文件直接核验。
+
+本次 C3 为 Private=0.49337、Public=0.43494，差值分别为 -0.08623/-0.08111。截图来源与更正记录见 `kaggle_comparison.json`。历史 CSV 与截图提交的 checkpoint 对应关系仍未直接核验，不回填未知元数据。
 
 原文件 SHA-256：`5f8b7a736cdaf6ba2af2657435734fc81ce75f8cf3ea32310c167523668cdcc1`。
 

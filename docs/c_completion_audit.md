@@ -22,4 +22,4 @@
 | 推荐/淘汰、A/B 接口、下一问题 | `c_stage_report.md`、`c_integration.md`；候选 C3，暂不默认 C1/C4，保留 C2；下一轮优先严格预算匹配的多种子对照 |
 | 不提交数据、权重和凭据 | .gitignore 与 Git 跟踪清单核查；只归档配置、环境、派生指标和哈希；不合并 main 或 PR |
 
-独立验证与本地 checkpoint 审计均使用真实保存文件执行，未根据计划或文件名推断完成。用户随后确认公共 defaults 并提供 DeepLabV3+ 与 C3 的 Kaggle 截图，已补充配置来源和真实域负结果；旧运行环境及截图提交与历史 CSV 的 checkpoint 对应关系仍未直接核验。测试和 checkpoint 核验入口见 `c_stage_report.md`。
+独立验证与本地 checkpoint 审计均使用真实保存文件执行，未根据计划或文件名推断完成。用户后来更正误发的 DeepLabV3+ 截图，最终以 U-Net Baseline 的 Private 0.57960/Public 0.51605 与 C3 比较，真实域负结果已更新；旧运行环境及截图提交与历史 CSV 的 checkpoint 对应关系仍未直接核验。测试和 checkpoint 核验入口见 `c_stage_report.md`。

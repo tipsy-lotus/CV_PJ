@@ -1,6 +1,6 @@
 # C experiment ledger
 
-Historical baseline uses user-confirmed shared defaults; model provenance and the DeepLabV3+ Kaggle reference are documented in docs/results/README.md.
+Historical baseline uses user-confirmed shared defaults; the corrected U-Net Kaggle baseline and provenance are documented in docs/results/README.md.
 
 | Experiment | Stage | Status | Epochs | Macro Global Dice | mIoU | Small-region F1 | Peak MiB |
 |---|---|---|---:|---:|---:|---:|---:|

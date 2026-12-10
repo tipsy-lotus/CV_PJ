@@ -2,11 +2,11 @@
   "recorded_date": "2026-12-10",
   "source": "User-provided Kaggle submission screenshots; no account API query",
   "baseline": {
-    "filename": "E02-DeepLabV3plus-submission.zip",
-    "description": "E02 DeepLabV3+ ResNet34 epoch 40",
-    "private_score": 0.55261,
-    "public_score": 0.50661,
-    "architecture_evidence": "Screenshot description and original pj.zip configs/deeplabv3plus.yaml; original defaults.yaml contains common settings only"
+    "filename": "submission.csv",
+    "description": "User-corrected unified ResNet34-U-Net baseline; earlier DeepLabV3+ screenshot was sent in error",
+    "private_score": 0.57960,
+    "public_score": 0.51605,
+    "architecture_evidence": "User identifies the replacement screenshot as the project baseline; original shared defaults alone do not select architecture"
   },
   "current": {
     "filename": "C3_scale_epoch40_submission.csv",
@@ -16,8 +16,14 @@
     "submission_sha256": "1cf5db42501875de8c9e3907bebb6852f0534d53ed08aa4da25958aa6ce0155a"
   },
   "current_minus_baseline": {
-    "private": -0.05924,
-    "public": -0.07167
+    "private": -0.08623,
+    "public": -0.08111
   },
-  "interpretation": "Negative real-domain comparison; architecture and sampler both differ, so this is not a controlled C3 ablation"
+  "other_model_reference": {
+    "filename": "E02-DeepLabV3plus-submission.zip",
+    "description": "Earlier screenshot, explicitly corrected by user; not the baseline",
+    "private_score": 0.55261,
+    "public_score": 0.50661
+  },
+  "interpretation": "C3 run is worse than the user-confirmed U-Net baseline on both splits. Architecture mismatch is not an explanation for this corrected baseline comparison; checkpoint and inference provenance still require a matched audit."
 }
