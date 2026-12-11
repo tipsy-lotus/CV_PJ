@@ -312,5 +312,23 @@
   "timing_caveat": "C7 training includes per-epoch region evaluation, absent in original local baseline training; timing difference is not pure augmentation overhead.",
   "target_private_score": 0.65,
   "target_achieved": false,
-  "scoring_note": "Do not infer real-domain performance from synthetic validation. No upload has been confirmed; preserve sole server queue ownership until safely revoked."
+  "scoring_note": "Do not infer real-domain performance from synthetic validation. No upload has been confirmed; preserve sole server queue ownership until safely revoked.",
+  "frozen_source_stress_delta": {
+    "clean": {
+      "mean_dice": -0.000396632760645943,
+      "miou": -0.0007141448601711842,
+      "pixel_accuracy": -0.0006158849372064346
+    },
+    "zoom_out_half": {
+      "mean_dice": 0.2035846692729122,
+      "miou": 0.2752562583303605,
+      "pixel_accuracy": 0.10018334372674553
+    },
+    "native_half": {
+      "mean_dice": 0.04920435058124417,
+      "miou": 0.0808905414508646,
+      "pixel_accuracy": 0.033727859751706224
+    }
+  },
+  "stress_is_Kaggle_score": false
 }
