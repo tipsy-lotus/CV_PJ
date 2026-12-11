@@ -99,6 +99,8 @@ python -m experiments.train --config configs/baseline.yaml --data-root .smoke/da
 
 ## C 方向研究记录
 
+A/B/C跨域泛化的正式论文来源、可迁移模块与实验建议见 [文献调研](docs/abc_literature_review_20261211.md)，包括MixStyle、DSU、Gated-SCNN、DAFormer/HRDA及TPAMI扩展，并区分原论文结果与本项目待验证假设。
+
 C1 Weighted CE、C2 类别采样、C3 尺度采样和 C4 CSAS 的独立配置位于 `configs/class_scale/`。旧的 `configs/ablations/C.yaml` 保留为类别出现频率采样兼容模板；新研究不应混用两个配置体系。方法定义见 [C 实验协议](docs/c_protocol.md)，数据诊断见 [训练数据报告](docs/c_data_diagnosis.md)，五轮筛选见 [短实验结果](docs/results/c_short/README.md)，组合接口见 [C 集成说明](docs/c_integration.md)。四十轮正式结果与限制见 [C 阶段报告](docs/c_stage_report.md)：合成验证 Macro Global Dice 0.96217191，尚无严格 Baseline 收益或真实域改善证据。
 
 以下命令只汇总已有文件，不启动训练；未完成实验的最终分数标记为 pending：
