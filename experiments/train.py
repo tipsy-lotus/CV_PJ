@@ -21,9 +21,18 @@ from experiments.runtime import (
 )
 
 
-def train_epoch(model, loader, optimizer, scaler, config, device, epoch):
+def train_epoch(model, loader, optimizer, scaler, config, device, epoch, *, diagnostics=None):
     model.train()
     total_loss = torch.zeros((), device=device)
+    consistency = None
+    options = config.get('scale_consistency', {})
+    if (options.get('enabled') and options.get('probability', 0) > 0
+            and options.get('weight', 0) > 0 and options.get('scale', 1) < 1):
+        from experiments.scale_consistency import ScaleConsistency
+        consistency = ScaleConsistency(config, epoch)
+    main_total = torch.zeros((), device=device) if diagnostics is not None else None
+    auxiliary_total = torch.zeros((), device=device) if diagnostics is not None else None
+    attempts = 0
     count = 0
     for images, targets in tqdm(loader, desc=f"train {epoch}", leave=False):
         if not (targets != IGNORE_INDEX).any():
@@ -45,12 +54,29 @@ def train_epoch(model, loader, optimizer, scaler, config, device, epoch):
         else:
             loss = segmentation_loss(output, targets, loss_options)
         scaler.scale(loss).backward()
+        report_loss = loss.detach()
+        if diagnostics is not None:
+            main_total += loss.detach() * len(images)
+        if consistency is not None:
+            # The main graph has been freed; its detached logits anchor the extra view.
+            auxiliary = consistency.loss(model, images, targets, output, scaler.is_enabled())
+            if auxiliary is not None:
+                scaler.scale(auxiliary).backward()
+                report_loss = report_loss + auxiliary.detach()
+                if diagnostics is not None:
+                    auxiliary_total += auxiliary.detach() * len(images)
         scaler.step(optimizer)
         scaler.update()
-        total_loss += loss.detach() * len(images)
+        attempts += 1
+        total_loss += report_loss * len(images)
         count += len(images)
     if not count:
         raise ValueError("Training epoch contains no labeled pixels")
+    if diagnostics is not None:
+        diagnostics.update(consistency.stats if consistency is not None else {})
+        diagnostics.update(main_images=count, optimizer_step_attempts=attempts,
+                           main_loss=main_total.item()/count,
+                           weighted_auxiliary_loss=auxiliary_total.item()/count)
     return total_loss.item() / count
 
 
@@ -103,6 +129,8 @@ def main():
         parser.error("Size must be a multiple of 32 and at least 64")
     if not 0 < config["data"]["crop_min_scale"] <= 1:
         parser.error("Crop minimum scale must be in (0, 1]")
+    from experiments.config import validate_config
+    validate_config(config)  # Validate resolved CLI geometry/schedule as well as the YAML.
 
     seed = config["experiment"]["seed"]
     seed_everything(seed)
@@ -201,7 +229,10 @@ def main():
         rate = learning_rate(epoch, training)
         for group in optimizer.param_groups:
             group["lr"] = rate
-        train_loss = train_epoch(model, train_loader, optimizer, scaler, config, device, epoch)
+        from experiments.scale_consistency import enabled as consistency_enabled
+        diagnostics = {} if consistency_enabled(config) or training.get('record_diagnostics', False) else None
+        train_loss = train_epoch(model, train_loader, optimizer, scaler, config, device, epoch,
+                                 diagnostics=diagnostics)
         scores = evaluate(model, val_loader, config, device, with_loss=True)
         elapsed = perf_counter() - epoch_start
         row = {
@@ -215,6 +246,12 @@ def main():
         row["peak_cuda_mb"] = torch.cuda.max_memory_allocated(device)/1024**2 if device.type == "cuda" else 0
         if "small_region_f1" in scores:
             row["small_region_f1"] = scores["small_region_f1"]
+        if diagnostics is not None:
+            row.update(train_main_loss=diagnostics['main_loss'],
+                       train_weighted_auxiliary_loss=diagnostics['weighted_auxiliary_loss'],
+                       optimizer_step_attempts=diagnostics['optimizer_step_attempts'],
+                       auxiliary_batches=diagnostics.get('auxiliary_batches', 0))
+            replace_json(output / f"training_diagnostics_epoch_{epoch}.json", diagnostics)
         history.append(row)
         improved = scores["mean_dice"] > best_mean_dice
         if improved:

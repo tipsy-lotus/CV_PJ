@@ -23,6 +23,16 @@ def sanitize_cli_text(text, api_key=None):
                   r'\1<redacted>', text, flags=re.IGNORECASE)
 
 
+def matches_for_run(rows, run, marker):
+    """One experiment may not produce a second submission under a changed CSV hash."""
+    prefix = f"CV_PJ|{run}|"
+    run_rows = [row for row in rows if prefix in (row.get('description') or '')]
+    matches = [row for row in run_rows if marker in (row.get('description') or '')]
+    if len(run_rows) > 1 or (run_rows and len(matches) != 1):
+        raise ValueError('Experiment already has an ambiguous or different-hash submission; no automatic upload')
+    return matches
+
+
 def submission_identity(authorization):
     if 'research_method' in authorization and 'submission_prefix' not in authorization:
         raise ValueError('Research methods require an explicit submission filename prefix')
@@ -37,7 +47,7 @@ def submission_identity(authorization):
 
 def validate_research_config(config):
     """Exact config hash is required separately; also enforce the C-only phase."""
-    from experiments.config import validate_target_crop
+    from experiments.config import validate_config, validate_target_crop
     validate_target_crop(config)
     allowed = {'weighted_ce', 'class_aware_sampling', 'scale_aware_sampling', 'csas'}
     forbidden = {'color_jitter', 'mixstyle', 'fourier_style_mix', 'adaptive_style',
@@ -47,6 +57,14 @@ def validate_research_config(config):
         raise ValueError('Expected complete boolean C-only module configuration')
     if any(modules[name] for name in forbidden):
         raise ValueError('A/B modules are outside this phase authorization')
+    context = config.get('context_scale', {})
+    if not isinstance(context, dict):
+        raise ValueError('context_scale must be a mapping')
+    consistency = config.get('scale_consistency', {})
+    if not isinstance(consistency, dict):
+        raise ValueError('scale_consistency must be a mapping')
+    if context or consistency:
+        validate_config(config)
     training, data = config['training'], config['data']
     if (training.get('batch_size') != 8 or training.get('workers') != 4
             or training.get('amp') is not True or training.get('warmup_epochs') != 3
@@ -58,7 +76,12 @@ def validate_research_config(config):
         raise ValueError('Invalid crop scale')
     crop = config.get('target_crop', {})
     retaining = crop.get('enabled', False) and crop.get('guided_probability', 0) > 0
-    if not any(modules[name] for name in allowed) and scale == .8 and not retaining:
+    context = config.get('context_scale', {})
+    shrinking = (context.get('enabled', False) and context.get('probability', 0) > 0
+                 and context.get('min_scale', 1) < 1)
+    consistent = (consistency.get('enabled', False) and consistency.get('probability', 0) > 0
+                  and consistency.get('weight', 0) > 0 and consistency.get('scale', 1) < 1)
+    if not any(modules[name] for name in allowed) and scale == .8 and not retaining and not shrinking and not consistent:
         raise ValueError('Baseline repetition is outside this phase authorization')
 
 
@@ -125,10 +148,11 @@ def ready_csv(folder, authorization):
         raise ValueError('A single explicit upload authorization is required')
     if folder.name != authorization['allowed_run']:
         raise ValueError('Run is outside the upload authorization')
-    server = authorization.get('execution_location') == 'server'
-    if server:
+    native = authorization.get('execution_location') in {'server', 'local_native'}
+    path_type = Path if authorization.get('execution_location') == 'local_native' else PurePosixPath
+    if native:
         manifest = json.loads((folder / 'submission_ready.json').read_text(encoding='utf-8'))
-        # Server artifacts have never passed through the download verifier.
+        # Native artifacts have never passed through the download verifier.
         # Verify every file locally, including config and checkpoint, before POST.
         for item in manifest['artifacts']:
             artifact = Path(item['path']).resolve()
@@ -141,14 +165,14 @@ def ready_csv(folder, authorization):
         if sync.get('state') != 'completed' or not sync.get('all_sha256_verified'):
             raise ValueError('Download is not fully verified')
         manifest = json.loads((folder / 'download_manifest.json').read_text(encoding='utf-8'))
-    if PurePosixPath(manifest['run_dir']).name != folder.name:
+    if path_type(manifest['run_dir']).name != folder.name:
         raise ValueError('Manifest run identity mismatch')
     artifacts = [item for item in manifest['artifacts']
-                 if PurePosixPath(item['path']).name == 'submission.csv']
+                 if path_type(item['path']).name == 'submission.csv']
     if len(artifacts) != 1:
         raise ValueError('Expected exactly one submission artifact')
-    path = Path(artifacts[0]['path']) if server else folder / 'submission.csv'
-    validation_path = path.parent / 'submission_validation.json' if server else folder / 'submission_validation.json'
+    path = Path(artifacts[0]['path']) if native else folder / 'submission.csv'
+    validation_path = path.parent / 'submission_validation.json' if native else folder / 'submission_validation.json'
     validation = json.loads(validation_path.read_text(encoding='utf-8'))
     if validation != manifest['validation']:
         raise ValueError('Submission validation report mismatch')
@@ -161,7 +185,7 @@ def ready_csv(folder, authorization):
     if len(artifacts) != 1 or artifacts[0]['sha256'] != actual:
         raise ValueError('CSV is absent from the verified artifact list')
     config = yaml.safe_load((folder / 'config.yaml').read_text(encoding='utf-8'))
-    if (server or authorization.get('research_method')) and digest(folder / 'config.yaml') != authorization.get('config_sha256'):
+    if (native or authorization.get('research_method')) and digest(folder / 'config.yaml') != authorization.get('config_sha256'):
         raise ValueError('Server configuration was not authorized')
     if (config['model'] != {'name': 'unet', 'encoder': 'resnet34'}
             or config['training']['epochs'] != 40 or config['experiment']['seed'] != 42):
@@ -202,8 +226,8 @@ def main():
     initial = json.loads(auth_path.read_text(encoding='utf-8'))
     if Path(initial['allowed_run']).name != initial['allowed_run']:
         raise ValueError('Expected a single authorized run basename')
-    server = initial.get('execution_location') == 'server'
-    folder = repo / 'outputs' / initial['allowed_run'] if server else repo / 'outputs' / 'remote_runs' / initial['allowed_run']
+    native = initial.get('execution_location') in {'server', 'local_native'}
+    folder = repo / 'outputs' / initial['allowed_run'] if native else repo / 'outputs' / 'remote_runs' / initial['allowed_run']
     folder.mkdir(parents=True, exist_ok=True)
     lock = (folder / '.kaggle_upload.lock').open('a+b')
     try:
@@ -280,14 +304,14 @@ def main():
     try:
         if ledger.get('state') == 'scored':
             return
-        manifest_name = 'submission_ready.json' if server else 'download_manifest.json'
+        manifest_name = 'submission_ready.json' if native else 'download_manifest.json'
         while not (folder / manifest_name).exists():
             authorization()
-            sync_path = folder / ('postprocess_status.json' if server else 'sync_status.json')
+            sync_path = folder / ('postprocess_status.json' if native else 'sync_status.json')
             if sync_path.exists() and json.loads(sync_path.read_text()).get('state') in {'server_postprocess_failed', 'failed'}:
                 state('needs_attention', note='Server submission generation failed; no upload attempted.')
                 return
-            state('waiting_for_validated_server_artifacts' if server else 'waiting_for_validated_download')
+            state('waiting_for_validated_native_artifacts' if native else 'waiting_for_validated_download')
             time.sleep(max(10, args.poll_seconds))
         auth = authorization()
         source, sha, epoch = ready_csv(folder, auth)
@@ -300,7 +324,7 @@ def main():
         if digest(staged) != sha:
             raise ValueError('Upload staging changed CSV bytes')
         rows = history()
-        matches = [row for row in rows if marker in (row.get('description') or '')]
+        matches = matches_for_run(rows, folder.name, marker)
         if matches:
             ref = int(matches[0]['ref'])
             state('submitted', submission_ref=ref, recovered_existing_submission=True)
@@ -323,7 +347,7 @@ def main():
                 ref = int(match.group(1))
             else:
                 rows = history()
-                matches = [row for row in rows if marker in (row.get('description') or '')]
+                matches = matches_for_run(rows, folder.name, marker)
                 if not matches:
                     state('manual_review_required', reason='Upload response did not identify a submission; no automatic re-upload.',
                           cli_exit_code=response.returncode)

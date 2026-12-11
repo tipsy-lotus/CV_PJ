@@ -302,9 +302,12 @@
     "score": null,
     "note": "Generated and validated; not uploaded to Kaggle"
   },
-  "kaggle_score": null,
-  "submission_ref": null,
-  "submission_state": "generated_validated_transfer_blocked_server_offline",
+  "kaggle_score": {
+    "private": 0.49523,
+    "public": 0.45212
+  },
+  "submission_ref": 59711215,
+  "submission_state": "scored",
   "server_last_seen_utc": "2026-12-11T16:10:00.1Z",
   "same_validation_region_truth_support_verified": true,
   "training_seconds": 32437.12785509999,
@@ -312,7 +315,7 @@
   "timing_caveat": "C7 training includes per-epoch region evaluation, absent in original local baseline training; timing difference is not pure augmentation overhead.",
   "target_private_score": 0.65,
   "target_achieved": false,
-  "scoring_note": "Do not infer real-domain performance from synthetic validation. No upload has been confirmed; preserve sole server queue ownership until safely revoked.",
+  "scoring_note": "Official score independently verified; no real-domain improvement. Source-pressure gains did not predict this round score. Local baseline score comparison retains user screenshot provenance.",
   "frozen_source_stress_delta": {
     "clean": {
       "mean_dice": -0.000396632760645943,
@@ -330,5 +333,12 @@
       "pixel_accuracy": 0.033727859751706224
     }
   },
-  "stress_is_Kaggle_score": false
+  "stress_is_Kaggle_score": false,
+  "server_connection_recovered": true,
+  "private_vs_historical_baseline": -0.08437,
+  "public_vs_historical_baseline": -0.06392999999999999,
+  "private_vs_local_baseline_user_report": -0.03360000000000002,
+  "public_vs_local_baseline_user_report": -0.046089999999999964,
+  "actual_upload_attempts": 1,
+  "transport_recoveries_used": 0
 }

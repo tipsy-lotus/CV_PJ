@@ -49,3 +49,36 @@ def test_invalid_submission_is_rejected(tmp_path, corruption):
     write_csv(path, rows)
     with pytest.raises(ValueError):
         validate_submission(path, masks, images)
+
+
+def test_windows_process_roots_exclude_venv_child_and_workers(monkeypatch):
+    from types import SimpleNamespace
+    from scripts import watch_submission as watcher
+    import json
+    rows = [dict(ProcessId=10, ParentProcessId=1),
+            dict(ProcessId=11, ParentProcessId=10),
+            dict(ProcessId=12, ParentProcessId=11),
+            dict(ProcessId=20, ParentProcessId=1)]
+    monkeypatch.setattr(watcher.subprocess, 'run', lambda *a, **k:
+                        SimpleNamespace(returncode=0, stdout=json.dumps(rows)))
+    assert watcher.windows_training_processes() == [10, 20]
+
+
+def test_windows_process_query_failure_cannot_signal_gpu_idle(monkeypatch):
+    from types import SimpleNamespace
+    from scripts import watch_submission as watcher
+    monkeypatch.setattr(watcher.subprocess, 'run', lambda *a, **k:
+                        SimpleNamespace(returncode=1, stdout=''))
+    with pytest.raises(RuntimeError, match='Cannot verify'):
+        watcher.windows_training_processes()
+
+
+def test_independent_evaluation_rejects_changed_checkpoint_before_gpu(tmp_path):
+    from scripts import watch_submission as watcher
+    import json
+    (tmp_path/'config.yaml').write_text('training: {workers: 0}', encoding='utf-8')
+    (tmp_path/'final_results.json').write_text(json.dumps(dict(best_epoch=40)))
+    (tmp_path/'best_checkpoint.pth').write_bytes(b'changed checkpoint')
+    (tmp_path/'evaluation_checkpoint_binding.json').write_text(json.dumps(dict(checkpoint_sha256='old')))
+    with pytest.raises(ValueError, match='Checkpoint changed'):
+        watcher.evaluate_completed(tmp_path, tmp_path, lambda *a, **k: None)

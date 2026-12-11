@@ -27,7 +27,7 @@ def test_sampler_and_weighted_loss(tmp_path):
     assert torch.isfinite(x.grad).all()
 
 
-@pytest.mark.parametrize("method", ["baseline", "csas", "c7"])
+@pytest.mark.parametrize("method", ["baseline", "csas", "c7", "c8"])
 def test_epoch_resume_equivalence(tmp_path, method):
     create(tmp_path/'data')
     env = dict(os.environ,OMP_NUM_THREADS='2',MKL_NUM_THREADS='2')
@@ -39,6 +39,11 @@ def test_epoch_resume_equivalence(tmp_path, method):
     if method=='c7':
         path=tmp_path/'c7.yaml'
         path.write_text(yaml.safe_dump({'context_scale':{'enabled':True,'probability':1.,'min_scale':.7,'max_scale':.9}}))
+        config_path=str(path)
+    if method=='c8':
+        path=tmp_path/'c8.yaml'
+        path.write_text(yaml.safe_dump({'scale_consistency':{'enabled':True,'probability':1.,
+            'scale':.5,'weight':.1,'warmup_epochs':0,'ramp_epochs':1,'boundary_radius':1}}))
         config_path=str(path)
     command = [sys.executable,'-m','experiments.train','--config',config_path,
                '--data-root',str(tmp_path/'data'),'--size','64','--epochs','2',
@@ -63,3 +68,7 @@ def test_epoch_resume_equivalence(tmp_path, method):
         rows=list(csv.DictReader(f))
     assert [r['epoch'] for r in rows] == ['1','2']
     assert 'dice_water' in rows[0] and 'peak_cuda_mb' in rows[0]
+    if method=='c8':
+        assert all(int(r['auxiliary_batches']) == 2 for r in rows)
+        assert all(int(r['optimizer_step_attempts']) == 2 for r in rows)
+        assert (tmp_path/'split/training_diagnostics_epoch_2.json').exists()

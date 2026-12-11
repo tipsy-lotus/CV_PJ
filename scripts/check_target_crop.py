@@ -100,7 +100,7 @@ def assert_gpu_idle():
             raise RuntimeError('Existing GPU work must finish before engineering check')
 
 
-def engineering(config, pairs):
+def engineering(config, pairs, *, epoch=0):
     import torch
     from experiments.runtime import make_loader, seed_everything, amp_enabled
     from experiments.train import train_epoch
@@ -126,12 +126,15 @@ def engineering(config, pairs):
         checked['optimizer_steps'] += 1
     hook = optimizer.register_step_pre_hook(check_step)
     torch.cuda.reset_peak_memory_stats();torch.cuda.synchronize();start = perf_counter()
-    loss = train_epoch(model, loader, optimizer, scaler, config, device, epoch=0)
+    diagnostics = {}
+    loss = train_epoch(model, loader, optimizer, scaler, config, device, epoch=epoch,
+                       diagnostics=diagnostics)
     torch.cuda.synchronize();seconds=perf_counter()-start;hook.remove()
     if not math.isfinite(loss) or checked['optimizer_steps'] < 1:raise ValueError('AMP engineering check did not perform a finite optimization step')
     return dict(purpose='two real training batches only; temporary model; no validation, saved weights or formal experiment',
         batch_size=batch, batches=len(loader), loss=loss, seconds=seconds, **checked,
         amp=scaler.is_enabled(), amp_scale_after=scaler.get_scale(), gpu=torch.cuda.get_device_name(),
+        training_diagnostics=diagnostics,
         peak_allocated_mib=torch.cuda.max_memory_allocated()/2**20, peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20)
 
 

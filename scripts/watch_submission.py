@@ -27,6 +27,8 @@ def atomic_json(path, value):
 
 def training_processes():
     """DataLoader forks share the command line: keep only their root process."""
+    if os.name == 'nt':
+        return windows_training_processes()
     processes = {}
     for directory in Path('/proc').glob('[0-9]*'):
         try:
@@ -41,6 +43,67 @@ def training_processes():
         except (OSError, StopIteration, ValueError, UnicodeError):
             continue
     return sorted(pid for pid, parent in processes.items() if parent not in processes)
+
+
+def windows_training_processes():
+    command = ("@(Get-CimInstance Win32_Process -Filter \"Name = 'python.exe'\" | "
+               "Where-Object { $_.CommandLine -match '-m\\s+experiments\\.train(\\s|$)' } | "
+               "Select-Object ProcessId,ParentProcessId) | ConvertTo-Json -Compress")
+    result = subprocess.run(['powershell.exe', '-NoProfile', '-Command', command],
+                            capture_output=True, text=True, timeout=30,
+                            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+    if result.returncode:
+        raise RuntimeError('Cannot verify Windows training processes; do not assume GPU idle')
+    rows = json.loads(result.stdout) if result.stdout.strip() else []
+    if isinstance(rows, dict):
+        rows = [rows]
+    parents = {int(row['ProcessId']):int(row['ParentProcessId']) for row in rows}
+    return sorted(pid for pid, parent in parents.items() if parent not in parents)
+
+
+def evaluate_completed(repo, run, state):
+    """Delegate frozen validation and fixed error examples to existing entry points."""
+    import yaml
+    config = yaml.safe_load((run/'config.yaml').read_text(encoding='utf-8'))
+    final = json.loads((run/'final_results.json').read_text(encoding='utf-8'))
+    checkpoint = run/'best_checkpoint.pth'
+    sha = digest(checkpoint)
+    binding = run/'evaluation_checkpoint_binding.json'
+    if binding.exists():
+        if json.loads(binding.read_text())['checkpoint_sha256'] != sha:
+            raise ValueError('Checkpoint changed after independent evaluation began')
+    else:
+        atomic_json(binding, dict(checkpoint_sha256=sha, best_epoch=final['best_epoch']))
+    output = run/'evaluation_verified.json'
+    hidden = dict(creationflags=subprocess.CREATE_NO_WINDOW) if os.name == 'nt' else {}
+    if not output.exists():
+        state('evaluating_best_checkpoint')
+        subprocess.run([sys.executable, '-u', '-m', 'experiments.evaluate', '--checkpoint', str(checkpoint),
+                        '--device', 'cuda', '--workers', str(config['training']['workers']),
+                        '--output', str(output)], cwd=repo, check=True, **hidden)
+    result = json.loads(output.read_text(encoding='utf-8'))
+    if result['validation_count'] != 6020:
+        raise ValueError('Independent evaluation must use all 6020 validation images')
+    difference = abs(result['clean']['mean_dice']-final['best_mean_dice'])
+    if difference > 1e-6 or digest(checkpoint) != sha:
+        raise ValueError('Independent evaluation disagrees with selected checkpoint')
+    exact = {k:v for k,v in final['validation'].items() if k != 'loss'} == result['clean']
+    atomic_json(run/'independent_evaluation_audit.json', dict(validation_count=6020,
+        checkpoint_sha256=sha, mean_dice_absolute_difference=difference,
+        all_common_metrics_exact=exact, best_epoch=final['best_epoch']))
+    if (run/'STOP_AFTER_EPOCH').exists():
+        return
+    error_binding = run/'error_analysis_ready.json'
+    if not error_binding.exists():
+        error_dir = run/'validation_errors_32'
+        if error_dir.exists():
+            error_dir = run/('validation_errors_32_attempt_'+datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S'))
+        state('analyzing_fixed_validation_errors')
+        subprocess.run([sys.executable, '-u', '-m', 'scripts.error_analysis', '--checkpoint', str(checkpoint),
+                        '--data-root', str(config['data']['root']), '--device', 'cuda', '--limit', '32',
+                        '--output', str(error_dir)], cwd=repo, check=True, **hidden)
+        atomic_json(error_binding, dict(directory=str(error_dir), checkpoint_sha256=sha,
+            analysis_sha256=digest(error_dir/'analysis.json'), samples=32))
 
 
 def validate_submission(csv_path, masks, images):
@@ -90,8 +153,8 @@ def validate_submission(csv_path, masks, images):
 def finish(repo, run, test_dir, expected_images, state):
     import torch
     import yaml
-    config = yaml.safe_load((run / 'config.yaml').read_text())
-    final = json.loads((run / 'final_results.json').read_text())
+    config = yaml.safe_load((run / 'config.yaml').read_text(encoding='utf-8'))
+    final = json.loads((run / 'final_results.json').read_text(encoding='utf-8'))
     with (run / 'metrics.csv').open(newline='') as stream:
         history = list(csv.DictReader(stream))
     if len(history) != config['training']['epochs'] or len(history) > 40:
@@ -142,16 +205,22 @@ def main():
     parser.add_argument('--test-dir', type=Path, required=True)
     parser.add_argument('--expected-images', type=int, default=946)
     parser.add_argument('--poll-seconds', type=int, default=60)
+    parser.add_argument('--evaluate', action='store_true', help='Independently evaluate the selected weights and save 32 fixed validation examples')
     args = parser.parse_args()
     repo = args.repo.resolve()
     run = (repo / args.run_dir).resolve()
     if not run.is_relative_to(repo / 'outputs') or not (run / 'config.yaml').is_file():
         raise ValueError('Expected existing project output directory')
-    import fcntl
-    lock = (run / '.submission_watch.lock').open('a')
+    lock = (run / '.submission_watch.lock').open('a+b')
     try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
+        if os.name == 'nt':
+            import msvcrt
+            lock.write(b'1'); lock.flush(); lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
         raise SystemExit('A submission watcher already owns this run')
     last = {}
 
@@ -170,7 +239,15 @@ def main():
                 state('ready', **json.loads((run / 'submission_ready.json').read_text()))
                 return
             processes = training_processes()
+            if (run/'STOP_AFTER_EPOCH').exists() and not processes:
+                state('paused_checkpoint_saved')
+                return
             if (run / 'final_results.json').exists() and not processes:
+                if args.evaluate:
+                    evaluate_completed(repo, run, state)
+                if (run/'STOP_AFTER_EPOCH').exists():
+                    state('paused_checkpoint_saved')
+                    return
                 finish(repo, run, args.test_dir.resolve(), args.expected_images, state)
                 return
             history = []

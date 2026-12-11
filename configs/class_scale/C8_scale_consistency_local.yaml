@@ -1,0 +1,50 @@
+# Exploratory phase2 candidate after C7 ref59711215; no target-data training.
+experiment:
+  name: C8_scale_consistency_local_seed42
+  seed: 42
+data:
+  root: ../data/syntheworld
+  size: 512
+  crop_min_scale: 0.8
+training:
+  epochs: 40
+  batch_size: 8
+  workers: 4
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  warmup_epochs: 3
+  amp: true
+  record_diagnostics: true
+loss:
+  ce_weight: 1.0
+  dice_weight: 1.0
+  class_weights: null
+modules:
+  color_jitter: false
+  mixstyle: false
+  boundary_head: false
+  weighted_ce: false
+  class_aware_sampling: false
+  fourier_style_mix: false
+  adaptive_style: false
+  boundary_guided_skip: false
+  scale_aware_sampling: false
+  csas: false
+evaluation:
+  region_min_area: 6.103515625e-05
+  region_thresholds:
+  - null
+  - - 0.002178192138671875
+    - 0.0065765380859375
+  - - 0.009402275085449219
+    - 0.021209716796875
+  - - 0.001338958740234375
+    - 0.00972747802734375
+scale_consistency:
+  enabled: true
+  probability: 0.25
+  scale: 0.75
+  weight: 0.1
+  warmup_epochs: 3
+  ramp_epochs: 3
+  boundary_radius: 2

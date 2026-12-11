@@ -1,0 +1,9 @@
+{
+  "ref": 59711215,
+  "fileName": "C7_context_scale_local_epoch40_seed42_submission.csv",
+  "date": "2026-12-11T17:01:24.280000",
+  "description": "C7 context-preserving shrink q0.25 s0.7-0.9; local CUDA; seed42; best epoch 40; CV_PJ|C7_local_20261211_152439|sha=c4a50be4c9e801ba",
+  "status": "SubmissionStatus.COMPLETE",
+  "publicScore": "0.45212",
+  "privateScore": "0.49523"
+}

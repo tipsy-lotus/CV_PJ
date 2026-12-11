@@ -1,0 +1,15 @@
+{
+  "state": "scored",
+  "uploader_pid": 3699,
+  "updated_utc": "2026-12-11T17:02:33.654457+00:00",
+  "upload_attempts": 1,
+  "transport_recoveries_used": 0,
+  "recovery_proof_sha256": null,
+  "csv_sha256": "c4a50be4c9e801bac5379b8b78196804d033ef90c94759517b58f8806bc2c804",
+  "marker": "CV_PJ|C7_local_20261211_152439|sha=c4a50be4c9e801ba",
+  "competition": "ground-cover-segmentation-challenge-by-duality-ai-lunate-ai",
+  "upload_file": "/home/abc/cv_pj_workspace/CV_PJ/outputs/C7_local_20261211_152439/C7_context_scale_local_epoch40_seed42_submission.csv",
+  "submission_ref": 59711215,
+  "public_score": "0.45212",
+  "private_score": "0.49523"
+}

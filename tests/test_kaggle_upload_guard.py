@@ -2,6 +2,7 @@ import csv
 import json
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 import yaml
@@ -127,6 +128,38 @@ def test_server_ready_does_not_require_laptop_download(tmp_path):
     (folder / 'download_manifest.json').unlink()
     (folder / 'sync_status.json').unlink()
     assert ready_csv(folder, auth)[1] == sha
+
+
+def test_local_native_uses_local_paths_and_verifies_all_artifacts(tmp_path):
+    folder, auth, sha = server_fixture(tmp_path)
+    auth['execution_location'] = 'local_native'
+    path = folder/'submission_ready.json'
+    manifest = json.loads(path.read_text())
+    manifest['run_dir'] = str(folder)
+    for item in manifest['artifacts']:
+        item['path'] = str(folder/Path(item['path']).name)
+    path.write_text(json.dumps(manifest))
+    (folder/'sync_status.json').unlink()
+    (folder/'download_manifest.json').unlink()
+    assert ready_csv(folder, auth)[1] == sha
+    with (folder/'submission.csv').open('a') as f:
+        f.write('tampered\n')
+    with pytest.raises(ValueError, match='digest mismatch'):
+        ready_csv(folder, auth)
+
+
+def test_scored_local_native_never_reuploads(tmp_path, monkeypatch):
+    folder = tmp_path/'outputs'/'native_run';folder.mkdir(parents=True)
+    (folder/'kaggle_upload_status.json').write_text(json.dumps({'state':'scored','submission_ref':42}))
+    authorization = tmp_path/'native_auth.json'
+    authorization.write_text(json.dumps({'allowed_run':'native_run','execution_location':'local_native',
+        'user_authorized':False,'max_new_submissions':1,'competition':'test'}))
+    def no_network(*args, **kwargs):
+        raise AssertionError('A scored native run must not invoke network or wait')
+    monkeypatch.setattr(subprocess,'run',no_network)
+    monkeypatch.setattr('scripts.upload_finished_submission.time.sleep',no_network)
+    monkeypatch.setattr(sys,'argv',['uploader','--repo',str(tmp_path),'--authorization',str(authorization)])
+    uploader_main()
 
 
 @pytest.mark.parametrize('problem', ['changed_config', 'changed_artifact', 'escaping_path'])

@@ -27,6 +27,37 @@ def validate_target_crop(config):
 
 def validate_config(config):
     validate_target_crop(config)
+    consistency = config.get('scale_consistency', {})
+    if not isinstance(consistency, dict):
+        raise ValueError('scale_consistency must be a mapping')
+    if consistency:
+        keys = {'enabled', 'probability', 'scale', 'weight', 'warmup_epochs',
+                'ramp_epochs', 'boundary_radius'}
+        if set(consistency) != keys or type(consistency['enabled']) is not bool:
+            raise ValueError('Invalid scale_consistency configuration')
+        if any(type(consistency[k]) not in (int, float) or not math.isfinite(consistency[k])
+               for k in ('probability', 'scale', 'weight')):
+            raise ValueError('Scale consistency numeric parameters must be finite')
+        if not (0 <= consistency['probability'] <= 1 and 0 < consistency['scale'] <= 1
+                and 0 <= consistency['weight'] <= 1):
+            raise ValueError('Invalid scale consistency probability, scale or weight')
+        if (type(consistency['warmup_epochs']) is not int or consistency['warmup_epochs'] < 0
+                or type(consistency['ramp_epochs']) is not int or consistency['ramp_epochs'] < 1
+                or type(consistency['boundary_radius']) is not int
+                or not 0 <= consistency['boundary_radius'] <= 8):
+            raise ValueError('Invalid scale consistency schedule or boundary radius')
+        if consistency['enabled'] and (any(config['modules'].values())
+                or config.get('context_scale', {}).get('enabled')
+                or config.get('target_crop', {}).get('enabled')
+                or config.get('class_scale', {}).get('enabled')):
+            raise ValueError('Validate scale_consistency independently of other A/B/C modules')
+        active = (consistency['enabled'] and consistency['probability'] > 0
+                  and consistency['weight'] > 0 and consistency['scale'] < 1)
+        if active:
+            size = config['data']['size']
+            resized = max(32, round(size*consistency['scale']/32)*32)
+            if resized >= size or consistency['warmup_epochs'] >= config['training']['epochs']:
+                raise ValueError('Scale consistency must change resolution and activate within the epoch budget')
     context = config.get('context_scale', {})
     if not isinstance(context, dict):
         raise ValueError('context_scale must be a mapping')
