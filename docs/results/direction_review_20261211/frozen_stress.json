@@ -1,0 +1,2523 @@
+{
+  "purpose": "frozen source-validation stress diagnostic; not a training or target-domain result",
+  "seed": 42,
+  "count": 128,
+  "size": 512,
+  "batch_size": 4,
+  "amp": true,
+  "manifest_sha256": "15ea8103792d9399242d8c1434c85a46e92aeb342fc4696aeee127853a8926d7",
+  "script_sha256": "58a13316cedb50a80dcda935e668025b1870979a6781cc6a033a5b8579eefc15",
+  "git_commit": "c21881a221018c3bd6311a26eda898566a8504d6",
+  "git_dirty": true,
+  "environment": {
+    "python": "3.9.25",
+    "torch": "2.5.1",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "cuda": "12.1"
+  },
+  "samples": [
+    {
+      "id": "512-1/0000000305-1",
+      "image_sha256": "44a9c199e1d19ce070563df91e7922d4189a3872ba7a075ebb2b9224539eb43e",
+      "mask_sha256": "77373c7195527470526fec119edf64e3e5c9480051827ee60eb1f31a9e99d1e0"
+    },
+    {
+      "id": "512-1/0000001081-1",
+      "image_sha256": "4729a020ed3b3b6e0558652dc354aa8e3ac2c5b1776ba88330b8636865a5b6c8",
+      "mask_sha256": "1e30290544b2507a54402632fc8fd1c3fe99037c36d888d88dfd599e099005ea"
+    },
+    {
+      "id": "512-1/0000001137-1",
+      "image_sha256": "d4fb6747cb1198d566e72b4c378b89413cb4c23121210811efe2e01cdb376726",
+      "mask_sha256": "8ca4b354a8bfcdb34b78dc6b5c7ce5c8776616c2a4d4d34fe6a418943c517311"
+    },
+    {
+      "id": "512-1/0000001256-1",
+      "image_sha256": "ea95704483ddce149471fa1a7f104964c32594bd022544240904151223e5cea3",
+      "mask_sha256": "503c9338226fe05db8132a68c4fb2ac253b1b7a721ad64cf673cca3f14c90327"
+    },
+    {
+      "id": "512-1/0000001323-1",
+      "image_sha256": "f53de0863fe146582ecc3ef265359386657a2c9343f92774a7307ba0c9fca20f",
+      "mask_sha256": "e8552d24e51094c3d31e4450a530ea7904011c7951ba36667b3ca74ec7fd2cc8"
+    },
+    {
+      "id": "512-1/0000001330-1",
+      "image_sha256": "7d3685f9afa330958ded3a742d7c2d570205f2f996bad5aa6dfd00d636473ad1",
+      "mask_sha256": "d5fec99d193b3048c33fcaf7a53522afb50f8e17c5db224e0d339402616ab11c"
+    },
+    {
+      "id": "512-1/0000001820-1",
+      "image_sha256": "d1bcfaef907d051cf511efcf8b2b8a99784e8b65af5adb97004161e82a2a5645",
+      "mask_sha256": "cfd21a5d1d573028a1ae7b0243bb4addee14c5d8a5bf8d68b1a05633ff8da2f0"
+    },
+    {
+      "id": "512-1/0000001900-1",
+      "image_sha256": "03418f2a94b067b0e109f7c341f07e2831eee42ee64063c33c99a490c2ac88b5",
+      "mask_sha256": "10ccf0a616e3ee9d1539dba81ee3c56392552a48925eb3117313494c9bc3be87"
+    },
+    {
+      "id": "512-1/0000002309-1",
+      "image_sha256": "332699c911d3b0a2b86a132c9bee0e66ebda5561880421952cef4c0b8a196bf9",
+      "mask_sha256": "e54ba9be1e8d57309b7d7b680b7f93ebe5917e858159b178e7204bfe0831aac1"
+    },
+    {
+      "id": "512-1/0000002667-1",
+      "image_sha256": "c9f5e09aa9b9b333a60356506eae0a4e531d2159457bd7965225adc6759b568a",
+      "mask_sha256": "4c7c5f186eab7cb8de166a3dfbd9436868a2b3489b3775df4abb9be798d411c8"
+    },
+    {
+      "id": "512-1/0000002767-1",
+      "image_sha256": "89b7482a252a63ee03720ca458ab17022902e7d29555b7b60d42dd05253ac418",
+      "mask_sha256": "332da996ad655f1708946afb70a03b5cc51595d28a1ab6e9cad4a6ae52d23015"
+    },
+    {
+      "id": "512-1/0000002855-1",
+      "image_sha256": "8259b93b1c1f275e712a32b5a1eb4045003cc39cc15317b985437bbff3e2e011",
+      "mask_sha256": "371474dc22b67ee7ce424899d71a60dafa39b973386f768c423362399e2b2b24"
+    },
+    {
+      "id": "512-1/0000003214-1",
+      "image_sha256": "c2b4072e80a7591fa2ff446ca88d4eb0c912ba9d1b657b4ae91f8a678c33730e",
+      "mask_sha256": "accfa762f2d11619b7817faf3c6d2e09277249841dd1f4bf5fde3a68d987a348"
+    },
+    {
+      "id": "512-1/0000003240-1",
+      "image_sha256": "b5dd1139485cc5a0e6928ed3484d27ced22cde21b2d164c9ca62f25672fc0cc0",
+      "mask_sha256": "276b58284e93ad09d260ee052d864faec5a2977be828d0e1ec729d9b02fbd9a4"
+    },
+    {
+      "id": "512-1/0000003501-1",
+      "image_sha256": "623f2c3da8612a8293d1748ca53c742a0baee0eac1c65f61ffb6b3c33071e8b8",
+      "mask_sha256": "c76e7a19f805f01d227373d85e73fcb9e0cc5aad4cff246bb61c4c4f12b30a5d"
+    },
+    {
+      "id": "512-1/0000003705-1",
+      "image_sha256": "e8be0bf8da3e49cfd01005d6d4b4d6b1704a92421be0e2b00431952991593372",
+      "mask_sha256": "819a1e6ae97892fd1e20e57edd96a88339afe81762a0ca889684bed1a81cc838"
+    },
+    {
+      "id": "512-1/0000003750-1",
+      "image_sha256": "41ea683d7208da4d9585cbfee4ad46b2622461c0a13789fa98863daf30dfaf92",
+      "mask_sha256": "d00172c8ce9d93f9aba7f57dd8d4d55bbe7b595b77e3eb27a3591a0c0b1df0c0"
+    },
+    {
+      "id": "512-1/0000003897-1",
+      "image_sha256": "82e7a56ce1ce3f819ba48d089484e69d25a648152ee0a116e23a49948f10c6f8",
+      "mask_sha256": "49e59f46d877af2beafae039d506bcc2189148a87ac27cbfbb9c40bd50016e17"
+    },
+    {
+      "id": "512-1/0000004061-1",
+      "image_sha256": "b4fac0ff9088eca773551584382b4cae4ce6d53e5c0d9a2083f080a72626059e",
+      "mask_sha256": "cf772523ec492d7991e9cac1a73dc15f67ba7e1265fcc49c6b2e833c9d65e7e6"
+    },
+    {
+      "id": "512-1/0000004092-1",
+      "image_sha256": "328cbdd6d75dfe179d270b199d6046be8024e9a04232f8b515db655f27506a6f",
+      "mask_sha256": "fcac98b686fdbbbdb081116cada3151d59a05b0d6f4b9f0c92b0ca4f686b3b11"
+    },
+    {
+      "id": "512-1/0000004103-1",
+      "image_sha256": "3fdb6f3f24eb52210fbe9f95209232eea41f1ca266ec5bb33f0f301ff8afbff3",
+      "mask_sha256": "533adbf20ec381b0579653ce82eb5334a5b53174a59c2a7578d34a872dc98999"
+    },
+    {
+      "id": "512-1/0000004480-1",
+      "image_sha256": "2356e7bb0b1cbed6d171e09cb0c19915d0954036bc6f3559f124cf6772eac4e8",
+      "mask_sha256": "3bd7f806ae7df2933bf40559e0e4f4e90467ef1a06463dbb730d9c01f2441be3"
+    },
+    {
+      "id": "512-1/0000005088-1",
+      "image_sha256": "de6db2f911f01f60fd9b1051265d795c280f88a928d5ddcbeafdf1abd948ee71",
+      "mask_sha256": "88d198fade2358e2a35be2103585b2dbe170d6a40998c9e6eabc702d6599439e"
+    },
+    {
+      "id": "512-1/0000005622-1",
+      "image_sha256": "46b67d5f9b8f312210277b65fe9f56267e621f125aa8e8112de1fcc4e1291114",
+      "mask_sha256": "7f6bdee38b28870e25f31e39785e429e398b823edc36677e22f91f5f827afefd"
+    },
+    {
+      "id": "512-1/0000005752-1",
+      "image_sha256": "bc889479b352d84df465c3359fdd9684e3722a71293eb73173d9bd9b03bbc405",
+      "mask_sha256": "e2ee13ba826747ead3b46265638f7a2aae23d5c3f5ed01fb80b2526b71c7ff98"
+    },
+    {
+      "id": "512-1/0000006297-1",
+      "image_sha256": "7f9eec165abfe1f53c4476bf4b4966151cd85dc7e9734a628fde07d3bff3979c",
+      "mask_sha256": "a5f0bd6f9c02e2918f73ee5997ba7a9dfbd0e0c75e4b9a1590665f29b24facd6"
+    },
+    {
+      "id": "512-1/0000006485-1",
+      "image_sha256": "f11d15d0be5c8ba17d021daa9ec043e1ef22456bff8453e4d09e17a2c7e0bcdb",
+      "mask_sha256": "7c2f6f23256b08f59152fb9c8a02a44cccaec178a2a551ecf196f7f20cf069b4"
+    },
+    {
+      "id": "512-1/0000006619-1",
+      "image_sha256": "4870cf4de468438b2b4ed3333d0520be591ef3c969c3a658d767bac0f4ab1cec",
+      "mask_sha256": "960cf080a8e344ecb3f9b3918805bebe2d9a70bf00d72c62126a82d94b8c82fc"
+    },
+    {
+      "id": "512-1/0000006648-1",
+      "image_sha256": "79106d7be6674cc5f74254bfcb149ae17c8fc5d406a5400bcd964cffa7a51c44",
+      "mask_sha256": "0d7cb1c6d837ff4ef3a5347b9f4cc4c89ea3434d7840e9e59e990fcec76ac1d2"
+    },
+    {
+      "id": "512-1/0000006987-1",
+      "image_sha256": "2014b6de67468fbb6bd6f68dc6713ac4786302fa9a81b091d135125bb2d894fb",
+      "mask_sha256": "e91d2cdf7027228ab2043a8b94fb7139c805399177e24307f22528c9adb3d53b"
+    },
+    {
+      "id": "512-1/0000007781-1",
+      "image_sha256": "a081065e88d309a453d7b377d04e35c9ab1ed9e070a5f6cc66b605794966fdb6",
+      "mask_sha256": "635c47c734f8f4c41f5833a89a6c026f5ff29b14f65049edd779c54d4ea959a5"
+    },
+    {
+      "id": "512-1/0000008067-1",
+      "image_sha256": "21dcea806b74eb2b23b5cb475a0b2bbeb2c09930526a6128693904b35af19c01",
+      "mask_sha256": "627b906b9deb08c76278adf2694ab29e744b70a1a54c032ed73e52741a4c66c6"
+    },
+    {
+      "id": "512-1/0000008527-1",
+      "image_sha256": "a6559f55dca4377afbb7324f5fd60361aeefd1428ab7326785d8be069be7f77a",
+      "mask_sha256": "dfc424e43f54932b5c00256ae1e3c2ccdec8f591a91722974ffc89636eb42ace"
+    },
+    {
+      "id": "512-1/0000008580-1",
+      "image_sha256": "a9c6e7a97ff4ac3af005d7619195369dc09353f77d6eb88fd400f08153abd650",
+      "mask_sha256": "c33c03a6af9f29cdfcfa27c56383b4308c3ba4f8c8a8d495c5cd521a3cbb6fcd"
+    },
+    {
+      "id": "512-1/0000008630-1",
+      "image_sha256": "1885796880c2c4624431db90fb9f4f34df16a892ebf39890e8cfa4963f68d410",
+      "mask_sha256": "fc6d1f25ca8a2ecd1964433e7b42257bf955aa8f62474491ccaad7b01614ef49"
+    },
+    {
+      "id": "512-1/0000008773-1",
+      "image_sha256": "5e2adc672ea4e1062fa8ec57b0eb9a8c5beb345633281bf67393b471f51761be",
+      "mask_sha256": "c9c37b37fa513937a31665c574b2a93595ac26a6e7f5635e394ffb3903d6bba9"
+    },
+    {
+      "id": "512-1/0000008938-1",
+      "image_sha256": "e5bd981ce065b79815e9053fbc780bfc2538d39bba2b1ce58cb41282b1cc91de",
+      "mask_sha256": "023e51f9c59b9331bc613eef316e536a2ba56c0f9f5e71e041f985003712c19b"
+    },
+    {
+      "id": "512-1/0000008960-1",
+      "image_sha256": "83a1dfe9cab26ccf28782d31dd99490f2f82d1566ae227f5138004f9b18cc68a",
+      "mask_sha256": "586907f2b5d56b6676063d944ebe8ef31d2ced40bc6852e4a9ffd8f0afa176a5"
+    },
+    {
+      "id": "512-1/0000008988-1",
+      "image_sha256": "e55236e7ca4303c5d1afa7821cf72ec893edc4309e9ddcfd4e1f5020b3a333be",
+      "mask_sha256": "c719bac07605939056aaa3b6fdd15c761b0f1b8ad314d372f263e4bf0acab4fc"
+    },
+    {
+      "id": "512-1/0000009104-1",
+      "image_sha256": "a006249429b48938604b1b1e5c916621ea35292a31fe2a4884d737dd92313715",
+      "mask_sha256": "19f65a1d6df201a982729629df7bd7521f946cff71a9967a20520a7f1b1ab2dd"
+    },
+    {
+      "id": "512-1/0000009355-1",
+      "image_sha256": "b0f85b49d1c37ddbb553e6ce66eb6095729e0b72ea040fc1df3b834881347581",
+      "mask_sha256": "62ae90caae1381e6a3757720fb4661f14251c7664c0728daf65b8c3078f31a0d"
+    },
+    {
+      "id": "512-1/0000009395-1",
+      "image_sha256": "d7d645a98471fb5d7406c973a87367b6cd7ee0b8c71b8126adc602c21417c36b",
+      "mask_sha256": "70ba006378f199fe233c04d1c4e0cde8da27ad5820e633d5066d1368bcd83bf7"
+    },
+    {
+      "id": "512-1/0000009522-1",
+      "image_sha256": "c95f26df5c8f43dd1b27c7a672e4e97e483bf68122095ea520c00b659c7ed8c3",
+      "mask_sha256": "dce3a12390eb85b7e5ea452d3a45df2f0984f8143f453521e86261d09646e711"
+    },
+    {
+      "id": "512-1/0000009529-1",
+      "image_sha256": "e3fde38ff71ec0e0d0fed2e5cfe8653994cb9c09dcc68976dd09fddcfbb0d443",
+      "mask_sha256": "76ffcdcafdfbdb29477f33183412f08096481212a603d342a83ec75b51f5f7eb"
+    },
+    {
+      "id": "512-2/0000020032-1",
+      "image_sha256": "82d5fc7f368da3b05282af6b26bcb6740a94f39c231b556b03a833125bffeebc",
+      "mask_sha256": "5541829f0a9a50b92f1a377e52dd75e3efcaa2bcaf04f9a0d9b63766b07c8f3a"
+    },
+    {
+      "id": "512-2/0000020039-1",
+      "image_sha256": "d5750f31141e2378f047397ae56574eb5110805fba32b6e54d0887f1b8c6593c",
+      "mask_sha256": "a009085df38e61296d04eae998d0d3f5a1b80ee4a4daf89f415c5ee56f97275b"
+    },
+    {
+      "id": "512-2/0000020076-1",
+      "image_sha256": "97075a5d4622c90ff5ceb0797ff02f208534fc366130f3cac700ff1406fb8f42",
+      "mask_sha256": "c991e0c8c66e16e038f12391c1939ebbd711a2059860d85c2a2b70ec5a4094cf"
+    },
+    {
+      "id": "512-2/0000020779-1",
+      "image_sha256": "e753635216547dc8c67f3ebd8a5037db9032b91fc1d941cf8e251ed9ccc8a819",
+      "mask_sha256": "fe74ce74a7a2f368421986eb3b4c12143e3cb68c315f921f99d20f76f407e767"
+    },
+    {
+      "id": "512-2/0000020843-1",
+      "image_sha256": "d0c4ba7a876c5f44331fa935bd7e309e0cd88da834418f339d54468ee2f7cf99",
+      "mask_sha256": "5f4f87cb820fffda627898ee7cb0e91b22e709c50e89e994cafb420ee2831a12"
+    },
+    {
+      "id": "512-2/0000020862-1",
+      "image_sha256": "c9dab6a3e44f276665b2d1e4da1726d10e0ad95b23d084a29905e8c6b0575f7b",
+      "mask_sha256": "8553ed728bc54a96a18b383a2af48d29f3be221e0a35cd126072d9f6501a0acd"
+    },
+    {
+      "id": "512-2/0000020954-1",
+      "image_sha256": "7a8736535c1b472f5fc07cb05ad7f1e3e83d32459e4cf587cd4195c1f02a70bb",
+      "mask_sha256": "dfe97f8e83041eafb7a42cdac6b57c852e3390ceb4494cf2892790ff7ee7de00"
+    },
+    {
+      "id": "512-2/0000020983-1",
+      "image_sha256": "35b25049e3f1ca4aba0095bd35ae181574c520ed6aa56d5c1807fb1ee5cb102e",
+      "mask_sha256": "f7dd4d88a64d5574f85a071781130f27d57c3a33c09aa1e968ac0fa1884ded80"
+    },
+    {
+      "id": "512-2/0000021099-1",
+      "image_sha256": "25489996cee11fcbbd657d9d86cd4828f91542e93d7ba9935dacafcffba003af",
+      "mask_sha256": "96819c86f8e4bfb91dc321958fb2b567058b2e443e13434f7ca32457923137cd"
+    },
+    {
+      "id": "512-2/0000021274-1",
+      "image_sha256": "6b3d3c82c2f6afd072c091659fa9740f68790fed85475b8f3c24036d721db862",
+      "mask_sha256": "a7bd1de4b30ac22bfe5e49d6bc2da9aa421916dc4a9885d8f4af5f3b634a7abb"
+    },
+    {
+      "id": "512-2/0000021368-1",
+      "image_sha256": "6ed8835d31f95546a1014a3488747b9fcf0ce17634baa675c7b7bcedac200c3a",
+      "mask_sha256": "4e2d0b4d29a146bc9094441e65d5d74d4215b598ae0cac6e2dbcbe702b22e3b9"
+    },
+    {
+      "id": "512-2/0000021374-1",
+      "image_sha256": "3878066b08e59d2136a8d6b04026ad4a2e89686ad29d4f0dbf7c98383fc5360d",
+      "mask_sha256": "c86ae0a6ac4b23a843965f0edf580929d171e430951260684ddc0e93709357b0"
+    },
+    {
+      "id": "512-2/0000021381-1",
+      "image_sha256": "0bc67791a3214a85802fd0df8e63744982101bff27b40028689f588975dc2296",
+      "mask_sha256": "818e652f88ceb07cfd202eb010f4786447fe10d83c1829759583fe3f25d711a9"
+    },
+    {
+      "id": "512-2/0000021868-1",
+      "image_sha256": "a8f2cb7ed093e4bc3c4fcfd382d59b1dd15d63f107a479c90b749714f9e0e80e",
+      "mask_sha256": "5f5faadb56237960144fee444371d8d1e4b451eaea8064a786ba7ca0613b13fd"
+    },
+    {
+      "id": "512-2/0000022012-1",
+      "image_sha256": "ab676328bdd7d4945d7d5dbd95d09438ad5f9f2838f5891366436b93bb6bfefd",
+      "mask_sha256": "3e5af743d88108cddfccb40d91e057131cafd465dcd2b7884da7af7ea6f60b2f"
+    },
+    {
+      "id": "512-2/0000022820-1",
+      "image_sha256": "72672e4fb35ae701e97935f289c59ffdde9da5ea3ef756ef45c2f701ba700ff6",
+      "mask_sha256": "eeff415a8fbf9d7974547fc9515cc383a8f386a666e6a26cb85ef1a945926454"
+    },
+    {
+      "id": "512-2/0000022840-1",
+      "image_sha256": "f6fa3e46c0e4d1b1e3f62f7181944a343b4dbf43dc40093cf4c7ccd3772e4c4a",
+      "mask_sha256": "4cfec9a414f059f9ee99d9a17e852dd8c77687b5440dff5e9724f3f9c5254e23"
+    },
+    {
+      "id": "512-2/0000023216-1",
+      "image_sha256": "73e95f7fb0ef5ca5b0eeb45d8e955270796f06e8e54bca22ab6e9b4c4ecf6f5e",
+      "mask_sha256": "f7667712f7a3ff5f573db1009e925e5504d35d4a34c8e68d67f1298120652d27"
+    },
+    {
+      "id": "512-2/0000023737-1",
+      "image_sha256": "a3a45fc4cef7cceaa8dac832ea36589830490edf1fdeb40d3fcdefcdc974127b",
+      "mask_sha256": "b0ccdf76d5e73fedff5eb4de77136fa0f4038c985234a58e50d07c4d5f0c321a"
+    },
+    {
+      "id": "512-2/0000023871-1",
+      "image_sha256": "ff5b5bc5dd932a58a9b804ca7165b0d37667f4e91859cec49b89c08cbedf2557",
+      "mask_sha256": "f808506644a358e1f73e189f19ab605bfe2ebf20cd511f8cf466d0f27871e930"
+    },
+    {
+      "id": "512-2/0000024036-1",
+      "image_sha256": "a66fd8a9d0f26f7281d5df351cc3222d794c5721372821ddec16a0cd5a443061",
+      "mask_sha256": "2e3b685bda9702fdbcbd79fcbe853b429186a74fac0ff14ffac2511564e5a579"
+    },
+    {
+      "id": "512-2/0000024484-1",
+      "image_sha256": "85aad585a12535912ce7c1ef09458e9a655741ef2d4d5266233a50ef2bce344a",
+      "mask_sha256": "4480e5ed99856c3ea2aaadb52115075d7d356926183775a4a4b1966bf5fe6974"
+    },
+    {
+      "id": "512-2/0000024659-1",
+      "image_sha256": "8049595d0f6565414535223bd91719595aa505d74cc326794570c3d147ab1e19",
+      "mask_sha256": "9eb488ffbaf939106352c640a75afc28bfc979f680405caef9434d185fb123fa"
+    },
+    {
+      "id": "512-2/0000024789-1",
+      "image_sha256": "2d1457bf9cb31185168c99eb9828f9e7b9b0a7187ae6de4f67af1f3a2da3c912",
+      "mask_sha256": "5aecd3c617a468d0f07b73e98884221937cc8afb4bc3a3d57fda8472b89a9cc6"
+    },
+    {
+      "id": "512-2/0000024924-1",
+      "image_sha256": "abedc196cefa36eed6052acaeb2ea015ce436a4e5f0678f93cc88e9254d85a7e",
+      "mask_sha256": "79e5366a518d5e38cda640f280e584b3511d191c56f8182527ae88dbd378cd0a"
+    },
+    {
+      "id": "512-2/0000025146-1",
+      "image_sha256": "b36bedde5d8df062cfff227c8e2e06f039cd3fb6d02b76eef97226c0054af08c",
+      "mask_sha256": "7b0642d149a45ed6272d4a2f930342f68f10a3a4edf81c01a5d71afb4e96c48e"
+    },
+    {
+      "id": "512-2/0000025561-1",
+      "image_sha256": "27666df37af3ed90d6a26e82d044bdebc0fad590121a4ad8c7cbeb78b9948e3e",
+      "mask_sha256": "79342664973c2b8445c36fe2e341eb7ec2aac80908fedb978b6b20c8951ae8b9"
+    },
+    {
+      "id": "512-2/0000025601-1",
+      "image_sha256": "7a7b9ce8a7ee33856f55c063636c66dd03e6c14fa542021383ada28222a306c2",
+      "mask_sha256": "79eed7ec0bad42808baa52eb4aded79fc9e4c1ecbb960dd53f0be781ec6cc569"
+    },
+    {
+      "id": "512-2/0000025621-1",
+      "image_sha256": "15dcae58fc3ab535cef8decbc1ff3a9932a3f8835e0b8820b298952384947364",
+      "mask_sha256": "ec6d32fa5dafa821c713620742038237f886a95c550fba0b1c6c94436ed601e2"
+    },
+    {
+      "id": "512-2/0000025624-1",
+      "image_sha256": "70239fc952ef5c219557159517487ab3a19be15301dc0abdce0b3798b05e1a75",
+      "mask_sha256": "7a0c9b10fd0f1baa438997c448a5b8559433cb6abfd1bb63d40153392c16e20c"
+    },
+    {
+      "id": "512-2/0000026228-1",
+      "image_sha256": "a59388d5873e86d620dfcac9710741bbf340ed595698b9520530da9f6aeb98c0",
+      "mask_sha256": "a1b5b186936b700195000d82157c4929bc42e2782cec886baae6dbe37b10917b"
+    },
+    {
+      "id": "512-2/0000026445-1",
+      "image_sha256": "51b44bfd4ce775ea1cf5d9bdea8c31737f64f8a80f2b1dffd22faadf94887e39",
+      "mask_sha256": "01724361f8af0327da7cf93f01c9e1e233ea2589c4653c3f69ac6e35c5adc119"
+    },
+    {
+      "id": "512-2/0000027207-1",
+      "image_sha256": "9a0cf717af6ad670c69a248068a54574ea6a2bed0e87c4d5dc5fec5b1152f513",
+      "mask_sha256": "a04ef720a9d59b5c6721e6d6ec1a22511b1d8c0f996e99b22a9dada429af2fcd"
+    },
+    {
+      "id": "512-2/0000027297-1",
+      "image_sha256": "2d9c100abda109b8d876fc418f7044df694ebec95ec7ed1f4712821e81efa49e",
+      "mask_sha256": "9032d626def961403083de5f5e72e204ab9863bd4557c2f66b0621e2d984784d"
+    },
+    {
+      "id": "512-2/0000027317-1",
+      "image_sha256": "6e40c32c0fb0b62bd291162ccd518aa9fd275734eebc813d6fbae889c059b761",
+      "mask_sha256": "76d1cb61b2aac8cee2bd9e9b5da6117c461cea2d37497d28deb8c83f9178d3cd"
+    },
+    {
+      "id": "512-2/0000027591-1",
+      "image_sha256": "57ea9b5c561ff141401481d46efc248e50c38613c3ff3970e77e694883804f2a",
+      "mask_sha256": "6f910ac9635889ab57ce873325ec5b976182c21a8591c081677f9a9432e0277e"
+    },
+    {
+      "id": "512-2/0000028505-1",
+      "image_sha256": "25f2cf1e17050307fa5029f0127521b7ed62395ebbdce3ae98a65977bd4e19e7",
+      "mask_sha256": "3f62515c0538198edb0df3be7eb322cdd57dc6c02fa983e79df7fd17fa081c3a"
+    },
+    {
+      "id": "512-2/0000028670-1",
+      "image_sha256": "c613c7ce4ff7335ca6b03a9fe1fbec9ba56d189d508cf7dd752d00a679d45bbd",
+      "mask_sha256": "e4337d1a25bca5bfab665a6d0a05e74c4f7caf897ed511fdfb8268428f9a73a2"
+    },
+    {
+      "id": "512-2/0000028889-1",
+      "image_sha256": "a7993d1491104da2a4b04998c0e01e4b8c8feafc77b33912568a1f1258828cfb",
+      "mask_sha256": "5b3305e1f400ceccf237222a4bc3b9fc3a175b7b53114214c1e48c4ecd9cf841"
+    },
+    {
+      "id": "512-2/0000028911-1",
+      "image_sha256": "512718e0b0793755290637986fb1dd01e0a6b5e4c3fcc65d57dca48b1ced3c95",
+      "mask_sha256": "ade5282053523c3b4027cb84e0f2758e0613e391d5b5994dabd7adfe76c48de3"
+    },
+    {
+      "id": "512-2/0000029061-1",
+      "image_sha256": "6d6ff7052462161d8dcb3a033326b7139a68471693317bbc3a5f231f86d99ae5",
+      "mask_sha256": "ae09c92b8684ec772b7ddd74f56cb797eb66f061a24f6ae985fca7b6687aa054"
+    },
+    {
+      "id": "512-3/0000000511-1",
+      "image_sha256": "a764df6a4d5319444d95cb9750f66507dfdef30b9054798de5b92cf2d03a0ce4",
+      "mask_sha256": "05f8f6f2a26ec87fa8229b18e98523d13f55dbee9ac1e71dc04dac07304a4a8e"
+    },
+    {
+      "id": "512-3/0000000768-1",
+      "image_sha256": "ba061f1f5c104d8c7bad6b15359f908c4c769cea0f299ab80e4555f2032db481",
+      "mask_sha256": "9bd0849daececa0def16a676852835c317bff8b9acec20d145b51383d6a86c4d"
+    },
+    {
+      "id": "512-3/0000001950-1",
+      "image_sha256": "a93474343015484f820794de2b73e739d1aefa9c96137b734b8e4e8428790e99",
+      "mask_sha256": "510059746f4db8f0a15baa84556abd84e0d0b5653f7be044ffa77a0f2e902911"
+    },
+    {
+      "id": "512-3/0000002050-1",
+      "image_sha256": "a16119b80349a8015a16332b14da10f11b798c777b7992c3205a5f94e75ff719",
+      "mask_sha256": "a7276e73fa8c68646f157c43e3714026ef62a4cc9ad1626eae160f01b1b48943"
+    },
+    {
+      "id": "512-3/0000002182-1",
+      "image_sha256": "97100181ec9d1fd14129c61048e9120b50acd394d706d514dc55934b5abfae6b",
+      "mask_sha256": "9ac03d49e6dc4f8c254eea535cdbe95a760d5819d7c3b8f813695773b8e39d06"
+    },
+    {
+      "id": "512-3/0000002417-1",
+      "image_sha256": "16bdbab43fa701fd1aa0fd1cdbe3f2718acb0fd351fa54c0fc2061f66ab84f59",
+      "mask_sha256": "72cf0dd5100dda9209c20a01ac09fcba6131c491b12539695232ceee842fdbb3"
+    },
+    {
+      "id": "512-3/0000002438-1",
+      "image_sha256": "7e5697f534aeeafce0972ccd029cebb3e10d096a5786ca2d8787343c8f17cf19",
+      "mask_sha256": "fb3c6e91272e7541fe903191a7ea2cc82bac16d7458acb6869672407b8e676b3"
+    },
+    {
+      "id": "512-3/0000002710-1",
+      "image_sha256": "f4cae2029cd1c0f3837713ad2140c8d7f3c09ee1ccff1f4cc4a0087affdde5f7",
+      "mask_sha256": "df407ccdfa1f42b2d833e02f8a31146d1433f502f6f3410a1f4f8c2bd0a649a5"
+    },
+    {
+      "id": "512-3/0000002920-1",
+      "image_sha256": "a26760447f741881f5abdcc49011248893a4087f4af2055831da58c036087cf1",
+      "mask_sha256": "55dfa1be190d157e5b4e20125a202d20fc21d073e32ef4013295687a78e42236"
+    },
+    {
+      "id": "512-3/0000003100-1",
+      "image_sha256": "593737f7c6b534297caeebea68807081d1bcb62eef56f3b34266349c546d3405",
+      "mask_sha256": "f3b29b8878da588a04e2eb0b0347954619e15b945fed1ee967e7d4b64daf6229"
+    },
+    {
+      "id": "512-3/0000003148-1",
+      "image_sha256": "6f8f8485bc2903cebbbf3245ce30922ae8eb82a03c26895a1d9f0b366dfc8d9d",
+      "mask_sha256": "50da5b2e167079c954ba5e1c48cae0a38e4df5eb775a02dc1ebe2d5c24da8860"
+    },
+    {
+      "id": "512-3/0000003352-1",
+      "image_sha256": "8f50b932efd04b7c54af9724bc5e79e976fcd41c97c99abe72ceb18ffd25358d",
+      "mask_sha256": "79bd10be8c327d51312af0ee60b86743e87c5195d73ebbbad3d16aab804b8e90"
+    },
+    {
+      "id": "512-3/0000003697-1",
+      "image_sha256": "1d74a213586070c92ab7bc0e921a25e9a5e78dbcf8c7f06a4f0e07002c82cce7",
+      "mask_sha256": "027e5a3d1209f215970f66cc3d604082ded2c78ba97452c7a68499fae258825b"
+    },
+    {
+      "id": "512-3/0000003921-1",
+      "image_sha256": "6ca92f9814b99cdffcf9231c4170ded400ad54ad850ba0e88095eaa1780c1e26",
+      "mask_sha256": "fe125a703ba72870315fa7e2ca3146e5bde3d1811ca9320c2c6f3d227a8b67ed"
+    },
+    {
+      "id": "512-3/0000004100-1",
+      "image_sha256": "8d3c63ad537c4143ffa5514d8c30c6e24bf44dafeb0d5a49e5d9620a00953647",
+      "mask_sha256": "15cec1211ec05666119190d23f2c7c5beac26eb4a9545c0ebc0913bd271be27a"
+    },
+    {
+      "id": "512-3/0000004155-1",
+      "image_sha256": "1cf5b065ed2805646878620bebbcf23d96d451c85e497fcb02ec92431498d4a1",
+      "mask_sha256": "f115e7e6ad118cc8eb473f2eb5d0bf3886716afb31854513c6e39479a5dece0f"
+    },
+    {
+      "id": "512-3/0000004706-1",
+      "image_sha256": "06a3f2d62b3871c01daa550aa873c4f2fea73bf483c0e3a72bba3e5886ede952",
+      "mask_sha256": "b28753290d3d420428518c473a8e4e8b117dcff8cd615c9bef3847fce63ec53f"
+    },
+    {
+      "id": "512-3/0000004767-1",
+      "image_sha256": "8a772b26a8d1a2054d7619b10a2086bfa7aaad707a81f6c4e2356a6590bf64a8",
+      "mask_sha256": "06cf4e322a69ee6a456b2f4d24f5ee57ff0fa49719f0a5bca49509178aacbb6e"
+    },
+    {
+      "id": "512-3/0000004958-1",
+      "image_sha256": "d6cfd6c201adc42fa035f6661406761d777d75f179c93e21ed79832e23693e11",
+      "mask_sha256": "877cc9091b4d446fbaa2ff1b9a686ab56d5072b21d583984e0f0c6f522d84d82"
+    },
+    {
+      "id": "512-3/0000005301-1",
+      "image_sha256": "30fa165dc617cc1ba7584de68d37a2499ff2b1789022dd8c65644bdf01fd776d",
+      "mask_sha256": "fbff3ed21c157615bbd6274a40b8d5a4e976f40c5957cb5e0fe725f71bf96770"
+    },
+    {
+      "id": "512-3/0000005714-1",
+      "image_sha256": "2c2fd59c09b5d0d6372bdc66292f4e3d32beccae79e454733ac75d9ef556d26f",
+      "mask_sha256": "0717b94f0e1e5b84112daf24c8ce22799c4f92a24325964d2e3b0019f2098a21"
+    },
+    {
+      "id": "512-3/0000005993-1",
+      "image_sha256": "2fac40655bec6a89f4c601326f93c505cc195884ad758703c61d82e7eddb1b29",
+      "mask_sha256": "947910f11d7e5b6f6e81881f1cf576ae886cc954f52217d7d0e9a6a536fcdb00"
+    },
+    {
+      "id": "512-3/0000006020-1",
+      "image_sha256": "04bb482d36e7d3e3d73bfa791b635e7c979e0aa299b77a72b0fa4920eda5cee6",
+      "mask_sha256": "f8e537124e914e26f98f7f6e22d17b294c012c200d7deea1946e4a74b44b566f"
+    },
+    {
+      "id": "512-3/0000006163-1",
+      "image_sha256": "8834f3fc72cec8ee3d610513004f060c0907e56c3735be091521506db1f4b7ef",
+      "mask_sha256": "caaf84fd0e5b3dce4279c12278018996c3dc4e2da7b67196d5b920dbe440a9c1"
+    },
+    {
+      "id": "512-3/0000006194-1",
+      "image_sha256": "8cea265b02ff29fc724662b75336b3c07e888292644261cf118cc51e8afe248b",
+      "mask_sha256": "49c872fce6352dec938bab0fd9c057032de2dd2cdca131a98043253bec9767e3"
+    },
+    {
+      "id": "512-3/0000006336-1",
+      "image_sha256": "93c76304c4fdf26e15cbee75dc2cc9d2b2f800156d73a5712a33b5ef24542c7e",
+      "mask_sha256": "f7629374c909065ea93baa63a9f03aafa98e631889f9ea0dc7bd999d62c4746d"
+    },
+    {
+      "id": "512-3/0000006548-1",
+      "image_sha256": "a1c4b235afa578745599778efe51ec447dee8c172efcabe7c6f6a0115fad0f62",
+      "mask_sha256": "7929b88820a55a33464f7a8e139960015e295319369b7d8ea43f3adb372d3a5b"
+    },
+    {
+      "id": "512-3/0000006610-1",
+      "image_sha256": "be79c059c8e2f55ea2850a2bf498d8ec3caa18ec0cfe681d52d1d71fec3eb548",
+      "mask_sha256": "e0e45369d3cd9f99ba59733ee1e9d8348922ff04fd53db98f48dc21dc9d246e7"
+    },
+    {
+      "id": "512-3/0000006880-1",
+      "image_sha256": "9beae5575bcceb7a8a963f0a5fc528b90a7970553ea4c15a472f4293b9e75776",
+      "mask_sha256": "e0c187c34d46ef579463080d49b4cd0a2a32ae63adf5bc08d71480c526557fe1"
+    },
+    {
+      "id": "512-3/0000007098-1",
+      "image_sha256": "5145c733361170a440bc67d2607d12d9b3bcd93ea156f3266423e7f87fef9a1c",
+      "mask_sha256": "4f16c6641be12099f7be9dc034659b18c84ad78ba72db555d5a9a7bd73461123"
+    },
+    {
+      "id": "512-3/0000007409-1",
+      "image_sha256": "7335963ed47708fb9ee490192136a05675bf5658428acd234b5dc7eae85d9bc5",
+      "mask_sha256": "2e45968556b32e77a9cf78f6900bd431218e462ea66777bc50c7a0fe9e324b0f"
+    },
+    {
+      "id": "512-3/0000007680-1",
+      "image_sha256": "fb229aa6dee6f4ceaf58d5becb7124d89d29fe6c6bc44df9c0c53d1850ac1aae",
+      "mask_sha256": "d64d86b714fcc53178fc7b6bdd3f964aa1fd487da4639d586b08b0560167e536"
+    },
+    {
+      "id": "512-3/0000007968-1",
+      "image_sha256": "612c4f66fc0b9e81e5cda50c6f4310ea992876d8db05b89d2e95c051054aa083",
+      "mask_sha256": "66e52e5662ae9535011212d297bf6cf2f7546bff69b091ce8c6082856cf60e4f"
+    },
+    {
+      "id": "512-3/0000008011-1",
+      "image_sha256": "30845b41f5afd9e12dbe1dad1666538dbad8bddc4c12dec15ded16e04058708f",
+      "mask_sha256": "d002655b6e81773211d3f3f2e1b36ab891ee4e31a350469ecd5065ed8d5b13b0"
+    },
+    {
+      "id": "512-3/0000008124-1",
+      "image_sha256": "316d0d23c048001ecd23b171abacb4d002080e35526824cbffd8af21ba4ffdf2",
+      "mask_sha256": "d9edeea7df03a21bd7b024058951192d623e7e6b30c9f421d6388069d57286f3"
+    },
+    {
+      "id": "512-3/0000008495-1",
+      "image_sha256": "205053980662fc51aae975805cb5ef6bf4d4a2b8ade0a3067cfb9bc3034a0500",
+      "mask_sha256": "5915b74b9854e20901f956aa64581daaf953d683e958154b204a9e7ebd726291"
+    },
+    {
+      "id": "512-3/0000008602-1",
+      "image_sha256": "10e2a36eb6746b2492bd34e14e39d5ba59ca278df909159f0e352a2e35da1421",
+      "mask_sha256": "79ec4e0c82d20b1439d186d5609a83b285c8da1ca86cb08b7d8d865e1ec6fdb9"
+    },
+    {
+      "id": "512-3/0000008621-1",
+      "image_sha256": "7681e00a3158d07f948209bd265662204b680fdac2246dcc3dfab9a048c3060e",
+      "mask_sha256": "ee2f109b00d5a104a0d5ecb4f61c7d42ccd324d416e00fbf4373c2d81ca3e5af"
+    },
+    {
+      "id": "512-3/0000008792-1",
+      "image_sha256": "ce405935236a0626ff6bbfab727723cb4a807dfb25e60e548c02f84ec7155130",
+      "mask_sha256": "d512bfbc243e83f949659d435328586f7d1446cb138ff075c92a7c5cc19e3681"
+    },
+    {
+      "id": "512-3/0000009322-1",
+      "image_sha256": "545eab44231dab6faabbb666c2b352ae98501a92de8d3405fba93bb77d409e84",
+      "mask_sha256": "0e75a121da9a8b1ae3c29bd184738211c1f7043bc9339bf97b6aba954de8c772"
+    },
+    {
+      "id": "512-3/0000009423-1",
+      "image_sha256": "674dcf6b9828fba97612161791bd56a9782807eae75b47033ac53b9052f8f35e",
+      "mask_sha256": "6b2b069db0f491e3f73a79e0f5f9d439bbb5053a187b60ff691a0d613c506dfe"
+    },
+    {
+      "id": "512-3/0000009894-1",
+      "image_sha256": "2e93a07fea3a49f13ce4ff6e15b482d4776aebdf3f76482d32c5d6b0e1fc3915",
+      "mask_sha256": "739753121464af8b1c281d0b0dad1a371bc5033a6333cf81f8da17110ec14083"
+    },
+    {
+      "id": "512-3/0000009913-1",
+      "image_sha256": "8f26a3bbb45d27bb873ee23a427274985f715c0b3644fa497cf76893f13dad7f",
+      "mask_sha256": "f9c294ba9a4d17834300f4ed1554c4b8a83a450f5c48ced43a116563bb6d80b8"
+    }
+  ],
+  "conditions": [
+    "clean",
+    "brightness",
+    "contrast",
+    "color",
+    "blur",
+    "noise",
+    "zoom_out_half"
+  ],
+  "zoom_definition": "Whole RGB image downsampled 512->256, centered on per-image mean-color 512 canvas; content logits cropped and bilinear upsampled to original 512 GT. Scale + resampling + padding stress, not pure scale or small-region IoU.",
+  "results": {
+    "historical_baseline": {
+      "checkpoint_sha256": "f97b6e951e3094e00b91d0a995cab7fe63f8c502c3f1ed5bc14c174fe9637865",
+      "conditions": {
+        "clean": {
+          "miou": 0.9266763407818281,
+          "mean_dice": 0.9615811829944179,
+          "pixel_accuracy": 0.9520781131548408,
+          "class_iou": {
+            "other": 0.8970871011231135,
+            "buildings": 0.9492677194177115,
+            "water": 0.9736201067107966,
+            "trees": 0.886730435875691
+          },
+          "class_dice": {
+            "other": 0.9457521487463807,
+            "buildings": 0.9739736722273103,
+            "water": 0.9866337532742471,
+            "trees": 0.9399651577297331
+          },
+          "seconds": 2.409801100000001,
+          "peak_allocated_mib": 564.470703125,
+          "confusion": [
+            [
+              13049421,
+              156780,
+              3887,
+              775290
+            ],
+            [
+              197365,
+              8612276,
+              265,
+              60966
+            ],
+            [
+              5822,
+              177,
+              545975,
+              2568
+            ],
+            [
+              357872,
+              44718,
+              2074,
+              9734642
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "brightness": {
+          "miou": 0.9197542242040866,
+          "mean_dice": 0.9578049050592409,
+          "pixel_accuracy": 0.9475783945549131,
+          "class_iou": {
+            "other": 0.8879574611183936,
+            "buildings": 0.9411278870092753,
+            "water": 0.9701719466036184,
+            "trees": 0.8797596020850592
+          },
+          "class_dice": {
+            "other": 0.9406540977807655,
+            "buildings": 0.9696711827259203,
+            "water": 0.9848601775861228,
+            "trees": 0.9360341621441549
+          },
+          "seconds": 2.4416379,
+          "peak_allocated_mib": 564.470703125,
+          "confusion": [
+            [
+              12949073,
+              170742,
+              4528,
+              861035
+            ],
+            [
+              244421,
+              8553006,
+              548,
+              72897
+            ],
+            [
+              6532,
+              180,
+              544932,
+              2898
+            ],
+            [
+              346657,
+              46244,
+              2068,
+              9744337
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "contrast": {
+          "miou": 0.8609490387892426,
+          "mean_dice": 0.9243226493519535,
+          "pixel_accuracy": 0.9068323138728238,
+          "class_iou": {
+            "other": 0.809607067701812,
+            "buildings": 0.8756974756116227,
+            "water": 0.9463024813331701,
+            "trees": 0.8121891305103656
+          },
+          "class_dice": {
+            "other": 0.8947876941373877,
+            "buildings": 0.9337299719146633,
+            "water": 0.9724104967332475,
+            "trees": 0.8963624346225157
+          },
+          "seconds": 2.3016693000000004,
+          "peak_allocated_mib": 564.470703125,
+          "confusion": [
+            [
+              12189797,
+              459760,
+              12693,
+              1323128
+            ],
+            [
+              460107,
+              8255856,
+              534,
+              154375
+            ],
+            [
+              8646,
+              1715,
+              541162,
+              3019
+            ],
+            [
+              602305,
+              95402,
+              4101,
+              9437498
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "color": {
+          "miou": 0.8914081775743314,
+          "mean_dice": 0.9424072453872949,
+          "pixel_accuracy": 0.9349482973194296,
+          "class_iou": {
+            "other": 0.8607175337197964,
+            "buildings": 0.902348477276478,
+            "water": 0.9255450325361628,
+            "trees": 0.8770216667648885
+          },
+          "class_dice": {
+            "other": 0.9251458301670532,
+            "buildings": 0.9486679102751321,
+            "water": 0.9613330427459432,
+            "trees": 0.934482198361051
+          },
+          "seconds": 2.6574814000000018,
+          "peak_allocated_mib": 564.470703125,
+          "confusion": [
+            [
+              12588389,
+              524348,
+              21419,
+              851222
+            ],
+            [
+              259660,
+              8540445,
+              631,
+              70136
+            ],
+            [
+              10411,
+              5464,
+              535935,
+              2732
+            ],
+            [
+              370010,
+              64002,
+              2456,
+              9702838
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "blur": {
+          "miou": 0.8039067231825461,
+          "mean_dice": 0.8893323567903,
+          "pixel_accuracy": 0.866066263055327,
+          "class_iou": {
+            "other": 0.7750010033597574,
+            "buildings": 0.75407364677555,
+            "water": 0.9372780624720917,
+            "trees": 0.7492741801227855
+          },
+          "class_dice": {
+            "other": 0.873240073546798,
+            "buildings": 0.8597970195398993,
+            "water": 0.9676236784264872,
+            "trees": 0.8566686556480153
+          },
+          "seconds": 2.511825299999998,
+          "peak_allocated_mib": 564.470703125,
+          "confusion": [
+            [
+              12030222,
+              501627,
+              5299,
+              1448230
+            ],
+            [
+              868827,
+              7239383,
+              1693,
+              760969
+            ],
+            [
+              16728,
+              1341,
+              528951,
+              7522
+            ],
+            [
+              651914,
+              226526,
+              2814,
+              9258052
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "noise": {
+          "miou": 0.6384636143185847,
+          "mean_dice": 0.778108476544315,
+          "pixel_accuracy": 0.7697819839453226,
+          "class_iou": {
+            "other": 0.6229279660191731,
+            "buildings": 0.5624478124118969,
+            "water": 0.7005729547034147,
+            "trees": 0.6679057241398543
+          },
+          "class_dice": {
+            "other": 0.767659414418907,
+            "buildings": 0.7199572464998566,
+            "water": 0.823925786618895,
+            "trees": 0.8008914586396014
+          },
+          "seconds": 3.7042658999999993,
+          "peak_allocated_mib": 564.470703125,
+          "confusion": [
+            [
+              11099067,
+              142324,
+              6799,
+              2737188
+            ],
+            [
+              2856593,
+              5109173,
+              499,
+              904607
+            ],
+            [
+              128794,
+              4049,
+              397145,
+              24554
+            ],
+            [
+              846812,
+              66572,
+              5046,
+              9220876
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "zoom_out_half": {
+          "miou": 0.6106457107913805,
+          "mean_dice": 0.7484738228088932,
+          "pixel_accuracy": 0.8121635889111263,
+          "class_iou": {
+            "other": 0.6809611021509658,
+            "buildings": 0.638867564342727,
+            "water": 0.38239044323435,
+            "trees": 0.7403637334374789
+          },
+          "class_dice": {
+            "other": 0.8102044732380835,
+            "buildings": 0.779645138195101,
+            "water": 0.5532307389794725,
+            "trees": 0.850814940822916
+          },
+          "seconds": 1.9867333999999985,
+          "peak_allocated_mib": 571.220703125,
+          "confusion": [
+            [
+              12141245,
+              605559,
+              3710,
+              1234864
+            ],
+            [
+              2361125,
+              6278961,
+              158,
+              230628
+            ],
+            [
+              233871,
+              76638,
+              213827,
+              30206
+            ],
+            [
+              1249198,
+              275198,
+              775,
+              8614135
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        }
+      },
+      "dice_drops": {
+        "brightness": 0.003776277935176986,
+        "contrast": 0.03725853364246434,
+        "color": 0.019173937607122937,
+        "blur": 0.07224882620411788,
+        "noise": 0.18347270645010283,
+        "zoom_out_half": 0.21310736018552467
+      }
+    },
+    "local_baseline": {
+      "checkpoint_sha256": "9c5b0a40e86af012b4a0a8d5b1a0638a281c6b443eaac37238da58d5e9036a77",
+      "conditions": {
+        "clean": {
+          "miou": 0.9265615819083158,
+          "mean_dice": 0.9615242916388245,
+          "pixel_accuracy": 0.9521159967997709,
+          "class_iou": {
+            "other": 0.8971586500963562,
+            "buildings": 0.9493456460890838,
+            "water": 0.9729241555721019,
+            "trees": 0.8868178758757215
+          },
+          "class_dice": {
+            "other": 0.9457919083897277,
+            "buildings": 0.9740146884609496,
+            "water": 0.9862762872300853,
+            "trees": 0.9400142824745352
+          },
+          "seconds": 2.4197773999999974,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              13041710,
+              159473,
+              4227,
+              779968
+            ],
+            [
+              193490,
+              8614932,
+              239,
+              62211
+            ],
+            [
+              5724,
+              174,
+              546186,
+              2458
+            ],
+            [
+              352090,
+              44081,
+              2378,
+              9740757
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "brightness": {
+          "miou": 0.91862224606713,
+          "mean_dice": 0.957208240510119,
+          "pixel_accuracy": 0.9472784252373868,
+          "class_iou": {
+            "other": 0.8876115746431008,
+            "buildings": 0.940266620329154,
+            "water": 0.9672828807669178,
+            "trees": 0.879327908529348
+          },
+          "class_dice": {
+            "other": 0.9404599829400023,
+            "buildings": 0.9692138291485359,
+            "water": 0.9833693875177077,
+            "trees": 0.9357897624342295
+          },
+          "seconds": 2.0564064,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12933256,
+              175075,
+              5021,
+              872026
+            ],
+            [
+              242175,
+              8549567,
+              1747,
+              77383
+            ],
+            [
+              6256,
+              88,
+              545268,
+              2930
+            ],
+            [
+              337042,
+              46670,
+              2401,
+              9753193
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "contrast": {
+          "miou": 0.8656237433902846,
+          "mean_dice": 0.9270157162724093,
+          "pixel_accuracy": 0.9095583863868296,
+          "class_iou": {
+            "other": 0.8145141746224762,
+            "buildings": 0.8807785223557607,
+            "water": 0.9511240367152604,
+            "trees": 0.816078239867641
+          },
+          "class_dice": {
+            "other": 0.8977765905763092,
+            "buildings": 0.9366105704488219,
+            "water": 0.9749498430827479,
+            "trees": 0.8987258609817584
+          },
+          "seconds": 4.0645843,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12220394,
+              418128,
+              11793,
+              1335063
+            ],
+            [
+              454514,
+              8255752,
+              337,
+              160269
+            ],
+            [
+              7531,
+              1643,
+              542563,
+              2805
+            ],
+            [
+              555869,
+              82601,
+              3772,
+              9497064
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "color": {
+          "miou": 0.89001271049109,
+          "mean_dice": 0.941695047233389,
+          "pixel_accuracy": 0.9366062656508485,
+          "class_iou": {
+            "other": 0.86436693873775,
+            "buildings": 0.9075589611363793,
+            "water": 0.9098356918889439,
+            "trees": 0.8782892502012868
+          },
+          "class_dice": {
+            "other": 0.9272498034351119,
+            "buildings": 0.9515396164695474,
+            "water": 0.9527894946701524,
+            "trees": 0.9352012743587442
+          },
+          "seconds": 2.777499799999994,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12669410,
+              428645,
+              33610,
+              853713
+            ],
+            [
+              303308,
+              8493386,
+              1188,
+              72990
+            ],
+            [
+              7149,
+              5776,
+              538842,
+              2775
+            ],
+            [
+              361609,
+              53202,
+              2901,
+              9721594
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "blur": {
+          "miou": 0.8035968648894787,
+          "mean_dice": 0.889159593173672,
+          "pixel_accuracy": 0.8657342521026317,
+          "class_iou": {
+            "other": 0.7758948649583953,
+            "buildings": 0.7607295774965007,
+            "water": 0.9356521646829047,
+            "trees": 0.742110852420114
+          },
+          "class_dice": {
+            "other": 0.8738072058973745,
+            "buildings": 0.8641072282981088,
+            "water": 0.9667565089993136,
+            "trees": 0.8519674294998907
+          },
+          "seconds": 2.687887200000006,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              11865006,
+              507794,
+              6083,
+              1606495
+            ],
+            [
+              720939,
+              7297974,
+              1712,
+              850247
+            ],
+            [
+              17528,
+              124,
+              528883,
+              8007
+            ],
+            [
+              568183,
+              214598,
+              2919,
+              9353606
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "noise": {
+          "miou": 0.6140440898267645,
+          "mean_dice": 0.758466947299974,
+          "pixel_accuracy": 0.7523244194398478,
+          "class_iou": {
+            "other": 0.6125221928005933,
+            "buildings": 0.5012271939006153,
+            "water": 0.6833110339571513,
+            "trees": 0.659115938648698
+          },
+          "class_dice": {
+            "other": 0.7597069926048932,
+            "buildings": 0.6677566139716461,
+            "water": 0.8118654487172393,
+            "trees": 0.7945387339061173
+          },
+          "seconds": 3.6062677999999977,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12299268,
+              131292,
+              15206,
+              1539612
+            ],
+            [
+              3877487,
+              4534838,
+              8322,
+              450225
+            ],
+            [
+              137598,
+              618,
+              403461,
+              12865
+            ],
+            [
+              2079247,
+              44688,
+              12380,
+              8002991
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "zoom_out_half": {
+          "miou": 0.5838824767310801,
+          "mean_dice": 0.7199523082718318,
+          "pixel_accuracy": 0.8080557320577723,
+          "class_iou": {
+            "other": 0.6769292108757424,
+            "buildings": 0.6311015497266825,
+            "water": 0.2901816773416151,
+            "trees": 0.73731746898028
+          },
+          "class_dice": {
+            "other": 0.807343812112653,
+            "buildings": 0.773834774214314,
+            "water": 0.44983072142138414,
+            "trees": 0.8487999253389757
+          },
+          "seconds": 2.337424300000002,
+          "peak_allocated_mib": 571.220703125,
+          "confusion": [
+            [
+              12017110,
+              613645,
+              2202,
+              1352421
+            ],
+            [
+              2357340,
+              6259351,
+              45,
+              254136
+            ],
+            [
+              216213,
+              160729,
+              161832,
+              15768
+            ],
+            [
+              1193457,
+              272890,
+              903,
+              8672056
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        }
+      },
+      "dice_drops": {
+        "brightness": 0.004316051128705478,
+        "contrast": 0.03450857536641516,
+        "color": 0.01982924440543543,
+        "blur": 0.07236469846515248,
+        "noise": 0.20305734433885048,
+        "zoom_out_half": 0.2415719833669927
+      }
+    },
+    "C3": {
+      "checkpoint_sha256": "ed0ae8eaa83dc1d4946017781f39f4c31ef10bb24601284b3eb35dd5c0b164c4",
+      "conditions": {
+        "clean": {
+          "miou": 0.9278624580065686,
+          "mean_dice": 0.9622251011288849,
+          "pixel_accuracy": 0.9528020454664544,
+          "class_iou": {
+            "other": 0.8987870846764184,
+            "buildings": 0.9500421486893791,
+            "water": 0.9746605027963837,
+            "trees": 0.8879600958640931
+          },
+          "class_dice": {
+            "other": 0.9466960165568907,
+            "buildings": 0.9743811428157091,
+            "water": 0.987167668990324,
+            "trees": 0.9406555761526157
+          },
+          "seconds": 4.368759799999999,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              13068002,
+              155618,
+              3940,
+              757818
+            ],
+            [
+              190479,
+              8620520,
+              206,
+              59667
+            ],
+            [
+              4931,
+              447,
+              546690,
+              2474
+            ],
+            [
+              358809,
+              46892,
+              2215,
+              9731390
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "brightness": {
+          "miou": 0.9201043658036108,
+          "mean_dice": 0.9580147555199455,
+          "pixel_accuracy": 0.9481445627968061,
+          "class_iou": {
+            "other": 0.8894524850267812,
+            "buildings": 0.9417760662122302,
+            "water": 0.9686268316099002,
+            "trees": 0.8805620803655316
+          },
+          "class_dice": {
+            "other": 0.9414923022149182,
+            "buildings": 0.9700151141004917,
+            "water": 0.9840634253854786,
+            "trees": 0.9364881803788935
+          },
+          "seconds": 2.117354800000001,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12965572,
+              166107,
+              5903,
+              847796
+            ],
+            [
+              239802,
+              8557371,
+              859,
+              72840
+            ],
+            [
+              5539,
+              215,
+              545828,
+              2960
+            ],
+            [
+              346307,
+              49224,
+              2203,
+              9741572
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "contrast": {
+          "miou": 0.8631886514399196,
+          "mean_dice": 0.9259104190805996,
+          "pixel_accuracy": 0.9120900928515917,
+          "class_iou": {
+            "other": 0.8189737620788491,
+            "buildings": 0.8876939866133039,
+            "water": 0.9271220202199665,
+            "trees": 0.8189648368475588
+          },
+          "class_dice": {
+            "other": 0.9004789174560377,
+            "buildings": 0.9405062397914488,
+            "water": 0.9621829967094065,
+            "trees": 0.9004735223655052
+          },
+          "seconds": 2.1359130999999962,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12185260,
+              433597,
+              26031,
+              1340490
+            ],
+            [
+              372794,
+              8336834,
+              482,
+              160762
+            ],
+            [
+              6501,
+              2032,
+              542702,
+              3307
+            ],
+            [
+              514021,
+              85062,
+              4307,
+              9535916
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "color": {
+          "miou": 0.89515780544089,
+          "mean_dice": 0.9445706049600157,
+          "pixel_accuracy": 0.9403868209267228,
+          "class_iou": {
+            "other": 0.8726435930672662,
+            "buildings": 0.9182238090444701,
+            "water": 0.9096367290465274,
+            "trees": 0.8801270906052961
+          },
+          "class_dice": {
+            "other": 0.9319911127754255,
+            "buildings": 0.9573687957734894,
+            "water": 0.9526803870186397,
+            "trees": 0.9362421242725079
+          },
+          "seconds": 4.177808200000001,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12777614,
+              346397,
+              36794,
+              824573
+            ],
+            [
+              282466,
+              8519870,
+              280,
+              68256
+            ],
+            [
+              7674,
+              3624,
+              540417,
+              2827
+            ],
+            [
+              366902,
+              57749,
+              2486,
+              9712169
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "blur": {
+          "miou": 0.8174209213068675,
+          "mean_dice": 0.8980043539438702,
+          "pixel_accuracy": 0.8770112981488162,
+          "class_iou": {
+            "other": 0.7914196367219918,
+            "buildings": 0.7882353285640594,
+            "water": 0.9346025698676118,
+            "trees": 0.755426150073807
+          },
+          "class_dice": {
+            "other": 0.8835669996005645,
+            "buildings": 0.8815789689123377,
+            "water": 0.9661959354593107,
+            "trees": 0.8606755118032678
+          },
+          "seconds": 9.6132256,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12030176,
+              483192,
+              6316,
+              1465694
+            ],
+            [
+              599924,
+              7537911,
+              883,
+              732154
+            ],
+            [
+              13299,
+              2732,
+              527914,
+              10597
+            ],
+            [
+              602154,
+              206225,
+              3113,
+              9327814
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "noise": {
+          "miou": 0.7049168566005907,
+          "mean_dice": 0.8266516741411614,
+          "pixel_accuracy": 0.8164905211305195,
+          "class_iou": {
+            "other": 0.6801482928763751,
+            "buildings": 0.6927633991575353,
+            "water": 0.748643504949302,
+            "trees": 0.6981122294191503
+          },
+          "class_dice": {
+            "other": 0.8096288830695735,
+            "buildings": 0.8184999740688084,
+            "water": 0.8562562956147053,
+            "trees": 0.8222215438115582
+          },
+          "seconds": 12.133121099999997,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              11580230,
+              258186,
+              7033,
+              2139929
+            ],
+            [
+              1875034,
+              6368098,
+              229,
+              627511
+            ],
+            [
+              111102,
+              3523,
+              422476,
+              17441
+            ],
+            [
+              1054523,
+              59732,
+              2518,
+              9022533
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "zoom_out_half": {
+          "miou": 0.5499915113175968,
+          "mean_dice": 0.6898468231913515,
+          "pixel_accuracy": 0.786626524906127,
+          "class_iou": {
+            "other": 0.6521203803519863,
+            "buildings": 0.5939839721988558,
+            "water": 0.24743557533558252,
+            "trees": 0.7064261173839628
+          },
+          "class_dice": {
+            "other": 0.7894344602335227,
+            "buildings": 0.7452822394185955,
+            "water": 0.3967107884814299,
+            "trees": 0.8279598046318579
+          },
+          "seconds": 5.5303045,
+          "peak_allocated_mib": 571.220703125,
+          "confusion": [
+            [
+              12426416,
+              427612,
+              2030,
+              1129320
+            ],
+            [
+              2940844,
+              5682868,
+              46,
+              247114
+            ],
+            [
+              304477,
+              99143,
+              137881,
+              13041
+            ],
+            [
+              1824703,
+              169749,
+              622,
+              8144232
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        }
+      },
+      "dice_drops": {
+        "brightness": 0.004210345608939403,
+        "contrast": 0.03631468204828536,
+        "color": 0.01765449616886927,
+        "blur": 0.06422074718501469,
+        "noise": 0.13557342698772357,
+        "zoom_out_half": 0.27237827793753344
+      }
+    },
+    "C1b": {
+      "checkpoint_sha256": "d1e5a2b3f0069917ec55077f870cb58e6fa5138491d682acfc8eb93378e11075",
+      "conditions": {
+        "clean": {
+          "miou": 0.9263693995383568,
+          "mean_dice": 0.9614100481856964,
+          "pixel_accuracy": 0.9518092316749716,
+          "class_iou": {
+            "other": 0.8962284511774051,
+            "buildings": 0.9490329271346161,
+            "water": 0.9737865322167151,
+            "trees": 0.8864296876246911
+          },
+          "class_dice": {
+            "other": 0.9452747643575534,
+            "buildings": 0.9738500708962811,
+            "water": 0.9867191981729426,
+            "trees": 0.9397961593160085
+          },
+          "seconds": 5.391383500000003,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12980946,
+              176656,
+              4698,
+              823078
+            ],
+            [
+              177630,
+              8630495,
+              228,
+              62519
+            ],
+            [
+              4860,
+              365,
+              546972,
+              2345
+            ],
+            [
+              316102,
+              46096,
+              2228,
+              9774880
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "brightness": {
+          "miou": 0.9192250878847398,
+          "mean_dice": 0.9575073209057845,
+          "pixel_accuracy": 0.9471275761996284,
+          "class_iou": {
+            "other": 0.8869661386018176,
+            "buildings": 0.9404952737930191,
+            "water": 0.9705429221805025,
+            "trees": 0.8788960169636199
+          },
+          "class_dice": {
+            "other": 0.9400975676850583,
+            "buildings": 0.9693352892889715,
+            "water": 0.9850512884099466,
+            "trees": 0.9355451382391615
+          },
+          "seconds": 7.04529509999999,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12876954,
+              191936,
+              5009,
+              911479
+            ],
+            [
+              222530,
+              8571246,
+              953,
+              76143
+            ],
+            [
+              5389,
+              207,
+              546174,
+              2772
+            ],
+            [
+              304680,
+              50530,
+              2247,
+              9781849
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "contrast": {
+          "miou": 0.8573832554693946,
+          "mean_dice": 0.9222682218180627,
+          "pixel_accuracy": 0.9044815010674484,
+          "class_iou": {
+            "other": 0.8046104348163853,
+            "buildings": 0.8638385813936963,
+            "water": 0.9456669164053768,
+            "trees": 0.81541708926212
+          },
+          "class_dice": {
+            "other": 0.8917275654545934,
+            "buildings": 0.9269457022911887,
+            "water": 0.9720748278461744,
+            "trees": 0.8983247916802942
+          },
+          "seconds": 8.581542400000004,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12055767,
+              565283,
+              10794,
+              1353534
+            ],
+            [
+              465701,
+              8254134,
+              347,
+              150690
+            ],
+            [
+              8781,
+              4044,
+              538963,
+              2754
+            ],
+            [
+              523499,
+              114982,
+              4246,
+              9496579
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "color": {
+          "miou": 0.8888563504006162,
+          "mean_dice": 0.9410224248706899,
+          "pixel_accuracy": 0.9351619479621193,
+          "class_iou": {
+            "other": 0.8604063155820761,
+            "buildings": 0.9055620323397667,
+            "water": 0.9130229608017252,
+            "trees": 0.8764340928788966
+          },
+          "class_dice": {
+            "other": 0.9249660231484172,
+            "buildings": 0.9504408851260138,
+            "water": 0.9545342418881246,
+            "trees": 0.9341485493202035
+          },
+          "seconds": 9.749230800000007,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12515626,
+              517642,
+              33273,
+              918837
+            ],
+            [
+              235550,
+              8559107,
+              702,
+              75513
+            ],
+            [
+              7071,
+              5017,
+              539802,
+              2652
+            ],
+            [
+              318182,
+              58176,
+              2708,
+              9760240
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "blur": {
+          "miou": 0.8103220038515954,
+          "mean_dice": 0.8933166378169564,
+          "pixel_accuracy": 0.8702150735893529,
+          "class_iou": {
+            "other": 0.7801038566140487,
+            "buildings": 0.7627088188785275,
+            "water": 0.9426429392676481,
+            "trees": 0.7558324006461573
+          },
+          "class_dice": {
+            "other": 0.876470048323912,
+            "buildings": 0.865382655047677,
+            "water": 0.970474728230822,
+            "trees": 0.8609391196654148
+          },
+          "seconds": 10.049482900000001,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12027181,
+              525683,
+              8454,
+              1424060
+            ],
+            [
+              801987,
+              7334793,
+              1512,
+              732580
+            ],
+            [
+              12001,
+              845,
+              535375,
+              6321
+            ],
+            [
+              618044,
+              219367,
+              3443,
+              9298452
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "noise": {
+          "miou": 0.6325596977949539,
+          "mean_dice": 0.7708059058243416,
+          "pixel_accuracy": 0.7558355269185801,
+          "class_iou": {
+            "other": 0.6159960703354633,
+            "buildings": 0.4935386313798683,
+            "water": 0.7514051966566072,
+            "trees": 0.6692988928078768
+          },
+          "class_dice": {
+            "other": 0.7623732280581464,
+            "buildings": 0.6608983805445888,
+            "water": 0.8580598003146532,
+            "trees": 0.8018922143799778
+          },
+          "seconds": 11.809509700000007,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12026273,
+              105003,
+              5544,
+              1848558
+            ],
+            [
+              3782946,
+              4450913,
+              1269,
+              635744
+            ],
+            [
+              112651,
+              5524,
+              423776,
+              12591
+            ],
+            [
+              1642320,
+              36969,
+              2623,
+              8457394
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "zoom_out_half": {
+          "miou": 0.5828174187618322,
+          "mean_dice": 0.7209258671962739,
+          "pixel_accuracy": 0.8040141939376749,
+          "class_iou": {
+            "other": 0.6726518392883925,
+            "buildings": 0.612414434857553,
+            "water": 0.30691974865896,
+            "trees": 0.7392836522424234
+          },
+          "class_dice": {
+            "other": 0.8042939044320941,
+            "buildings": 0.7596241036029376,
+            "water": 0.4696841546298349,
+            "trees": 0.8501013061202293
+          },
+          "seconds": 4.827493699999991,
+          "peak_allocated_mib": 571.220703125,
+          "confusion": [
+            [
+              11916889,
+              683588,
+              3601,
+              1381300
+            ],
+            [
+              2450429,
+              6116619,
+              155,
+              303669
+            ],
+            [
+              224119,
+              120738,
+              171593,
+              38092
+            ],
+            [
+              1056355,
+              312514,
+              783,
+              8769654
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        }
+      },
+      "dice_drops": {
+        "brightness": 0.0039027272799119217,
+        "contrast": 0.03914182636763375,
+        "color": 0.020387623315006542,
+        "blur": 0.06809341036874006,
+        "noise": 0.1906041423613548,
+        "zoom_out_half": 0.24048418098942248
+      }
+    },
+    "C5": {
+      "checkpoint_sha256": "1d3a308245c86644cf0be286253438715f0c0307e8db9ced421e1b13e18a39dd",
+      "conditions": {
+        "clean": {
+          "miou": 0.9220692867813879,
+          "mean_dice": 0.9590839323664879,
+          "pixel_accuracy": 0.9494174353827521,
+          "class_iou": {
+            "other": 0.8917716685535492,
+            "buildings": 0.9449359342465126,
+            "water": 0.9694300241786374,
+            "trees": 0.8821395201468523
+          },
+          "class_dice": {
+            "other": 0.9427899607307247,
+            "buildings": 0.9716884938038745,
+            "water": 0.9844777547584551,
+            "trees": 0.9373795201728978
+          },
+          "seconds": 3.8506102000000055,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              13011918,
+              167614,
+              5276,
+              800570
+            ],
+            [
+              219752,
+              8584708,
+              303,
+              66109
+            ],
+            [
+              6083,
+              541,
+              545285,
+              2633
+            ],
+            [
+              379874,
+              45936,
+              2359,
+              9711137
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "brightness": {
+          "miou": 0.9117799999128997,
+          "mean_dice": 0.9534886168124694,
+          "pixel_accuracy": 0.9438402832683231,
+          "class_iou": {
+            "other": 0.880617461698315,
+            "buildings": 0.9354432655405032,
+            "water": 0.9577448446811877,
+            "trees": 0.8733144277315931
+          },
+          "class_dice": {
+            "other": 0.9365194991894443,
+            "buildings": 0.9666449874254163,
+            "water": 0.9784164134393656,
+            "trees": 0.9323735671956516
+          },
+          "seconds": 3.5799650000000156,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12851851,
+              191628,
+              11389,
+              930510
+            ],
+            [
+              260061,
+              8523093,
+              555,
+              87163
+            ],
+            [
+              6365,
+              354,
+              544794,
+              3029
+            ],
+            [
+              342332,
+              48434,
+              2344,
+              9746196
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "contrast": {
+          "miou": 0.8552318572253313,
+          "mean_dice": 0.9212364804795152,
+          "pixel_accuracy": 0.9061169061264739,
+          "class_iou": {
+            "other": 0.8084325536549901,
+            "buildings": 0.8739635336885478,
+            "water": 0.9262372794557804,
+            "trees": 0.8122940621020073
+          },
+          "class_dice": {
+            "other": 0.894069897183704,
+            "buildings": 0.9327433730455934,
+            "water": 0.9617063165940493,
+            "trees": 0.8964263350947141
+          },
+          "seconds": 4.608693299999999,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12208946,
+              452574,
+              19187,
+              1304671
+            ],
+            [
+              487068,
+              8243266,
+              336,
+              140202
+            ],
+            [
+              10423,
+              5093,
+              535367,
+              3659
+            ],
+            [
+              619128,
+              103509,
+              3937,
+              9412732
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "color": {
+          "miou": 0.8676672181086533,
+          "mean_dice": 0.929036151145821,
+          "pixel_accuracy": 0.9305873264513266,
+          "class_iou": {
+            "other": 0.8529428531650401,
+            "buildings": 0.8970487570725677,
+            "water": 0.8492819884850747,
+            "trees": 0.8713952737119304
+          },
+          "class_dice": {
+            "other": 0.9206358973328458,
+            "buildings": 0.9457308397880603,
+            "water": 0.918499172947446,
+            "trees": 0.9312786945149322
+          },
+          "seconds": 6.175457499999993,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12553044,
+              476182,
+              54326,
+              901826
+            ],
+            [
+              336775,
+              8452598,
+              406,
+              81093
+            ],
+            [
+              15999,
+              14309,
+              520857,
+              3377
+            ],
+            [
+              379181,
+              61311,
+              4017,
+              9694797
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "blur": {
+          "miou": 0.8350920370479942,
+          "mean_dice": 0.9090219394088656,
+          "pixel_accuracy": 0.8912822549728469,
+          "class_iou": {
+            "other": 0.8109752828707429,
+            "buildings": 0.8003426341221684,
+            "water": 0.9377828923472381,
+            "trees": 0.7912673388518269
+          },
+          "class_dice": {
+            "other": 0.8956226962801963,
+            "buildings": 0.8891003511811056,
+            "water": 0.9678926324004242,
+            "trees": 0.8834720777737357
+          },
+          "seconds": 6.991281299999997,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              12328945,
+              416968,
+              13426,
+              1226039
+            ],
+            [
+              706402,
+              7571431,
+              951,
+              592088
+            ],
+            [
+              12767,
+              100,
+              537027,
+              4648
+            ],
+            [
+              498068,
+              172297,
+              3737,
+              9465204
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "noise": {
+          "miou": 0.6974959521697658,
+          "mean_dice": 0.8209369492711136,
+          "pixel_accuracy": 0.8060864978695442,
+          "class_iou": {
+            "other": 0.6666804578904143,
+            "buildings": 0.6535277703145608,
+            "water": 0.7728132584695956,
+            "trees": 0.6969623220044924
+          },
+          "class_dice": {
+            "other": 0.8000099295989335,
+            "buildings": 0.7904648256258027,
+            "water": 0.871849592479624,
+            "trees": 0.8214234493800945
+          },
+          "seconds": 9.999447500000002,
+          "peak_allocated_mib": 563.595703125,
+          "confusion": [
+            [
+              11424571,
+              194954,
+              6893,
+              2358960
+            ],
+            [
+              2197534,
+              5973981,
+              262,
+              699095
+            ],
+            [
+              99553,
+              2209,
+              435903,
+              16877
+            ],
+            [
+              854037,
+              73093,
+              2350,
+              9209826
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        },
+        "zoom_out_half": {
+          "miou": 0.4991151786742336,
+          "mean_dice": 0.6395954313770934,
+          "pixel_accuracy": 0.7526633752306774,
+          "class_iou": {
+            "other": 0.6132357254442584,
+            "buildings": 0.5505388421837254,
+            "water": 0.17037297879985627,
+            "trees": 0.6623131682690944
+          },
+          "class_dice": {
+            "other": 0.7602555730352221,
+            "buildings": 0.7101258313637154,
+            "water": 0.29114304907237865,
+            "trees": 0.7968572720370576
+          },
+          "seconds": 3.9901901000000066,
+          "peak_allocated_mib": 571.220703125,
+          "confusion": [
+            [
+              11587208,
+              1148061,
+              81122,
+              1168987
+            ],
+            [
+              2714291,
+              5886565,
+              23961,
+              246055
+            ],
+            [
+              306864,
+              118537,
+              118537,
+              10604
+            ],
+            [
+              1888661,
+              554900,
+              36125,
+              7659620
+            ]
+          ],
+          "gt_support": [
+            13985378,
+            8870872,
+            554542,
+            10139306
+          ]
+        }
+      },
+      "dice_drops": {
+        "brightness": 0.005595315554018487,
+        "contrast": 0.037847451886972694,
+        "color": 0.03004778122066687,
+        "blur": 0.05006199295762237,
+        "noise": 0.13814698309537432,
+        "zoom_out_half": 0.3194885009893945
+      }
+    }
+  },
+  "complete": true
+}

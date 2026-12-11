@@ -1,0 +1,12 @@
+{
+  "record_type": "subsequent_user_reported_kaggle_screenshot",
+  "submission_filename": "baseline_local_epoch40_submission.csv",
+  "private_score": 0.52883,
+  "public_score": 0.49821,
+  "source": "User-provided screenshot in this chat; not an official API response",
+  "submission_ref": null,
+  "official_api_verified": false,
+  "csv_hash_matched_to_official_submission": false,
+  "generated_local_csv_sha256": "7fe38dba47b63ddeaf9ace3ed7d1ac5b2a89bc7953ef2488ea1911c787db7711",
+  "note": "Original generation-time audit and validation files remain unchanged. Filename association is available; screenshot alone does not establish server-side CSV hash."
+}

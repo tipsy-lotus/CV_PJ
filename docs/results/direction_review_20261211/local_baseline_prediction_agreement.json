@@ -1,0 +1,32 @@
+{
+  "meaning": "Prediction agreement only, not segmentation accuracy or Kaggle score",
+  "submission": "..\\submission.csv",
+  "masks": "outputs\\baseline_local_20261211_022854\\kaggle_submission\\attempt_20261211_102137\\masks",
+  "images": 946,
+  "total_pixels": 254270274,
+  "changed_pixels": 45364076,
+  "changed_pixel_fraction": 0.17840888471296493,
+  "class_agreement_dice": {
+    "other": 0.8469643321644965,
+    "buildings": 0.3920038569259901,
+    "water": 0.3164618510086172,
+    "trees": 0.8079513221875712
+  },
+  "original_csv_class_pixels": [
+    139944068,
+    2920675,
+    1087125,
+    110318406
+  ],
+  "png_class_pixels": [
+    136231059,
+    4301657,
+    609604,
+    113127954
+  ],
+  "changed_pixels_per_image": {
+    "min": 57,
+    "median": 42548.0,
+    "max": 242888
+  }
+}

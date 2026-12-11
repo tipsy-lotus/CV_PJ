@@ -1,0 +1,7 @@
+{
+  "historical_baseline": "outputs/baseline_reference_20261210/compatible_checkpoint.pth",
+  "local_baseline": "outputs/baseline_local_20261211_022854/best_checkpoint.pth",
+  "C3": "outputs/c_stage_20261209/C3_scale_formal/best_checkpoint.pth",
+  "C1b": "outputs/remote_runs/C1b_mild_ce_rocm_seed42_20261210_183107/best_checkpoint.pth",
+  "C5": "outputs/remote_runs/C5_scale_range_rocm_seed42_20261211_014026/best_checkpoint.pth"
+}

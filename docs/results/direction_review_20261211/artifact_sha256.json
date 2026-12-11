@@ -1,0 +1,9 @@
+{
+  "frozen_stress.json": "4eaa3b951738b7b603a85f07885567ce21bd70d000a7b4a3014bfc497b4d1680",
+  "frozen_stress.svg": "7c02b409319e5c2caf755d212f762e8015c11eaf29e8342e298340ce94aabbfd",
+  "local_baseline_prediction_agreement.json": "5f2a4243d897d008cc3b8745ea9fa3da89e66b1227c1a15d61db6a20394cb76a",
+  "local_baseline_weight_comparison.json": "e0f2792deb30d848a5f69a91d6ff706fae2c14091d24bde59cf4078ddac681bd",
+  "manifest_split_audit.json": "3fefedda776ac64220944febb81d06590f8f01940a18f0c88df11bcee92606cc",
+  "README.md": "0a1a9e9aecf622bc2a9c744531e70b84f5d7168395264cd06f3ec60e9807a1f0",
+  "reproduction_models.json": "ec1351900e835345e8162f099cda36116db38c0912db8aae4e12714b7130394a"
+}

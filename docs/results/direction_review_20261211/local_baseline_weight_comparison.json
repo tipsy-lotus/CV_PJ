@@ -1,0 +1,21 @@
+{
+  "purpose": "final model-state equality audit only; not source attribution or accuracy",
+  "same_state_keys_and_shapes": true,
+  "total_state_tensors": 278,
+  "exactly_equal_state_tensors": 46,
+  "different_state_tensors": 232,
+  "different_examples": [
+    "encoder.conv1.weight",
+    "encoder.bn1.weight",
+    "encoder.bn1.bias",
+    "encoder.bn1.running_mean",
+    "encoder.bn1.running_var",
+    "encoder.layer1.0.conv1.weight",
+    "encoder.layer1.0.bn1.weight",
+    "encoder.layer1.0.bn1.bias",
+    "encoder.layer1.0.bn1.running_mean",
+    "encoder.layer1.0.bn1.running_var"
+  ],
+  "old_epoch": 40,
+  "new_epoch": 40
+}

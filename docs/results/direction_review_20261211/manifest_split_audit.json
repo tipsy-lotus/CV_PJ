@@ -1,0 +1,17 @@
+{
+  "purpose": "manifest identity and path overlap only, not scene-level leakage or duplicate-content audit",
+  "counts": {
+    "train": 24080,
+    "validation": 6020
+  },
+  "image_path_overlap": 0,
+  "mask_path_overlap": 0,
+  "manifest_sha256": "15ea8103792d9399242d8c1434c85a46e92aeb342fc4696aeee127853a8926d7",
+  "columns": [
+    "id",
+    "split",
+    "image",
+    "mask"
+  ],
+  "scene_group_information": "No authoritative scene/group identity in these columns; disjoint paths do not prove independent source scenes."
+}

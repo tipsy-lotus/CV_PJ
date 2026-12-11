@@ -1,8 +1,8 @@
 # 本机已有 Baseline 对照与提交文件
 
-已有运行 `baseline_local_20261211_022854` 已完成40轮，最佳为第40轮。本目录仅归档已有资产，不是本次自动科研循环新发起的Baseline训练，也不计为C方法候选。保留历史Baseline的Private0.57960/Public0.51605为原记录；本机新对照尚无已关联的Kaggle评分，不能沿用旧分数。
+已有运行 `baseline_local_20261211_022854` 已完成40轮，最佳为第40轮。本目录仅归档已有资产，不是本次自动科研循环新发起的Baseline训练，也不计为C方法候选。历史Baseline为Private0.57960/Public0.51605；用户随后提供本机提交截图，Private为 **0.52883**、Public为 **0.49821**。截图文件名与本机生成文件相同，但尚未通过官方API核对提交ref和CSV哈希，来源见 [后续评分记录](user_reported_score.json)。
 
-验证Macro Global Dice为 **0.96134428**，mIoU为0.92624745，Boundary F1为0.93706330。与历史权重重评Dice0.96133082仅相差+0.00001346，支持当前Baseline实现的近似复现，不能推断新的真实域成绩或跨硬件逐位等价。默认评价没有区域阈值，因此此运行没有small-region指标，不能从其他实验补填。
+验证Macro Global Dice为 **0.96134428**，mIoU为0.92624745，Boundary F1为0.93706330。与历史权重重评Dice0.96133082仅相差+0.00001346，只说明最终合成域指标接近；后续核查发现两个模型在946张测试图上有17.8409%的预测像素不同，不能称为原模型或真实域表现已复现。默认评价没有区域阈值，因此此运行没有small-region指标，不能从其他实验补填。
 
 配置为随机初始化ResNet34-U-Net、seed42、512、batch8、workers4、AMP、40轮、warmup3、AdamW3e-4、weight decay1e-4、标准CE+Dice，crop_min_scale0.8，A/B/C开关关闭。训练清单SHA与服务器相同。环境为Windows、RTX4070 Laptop、PyTorch2.5.1/CUDA12.1、SMP0.5.0；训练计时合计26428.24秒（约7.34小时），峰值allocated2168.25MiB，不能把与AMD/ROCm的耗时差简单归因于算法。
 
@@ -16,4 +16,4 @@
 
 已按用户请求使用已有best权重生成 `baseline_local_epoch40_submission.csv`，946张测试图、3784行，原始尺寸及全部RLE回环校验通过。CSV约70.25MB，SHA256为 `7fe38dba47b63ddeaf9ace3ed7d1ac5b2a89bc7953ef2488ea1911c787db7711`，模型SHA为 `9c5b0a40e86af012b4a0a8d5b1a0638a281c6b443eaac37238da58d5e9036a77`。文件位于本机忽略目录 `outputs/baseline_local_20261211_022854/kaggle_submission/attempt_20261211_102137/`。
 
-这是文件生成与工程校验，没有网站提交；评分为null。没有上传CSV、预测图、原始图像、权重或凭据到Git。公开的[校验记录](submission_validation.json)不能代替Kaggle评分回执。
+生成文件时本助手没有执行网站提交，因此原始 [审计](audit.json) 和 [校验记录](submission_validation.json) 中的 uploaded=false、评分null保留不改；用户后续自行提交并提供评分截图，另行追加记录。没有上传CSV、预测图、原始图像、权重或凭据到Git。
