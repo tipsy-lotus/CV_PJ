@@ -3,8 +3,7 @@ import csv
 import hashlib
 import logging
 import math
-import shutil
-import subprocess
+import json
 from pathlib import Path
 from time import perf_counter
 
@@ -173,8 +172,11 @@ def main():
         level=logging.INFO, format="%(asctime)s %(message)s",
         handlers=[logging.FileHandler(output / "train.log", encoding="utf-8"), logging.StreamHandler()],
     )
-    from experiments.provenance import provenance
-    replace_json(output / ("resume_environment.json" if args.resume else "environment.json"), provenance())
+    from experiments.provenance import provenance, git_state, training_git_record
+    process_provenance = provenance()
+    replace_json(output / ("resume_environment.json" if args.resume else "environment.json"), process_provenance)
+    initial_path = output / "environment.json"
+    initial_provenance = json.loads(initial_path.read_text(encoding="utf-8")) if initial_path.exists() else {}
     if hasattr(train_set, "sampling_diagnostics"):
         replace_json(output / "sampling_diagnostics.json", train_set.sampling_diagnostics)
     params = sum(parameter.numel() for parameter in model.parameters())
@@ -231,13 +233,11 @@ def main():
             logging.info("Stopped after saved epoch %d; use --resume with the same configuration", epoch)
             return
 
-    commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
-                            cwd=Path(__file__).resolve().parent) if shutil.which("git") else None
     replace_json(output / "final_results.json", {
         "model": config["model"], "parameters": params, "seed": seed,
         "device": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu",
         "torch_version": str(torch.__version__),
-        "git_commit": commit.stdout.strip() if commit and commit.returncode == 0 else None,
+        **training_git_record(process_provenance, initial_provenance, git_state()),
         "selection_metric": "mean_dice", "best_mean_dice": best_mean_dice,
         "best_epoch": best_epoch, "validation": best_results,
         "total_seconds": sum(row["seconds"] for row in history),
