@@ -1,5 +1,15 @@
 import math
 
+def validate_region_options(evaluation):
+    thresholds = evaluation.get('region_thresholds')
+    minimum = evaluation.get('region_min_area')
+    if not isinstance(thresholds, list) or len(thresholds) != 4 or type(minimum) not in (int, float) or not math.isfinite(minimum) or not 0 < minimum < 1:
+        raise ValueError('Fixed training-derived region thresholds are required')
+    for bounds in thresholds[1:]:
+        if bounds is not None and (not isinstance(bounds, list) or len(bounds) != 2 or any(type(x) not in (int, float) or not math.isfinite(x) for x in bounds) or not minimum <= bounds[0] <= bounds[1] <= 1):
+            raise ValueError('Invalid target region thresholds')
+
+
 def validate_target_crop(config):
     crop = config.get('target_crop', {})
     if not isinstance(crop, dict):
@@ -13,17 +23,26 @@ def validate_target_crop(config):
         if not isinstance(crop['cache'], str) or not crop['cache'].strip():
             raise ValueError('Target crop requires a cache directory')
         if crop['enabled']:
-            evaluation = config.get('evaluation', {})
-            thresholds = evaluation.get('region_thresholds')
-            minimum = evaluation.get('region_min_area')
-            if not isinstance(thresholds, list) or len(thresholds) != 4 or type(minimum) not in (int, float) or not math.isfinite(minimum) or not 0 < minimum < 1:
-                raise ValueError('Target crop requires fixed training-derived region thresholds')
-            for bounds in thresholds[1:]:
-                if bounds is not None and (not isinstance(bounds, list) or len(bounds) != 2 or any(type(x) not in (int, float) or not math.isfinite(x) for x in bounds) or not minimum <= bounds[0] <= bounds[1] <= 1):
-                    raise ValueError('Invalid target region thresholds')
+            validate_region_options(config.get('evaluation', {}))
 
 def validate_config(config):
     validate_target_crop(config)
+    context = config.get('context_scale', {})
+    if not isinstance(context, dict):
+        raise ValueError('context_scale must be a mapping')
+    if context:
+        if set(context) != {'enabled', 'probability', 'min_scale', 'max_scale'} or type(context['enabled']) is not bool:
+            raise ValueError('Invalid context_scale configuration')
+        if any(type(context[k]) not in (int, float) or not math.isfinite(context[k])
+               for k in ('probability', 'min_scale', 'max_scale')):
+            raise ValueError('Context scale parameters must be finite numbers')
+        if not 0 <= context['probability'] <= 1 or not 0 < context['min_scale'] <= context['max_scale'] <= 1:
+            raise ValueError('Invalid context scale probability or interval')
+        if context['enabled'] and (config.get('target_crop', {}).get('enabled') or
+                                   config.get('class_scale', {}).get('enabled') or
+                                   any(config.get('modules', {}).get(key) for key in
+                                       ('weighted_ce', 'class_aware_sampling', 'scale_aware_sampling', 'csas'))):
+            raise ValueError('Validate context_scale independently of target crop and class_scale first')
     modules = config["modules"]
     known = {"color_jitter", "mixstyle", "boundary_head", "weighted_ce", "class_aware_sampling",
              "fourier_style_mix", "adaptive_style", "boundary_guided_skip", "scale_aware_sampling", "csas"}

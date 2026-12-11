@@ -1,0 +1,43 @@
+{
+  "status": "implemented_and_engineering_tested_not_formally_trained",
+  "full_suite": {
+    "passed": 110,
+    "seconds": 93.03,
+    "basetemp": "logs/test_c7_full_suite"
+  },
+  "subsequent_manual_csv_validation_tests": {
+    "passed": 7,
+    "seconds": 1.85,
+    "basetemp": "logs/test_c7_manual_validation"
+  },
+  "simulation": "CPU mock data only; includes C7 epoch-boundary resume versus uninterrupted state equality and workers=2 reproducibility",
+  "real_training_data": "128-image CPU geometry only; no validation labels used",
+  "real_gpu_engineering_performed": false,
+  "formal_training_performed": false,
+  "kaggle_submission_performed": false,
+  "active_server_C6_deployed_or_changed": false,
+  "source_sha256": {
+    "datasets/context_scale.py": "6926eb1f3c710a2bc94f2da022f086b544e2d10b89670e8a3ef3656a7403acb0",
+    "datasets/target_crop.py": "7ed059ba16054f0ae01900372d3c3c81bf10f66b8d32e2f91da1cf0070b2aeb0",
+    "experiments/config.py": "6a7db154f171bec6bbe6357c1059571109f1abba7427eae90797867e62e89d18",
+    "experiments/evaluate.py": "926a48bffe8a9ed0783a5651eddabc9a4cd2b5c6cdc3d8be19231da3ce20586c",
+    "scripts/check_context_scale.py": "de0077e88ff37d7dec5a281ad04cf6567324a43fe1050391c00787129786a1ad",
+    "scripts/validate_manual_submission.py": "82c1723a22612f7dd90684ffee3c02cd03de72b387033055aaacf7ba7526594d",
+    "configs/class_scale/C7_context_scale_local.yaml": "8025d3c9c97b20be53f78dd956525925a0e7c144eceefb8e4d18d738da27034a",
+    "tests/test_context_scale.py": "0519d3ec93798bb136a67de87d857b9bd489f87afcbbea0325d05c30366ab9c3",
+    "tests/test_pipeline.py": "4e198403442cdea78ac2d4ea548474846edc24351b000886caba98ad46ef5736",
+    "tests/test_manual_submission.py": "bb371058e2afde5b7ecfcc5d51e314069cc826f2ede7276e8d1826d7f5c5320e"
+  },
+  "test_environment": {
+    "python": "3.9.25",
+    "packages": {
+      "torch": "2.5.1",
+      "torchvision": "0.20.1",
+      "segmentation-models-pytorch": "0.5.0",
+      "numpy": "2.0.2",
+      "Pillow": "11.3.0",
+      "scipy": "1.13.1"
+    },
+    "note": "Installed GPU environment unchanged; tests and geometry ran on CPU."
+  }
+}

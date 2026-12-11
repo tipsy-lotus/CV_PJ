@@ -116,8 +116,11 @@ def build_training_dataset(pairs, config):
     kwargs = dict(crop_min_scale=data['crop_min_scale'], color_jitter=config['modules']['color_jitter'])
     options = config.get('target_crop', {})
     if not options.get('enabled', False):
-        return SyntheWorld(pairs, data['size'], **kwargs)
-    evaluation = config['evaluation']
-    policy = TargetCropPolicy(options['cache'], data['manifest_sha256'], evaluation['region_thresholds'],
-                              evaluation['region_min_area'], options['guided_probability'], options['max_attempts'])
-    return RetainingCropDataset(pairs, data['size'], policy=policy, **kwargs)
+        dataset = SyntheWorld(pairs, data['size'], **kwargs)
+    else:
+        evaluation = config['evaluation']
+        policy = TargetCropPolicy(options['cache'], data['manifest_sha256'], evaluation['region_thresholds'],
+                                  evaluation['region_min_area'], options['guided_probability'], options['max_attempts'])
+        dataset = RetainingCropDataset(pairs, data['size'], policy=policy, **kwargs)
+    from datasets.context_scale import wrap_context_scale
+    return wrap_context_scale(dataset, config)

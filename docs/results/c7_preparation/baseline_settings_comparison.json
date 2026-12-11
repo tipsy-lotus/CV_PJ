@@ -1,0 +1,39 @@
+{
+  "training_identical": true,
+  "loss_identical": true,
+  "model_identical": true,
+  "modules_identical_and_all_off": true,
+  "seed_identical": true,
+  "size_identical": true,
+  "baseline_crop_min_identical": true,
+  "same_resolved_data_directory": true,
+  "new_factor": {
+    "enabled": true,
+    "probability": 0.25,
+    "min_scale": 0.7,
+    "max_scale": 0.9
+  },
+  "evaluation_additions": {
+    "region_min_area": 6.103515625e-05,
+    "region_thresholds": [
+      null,
+      [
+        0.002178192138671875,
+        0.0065765380859375
+      ],
+      [
+        0.009402275085449219,
+        0.021209716796875
+      ],
+      [
+        0.001338958740234375,
+        0.00972747802734375
+      ]
+    ]
+  },
+  "notes": [
+    "Training counts and manifest are inserted by existing train CLI at startup.",
+    "No model weights, environment or baseline YAML changed.",
+    "Region thresholds affect evaluation only; original baseline checkpoint can be reevaluated without retraining."
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "summary": {
+    "samples": 128,
+    "selected_for_shrink": 35,
+    "original_pixels": [
+      13562499,
+      9997043,
+      405817,
+      9585684
+    ],
+    "output_pixels": [
+      12219562,
+      9186464,
+      364998,
+      8713169
+    ],
+    "original_pixel_fractions": [
+      0.4042347953236506,
+      0.2979651929151651,
+      0.012095510711842847,
+      0.2857045010493414
+    ],
+    "output_pixel_fractions": [
+      0.40084912203514783,
+      0.3013517202177535,
+      0.011973352878326154,
+      0.28582580486877246
+    ],
+    "ignored_fraction_after": 0.09150025248527527,
+    "geometry_seconds": 2.8665955000000007,
+    "regions": {
+      "1": {
+        "micro": {
+          "selected_view_support": 1294,
+          "selected_view_survived": 977,
+          "disappearance_fraction": 0.24497681607418856
+        },
+        "small": {
+          "selected_view_support": 395,
+          "selected_view_survived": 395,
+          "disappearance_fraction": 0.0
+        }
+      },
+      "2": {
+        "micro": {
+          "selected_view_support": 51,
+          "selected_view_survived": 32,
+          "disappearance_fraction": 0.37254901960784315
+        },
+        "small": {
+          "selected_view_support": 4,
+          "selected_view_survived": 4,
+          "disappearance_fraction": 0.0
+        }
+      },
+      "3": {
+        "micro": {
+          "selected_view_support": 845,
+          "selected_view_survived": 642,
+          "disappearance_fraction": 0.24023668639053256
+        },
+        "small": {
+          "selected_view_support": 380,
+          "selected_view_survived": 380,
+          "disappearance_fraction": 0.0
+        }
+      }
+    }
+  },
+  "purpose": "training-only geometry; no validation, predictions or formal experiment",
+  "geometry_scope": "complete resized views without baseline crop/flip; fixed per-ID seeds, not realized epochs",
+  "region_definition": "original eight-connected semantic region IDs retained after nearest-exact resampling; no predictions/IoU/instances; Other excluded",
+  "manifest_sha256": "15ea8103792d9399242d8c1434c85a46e92aeb342fc4696aeee127853a8926d7",
+  "config": {
+    "experiment": {
+      "seed": 42,
+      "name": "C7_context_scale_local"
+    },
+    "data": {
+      "root": "..\\data\\syntheworld",
+      "size": 512,
+      "crop_min_scale": 0.8,
+      "manifest_sha256": "15ea8103792d9399242d8c1434c85a46e92aeb342fc4696aeee127853a8926d7"
+    },
+    "training": {
+      "epochs": 40,
+      "batch_size": 8,
+      "workers": 4,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.0001,
+      "warmup_epochs": 3,
+      "amp": true
+    },
+    "loss": {
+      "ce_weight": 1.0,
+      "dice_weight": 1.0,
+      "aux_weight": 0.4,
+      "boundary_weight": 0.1,
+      "class_weights": null
+    },
+    "evaluation": {
+      "boundary_radius": 2,
+      "perturbation_seed": 42,
+      "region_min_area": 6.103515625e-05,
+      "region_thresholds": [
+        null,
+        [
+          0.002178192138671875,
+          0.0065765380859375
+        ],
+        [
+          0.009402275085449219,
+          0.021209716796875
+        ],
+        [
+          0.001338958740234375,
+          0.00972747802734375
+        ]
+      ]
+    },
+    "model": {
+      "name": "unet",
+      "encoder": "resnet34"
+    },
+    "modules": {
+      "color_jitter": false,
+      "mixstyle": false,
+      "boundary_head": false,
+      "weighted_ce": false,
+      "class_aware_sampling": false,
+      "fourier_style_mix": false,
+      "adaptive_style": false,
+      "boundary_guided_skip": false,
+      "scale_aware_sampling": false,
+      "csas": false
+    },
+    "context_scale": {
+      "enabled": true,
+      "probability": 0.25,
+      "min_scale": 0.7,
+      "max_scale": 0.9
+    }
+  },
+  "source_commit": "c52916e2c6bd8dcf935f13b797d241f344561add",
+  "source_dirty": true,
+  "implementation_sha256": "6926eb1f3c710a2bc94f2da022f086b544e2d10b89670e8a3ef3656a7403acb0",
+  "diagnostic_sha256": "de0077e88ff37d7dec5a281ad04cf6567324a43fe1050391c00787129786a1ad",
+  "original_diagnostic_sha256": "9381d110ea75072dd7b63bec1933dd975d9df2fd35b08a65ab03eaa4817cab71",
+  "formal_training_performed": false,
+  "real_amp_engineering_performed": false
+}
