@@ -1,0 +1,18 @@
+{
+  "run": "C5_scale_range_rocm_seed42_20261211_014026",
+  "submission_ref": 59676806,
+  "csv_sha256": "9f27299a798cc4e6a6f2c6d06f793a87a9130833d9b186a41644e1bdf6b20bd4",
+  "checkpoint_sha256": "1d3a308245c86644cf0be286253438715f0c0307e8db9ced421e1b13e18a39dd",
+  "upload_attempts": 1,
+  "transport_recoveries_used": 0,
+  "successful_execution_location": "server",
+  "state": "scored",
+  "private_score": "0.45185",
+  "public_score": "0.45807",
+  "all_nine_artifact_hashes_rechecked": true,
+  "score_bundle_hashes_rechecked": true,
+  "source": "server uploader receipt and authenticated official score record, independently SHA-verified after local sync",
+  "fresh_independent_history_query": "not executed: automatic approval service connection failed twice",
+  "matching_experiment_submissions": null,
+  "validation_note": "immutable validation predates upload; scoring is recorded separately"
+}

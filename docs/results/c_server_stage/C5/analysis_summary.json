@@ -1,0 +1,107 @@
+{
+  "record_type": "new_40_epoch_formal_run",
+  "phase_round_index": 2,
+  "phase_max_rounds": 4,
+  "model": "random-initialized ResNet34-U-Net",
+  "ignore_index": 255,
+  "class_order": [
+    "other",
+    "buildings",
+    "water",
+    "trees"
+  ],
+  "data_manifest_sha256": "15ea8103792d9399242d8c1434c85a46e92aeb342fc4696aeee127853a8926d7",
+  "validation_comparison": {
+    "mean_dice": {
+      "baseline": 0.9613308195602417,
+      "C1b": 0.9611479015218557,
+      "C5": 0.9588398606280953,
+      "C5_minus_baseline": -0.0024909589321463477,
+      "C5_minus_C1b": -0.0023080408937603547
+    },
+    "miou": {
+      "baseline": 0.9262144334024753,
+      "C1b": 0.9258917861563525,
+      "C5": 0.9216494276148555,
+      "C5_minus_baseline": -0.004565005787619869,
+      "C5_minus_C1b": -0.0042423585414970155
+    },
+    "small_region_f1": {
+      "baseline": 0.8180714257034106,
+      "C1b": 0.8211370064435028,
+      "C5": 0.7986687931805871,
+      "C5_minus_baseline": -0.019402632522823482,
+      "C5_minus_C1b": -0.022468213262915704
+    },
+    "boundary_f1": {
+      "baseline": 0.9375338561437817,
+      "C1b": 0.9337144158536089,
+      "C5": 0.9295501008613521,
+      "C5_minus_baseline": -0.007983755282429561,
+      "C5_minus_C1b": -0.004164314992256779
+    }
+  },
+  "class_dice": {
+    "other": 0.9417918408360446,
+    "buildings": 0.9712225404966773,
+    "water": 0.9851961248108999,
+    "trees": 0.9371489363687594
+  },
+  "class_iou": {
+    "other": 0.8899873174103229,
+    "buildings": 0.9440550349592302,
+    "water": 0.9708241650410696,
+    "trees": 0.8817311930487995
+  },
+  "small_regions": {
+    "buildings": {
+      "predicted": 64388,
+      "truth": 63488,
+      "matched_pred": 51899,
+      "matched_truth": 51427,
+      "precision": 0.8060352860781512,
+      "recall": 0.810027091733871,
+      "f1": 0.8080262588635165
+    },
+    "water": {
+      "predicted": 1292,
+      "truth": 1432,
+      "matched_pred": 1131,
+      "matched_truth": 1134,
+      "precision": 0.8753869969040248,
+      "recall": 0.7918994413407822,
+      "f1": 0.8315529448377811
+    },
+    "trees": {
+      "predicted": 47232,
+      "truth": 51760,
+      "matched_pred": 37082,
+      "matched_truth": 37773,
+      "precision": 0.7851033197831978,
+      "recall": 0.7297720247295209,
+      "f1": 0.7564271758404638
+    }
+  },
+  "training_seconds": 23622.232164582994,
+  "peak_allocated_mib": 2115.50732421875,
+  "best_epoch": 40,
+  "last_five_dice_gain": 0.00011105707062919468,
+  "kaggle": {
+    "submission_ref": 59676806,
+    "private_score": 0.45185,
+    "public_score": 0.45807,
+    "delta_private_vs_baseline": -0.12775000000000003,
+    "delta_public_vs_baseline": -0.05798000000000003,
+    "delta_private_vs_C1b": -0.03814000000000001,
+    "delta_public_vs_C1b": 0.016829999999999956
+  },
+  "failure_case_analysis": "fixed 32-image validation analysis launched on server as PID88147; completion and artifacts not yet independently retrieved",
+  "decision": "negative result; do not adopt unconstrained min0.5 crop as a default improvement",
+  "limitations": [
+    "single seed; historical baseline NVIDIA/CUDA versus C5 AMD/ROCm",
+    "C5 versus C1b also removes weighted CE; difference is not a crop-only effect",
+    "label-statistics fingerprint is provenance, not a fresh verification of every training label",
+    "crop geometry diagnostic is a fixed training subset, not realized 40-epoch exposure",
+    "leaderboard feedback is exploratory and is not an independent final test"
+  ]
+}

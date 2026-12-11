@@ -1,0 +1,9 @@
+{
+  "ref": 59676806,
+  "fileName": "C5_scale_range_epoch40_seed42_submission.csv",
+  "date": "2026-12-11T00:17:09.433000",
+  "description": "C5 scale range min0.5; standard CE+Dice; seed42; best epoch 40; CV_PJ|C5_scale_range_rocm_seed42_20261211_014026|sha=9f27299a798cc4e6",
+  "status": "SubmissionStatus.COMPLETE",
+  "publicScore": "0.45807",
+  "privateScore": "0.45185"
+}
