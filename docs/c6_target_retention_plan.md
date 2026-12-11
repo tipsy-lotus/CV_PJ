@@ -66,3 +66,5 @@ python -m experiments.train \
   --data-root ../data/syntheworld --device cuda \
   --output outputs/<unique_C6_run>
 ```
+
+本轮已于2026-12-11 08:50北京时间启动，唯一输出目录 `outputs/C6_target_retention_rocm_seed42_20261211_085010`，源码提交 `8e637bb`，启动时工作区干净；实际配置SHA与预登记一致。已确认单个训练根进程、唯一预测watcher及服务器uploader存活，本机只读同步，无本机上传队列。[启动记录](results/c_server_stage/C6_start.json)不含模型分数；训练和预测期间服务器checkout保持冻结。
