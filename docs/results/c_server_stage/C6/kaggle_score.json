@@ -1,0 +1,9 @@
+{
+  "ref": 59699332,
+  "fileName": "C6_target_retention_epoch40_seed42_submission.csv",
+  "date": "2026-12-11T11:01:07.637000",
+  "description": "C6 target-retaining crop q0.5; standard CE+Dice; seed42; best epoch 40; CV_PJ|C6_target_retention_rocm_seed42_20261211_085010|sha=0caa789739d1289a",
+  "status": "SubmissionStatus.COMPLETE",
+  "publicScore": "0.51511",
+  "privateScore": "0.50979"
+}

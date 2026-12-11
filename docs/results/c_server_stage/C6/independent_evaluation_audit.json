@@ -1,0 +1,8 @@
+{
+  "validation_count": 6020,
+  "exact_metric_match": true,
+  "mean_dice_difference": 0.0,
+  "miou_difference": 0.0,
+  "small_region_f1_difference": 0.0,
+  "note": "Same frozen source8e637bb and GPU; independent checkpoint reload/evaluation, not retraining or another Kaggle submission."
+}

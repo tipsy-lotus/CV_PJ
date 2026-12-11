@@ -1,0 +1,38 @@
+{
+  "verified_utc": "2026-12-11T11:14:12.103123+00:00",
+  "decision": {
+    "action": "stop",
+    "reason": "no_improvement_limit",
+    "best_private_score": 0.5796,
+    "consecutive_no_improvement": 3,
+    "outcomes": [
+      {
+        "run": "C1b_mild_ce_rocm_seed42_20261210_183107",
+        "submission_ref": 59664191,
+        "private_score": 0.48999,
+        "public_score": "0.44124",
+        "improved_previous_best": false
+      },
+      {
+        "run": "C5_scale_range_rocm_seed42_20261211_014026",
+        "submission_ref": 59676806,
+        "private_score": 0.45185,
+        "public_score": "0.45807",
+        "improved_previous_best": false
+      },
+      {
+        "run": "C6_target_retention_rocm_seed42_20261211_085010",
+        "submission_ref": 59699332,
+        "private_score": 0.50979,
+        "public_score": "0.51511",
+        "improved_previous_best": false
+      }
+    ]
+  },
+  "C6_submission_ref": 59699332,
+  "C6_upload_attempts": 1,
+  "future_server_experiments_stopped": true,
+  "C6_upload_authorization_closed": true,
+  "user_local_C7_not_changed": true,
+  "target_achieved": false
+}

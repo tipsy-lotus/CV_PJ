@@ -1,0 +1,45 @@
+{
+  "scope": "fixed32 source-validation error analysis, not a full validation or Kaggle accuracy",
+  "files": [
+    {
+      "path": "validation_errors_32/analysis.json",
+      "bytes": 112956,
+      "sha256": "3776c486722b3f67b137558d753bfbae3e9ff9bbf5086a157b1b74fa8eb6df45"
+    },
+    {
+      "path": "validation_errors_32/buildings.png",
+      "bytes": 600147,
+      "sha256": "6ed45a051488ede8830580f42f04b984c929b5bdd600f12f55295ff372f3c487"
+    },
+    {
+      "path": "validation_errors_32/buildings_small.png",
+      "bytes": 648540,
+      "sha256": "1aa668b0e328ace4f532285c605befe3514101e9ad36573e1f03af00b901d679"
+    },
+    {
+      "path": "validation_errors_32/other.png",
+      "bytes": 496812,
+      "sha256": "f6ef481082542cd8cad0cf9aa46170827fe924793aa2e4b5a0ab15bd3a6aa7b3"
+    },
+    {
+      "path": "validation_errors_32/trees.png",
+      "bytes": 492745,
+      "sha256": "fad5d0e8fb55ac8eba0acb1e2015bfc6b5b038a413cebcbc7dda7363f5f2db4f"
+    },
+    {
+      "path": "validation_errors_32/trees_small.png",
+      "bytes": 492600,
+      "sha256": "316c7c0e06132f37a567b1d23427033d8ca109c7c6f4bdbf2b6ee4cc99f0b165"
+    },
+    {
+      "path": "validation_errors_32/water.png",
+      "bytes": 552146,
+      "sha256": "8b6f3771fb733f47783903e8e44a8584a0343686eaa0c3cf5863384f5586f40a"
+    },
+    {
+      "path": "validation_errors_32/water_small.png",
+      "bytes": 581041,
+      "sha256": "6cda39001515ce5864254261d6bdb0022c6ed27588fe7dc6fa9ef7d0e79ebbe5"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "verified_utc": "2026-12-11T11:15:02.789112+00:00",
+  "run": "C6_target_retention_rocm_seed42_20261211_085010",
+  "competition": "ground-cover-segmentation-challenge-by-duality-ai-lunate-ai",
+  "submission_ref": 59699332,
+  "status": "SubmissionStatus.COMPLETE",
+  "private_score": "0.50979",
+  "public_score": "0.51511",
+  "csv_sha256": "0caa789739d1289a051183724983e997fc86577e5723817bafda652b8bcc1b83",
+  "validation": {
+    "images": 946,
+    "rows": 3784,
+    "original_dimensions": true,
+    "all_rle_round_trips": true,
+    "submission_sha256": "0caa789739d1289a051183724983e997fc86577e5723817bafda652b8bcc1b83",
+    "bytes": 53752123,
+    "best_epoch": 40,
+    "checkpoint_sha256": "892b413c1d43f0030c5239251084fadc88f28ad8c080e39b7e5b54b0ec3a57e6",
+    "score": null,
+    "note": "Generated and validated; not uploaded to Kaggle"
+  },
+  "upload_attempts": 1,
+  "transport_recoveries_used": 0,
+  "official_matching_run_count": 1,
+  "official_matching_ref_count": 1,
+  "source": "official authenticated submissions history; independent read-only query",
+  "server_upload": true,
+  "upload_authorization_closed": true
+}

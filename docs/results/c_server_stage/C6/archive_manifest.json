@@ -1,0 +1,61 @@
+{
+  "scope": "Original metadata bytes before Git line-ending normalization; raw files preserved under ignored outputs",
+  "files": {
+    "config.yaml": {
+      "sha256": "e07eb1b83b55f3acef1abd1dec470d66fabd9b661c4c406a23452e8f4a406a3d",
+      "bytes": 1352
+    },
+    "environment.json": {
+      "sha256": "098d1efb8c4b8bf8916060a3758e5bfd2ecf1d8f6821e66eea225a4ee29473cc",
+      "bytes": 487
+    },
+    "resume_environment.json": {
+      "sha256": "098d1efb8c4b8bf8916060a3758e5bfd2ecf1d8f6821e66eea225a4ee29473cc",
+      "bytes": 487
+    },
+    "metrics.csv": {
+      "sha256": "02d0054582162533356053f56dd2aacdde1b9a8a1bf7e4bc1fd3a8a1a7b79d49",
+      "bytes": 13958
+    },
+    "final_results.json": {
+      "sha256": "a2ece0e3f33d037aca6bc979b56e3c63e590528f8b6a9519108be2c16022b86e",
+      "bytes": 4492
+    },
+    "submission_validation.json": {
+      "sha256": "6b50a25f82045fe2421bae479f68fced73cca38fef9cf1ba954d925f739f4726",
+      "bytes": 398
+    },
+    "kaggle_score.json": {
+      "sha256": "ce9f695b3edf6048c7ed1f13e60b49486c80ff5b0cc50076542b29641c9cec88",
+      "bytes": 393
+    },
+    "official_submission_audit.json": {
+      "sha256": "bb2c52a42439022acb418f35884caba482ad7ad85df7d68d471770de3010181e",
+      "bytes": 1130
+    },
+    "complete_checkpoint_audit.json": {
+      "sha256": "21685d05760fa604c10a4499327a160fb7c21401ea03d7d0d689eafa398bdde9",
+      "bytes": 4923
+    },
+    "evaluation_verified.json": {
+      "sha256": "8bccbada216c1dab51cd849e0167c0ea8acd7faac793dd023f228b313cee6f7c",
+      "bytes": 4237
+    },
+    "independent_evaluation_audit.json": {
+      "sha256": "2edb9c135cccfeb88dde4502ea9f886d22b03e53ce4e5de592080d404bfde23a",
+      "bytes": 290
+    },
+    "analysis_summary.json": {
+      "sha256": "a1b76d3c0a22399a109e2f68479f527e3132c59b86727bc5da93d159b67b9eef",
+      "bytes": 1469
+    },
+    "analysis_artifact_manifest.json": {
+      "sha256": "b61213c036c4fe3ed82e2f4d923453b13ed5235d9a687010b81375db0b71554b",
+      "bytes": 1483
+    },
+    "stop_gate_audit.json": {
+      "sha256": "ab2c1f004e00a8cb8144628d06d99f649c35acfed1388f5d628f3a7740c723ee",
+      "bytes": 1114
+    }
+  }
+}

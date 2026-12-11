@@ -1,0 +1,66 @@
+{
+  "subset": "fixed seed42 validation subset; not full validation",
+  "samples": 32,
+  "examples": {
+    "other": {
+      "id": "512-1/0000008938-1",
+      "score": 0.8805935135769163
+    },
+    "buildings": {
+      "id": "512-3/0000003100-1",
+      "score": 0.8993288590604027
+    },
+    "water": {
+      "id": "512-1/0000008988-1",
+      "score": 0.9678931333489571
+    },
+    "trees": {
+      "id": "512-1/0000003501-1",
+      "score": 0.9090593222302008
+    },
+    "buildings_small": {
+      "id": "512-2/0000021274-1",
+      "score": 0.3
+    },
+    "trees_small": {
+      "id": "512-1/0000003501-1",
+      "score": 0.0
+    },
+    "water_small": {
+      "id": "512-3/0000004100-1",
+      "score": 0.4
+    }
+  },
+  "small_cases": {
+    "buildings": {
+      "id": "512-2/0000021274-1",
+      "predicted": 14,
+      "truth": 6,
+      "matched_pred": 3,
+      "matched_truth": 3,
+      "precision": 0.21428571428571427,
+      "recall": 0.5,
+      "f1": 0.3
+    },
+    "water": {
+      "id": "512-3/0000004100-1",
+      "predicted": 1,
+      "truth": 4,
+      "matched_pred": 1,
+      "matched_truth": 1,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4
+    },
+    "trees": {
+      "id": "512-1/0000003501-1",
+      "predicted": 7,
+      "truth": 5,
+      "matched_pred": 1,
+      "matched_truth": 0,
+      "precision": 0.14285714285714285,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  }
+}
