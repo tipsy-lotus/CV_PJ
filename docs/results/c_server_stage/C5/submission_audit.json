@@ -12,7 +12,7 @@
   "all_nine_artifact_hashes_rechecked": true,
   "score_bundle_hashes_rechecked": true,
   "source": "server uploader receipt and authenticated official score record, independently SHA-verified after local sync",
-  "fresh_independent_history_query": "not executed: automatic approval service connection failed twice",
-  "matching_experiment_submissions": null,
+  "fresh_independent_history_query": "completed; see official_submission_audit.json",
+  "matching_experiment_submissions": 1,
   "validation_note": "immutable validation predates upload; scoring is recorded separately"
 }

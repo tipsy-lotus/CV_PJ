@@ -95,7 +95,69 @@
     "delta_private_vs_C1b": -0.03814000000000001,
     "delta_public_vs_C1b": 0.016829999999999956
   },
-  "failure_case_analysis": "fixed 32-image validation analysis launched on server as PID88147; completion and artifacts not yet independently retrieved",
+  "failure_case_analysis": {
+    "subset": "fixed seed42 validation subset; not full validation",
+    "samples": 32,
+    "raw_analysis_sha256": "a1db39fb607a4b75bfdd983acdd1214c0f8c4bb1346ecdc8e095c247234713a5",
+    "examples": {
+      "other": {
+        "id": "512-1/0000008938-1",
+        "score": 0.8791765914206421
+      },
+      "buildings": {
+        "id": "512-2/0000021274-1",
+        "score": 0.9077285162536208
+      },
+      "water": {
+        "id": "512-1/0000003750-1",
+        "score": 0.9674342105263158
+      },
+      "trees": {
+        "id": "512-1/0000004103-1",
+        "score": 0.9096157486276737
+      },
+      "buildings_small": {
+        "id": "512-2/0000021274-1",
+        "score": 0.4210526315789474,
+        "counts": {
+          "predicted": 11,
+          "truth": 6,
+          "matched_pred": 4,
+          "matched_truth": 3,
+          "precision": 0.36363636363636365,
+          "recall": 0.5,
+          "f1": 0.4210526315789474
+        }
+      },
+      "trees_small": {
+        "id": "512-1/0000003501-1",
+        "score": 0.0,
+        "counts": {
+          "predicted": 5,
+          "truth": 5,
+          "matched_pred": 0,
+          "matched_truth": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "water_small": {
+        "id": "512-1/0000004103-1",
+        "score": 0.0,
+        "counts": {
+          "predicted": 1,
+          "truth": 0,
+          "matched_pred": 0,
+          "matched_truth": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        }
+      }
+    },
+    "panels": "ignored local/server run validation_errors_32, all eight files SHA-verified"
+  },
   "decision": "negative result; do not adopt unconstrained min0.5 crop as a default improvement",
   "limitations": [
     "single seed; historical baseline NVIDIA/CUDA versus C5 AMD/ROCm",
