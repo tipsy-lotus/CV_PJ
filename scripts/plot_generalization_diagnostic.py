@@ -34,6 +34,11 @@ def main():
     fig.tight_layout(rect=(0, .045, 1, 1))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(args.output, dpi=180)
+    if args.output.suffix.lower() == '.svg':
+        # Matplotlib emits trailing spaces in path data; normalize for Git checks.
+        lines = args.output.read_text(encoding='utf-8').splitlines()
+        with args.output.open('w', encoding='utf-8', newline='\n') as stream:
+            stream.write('\n'.join(line.rstrip() for line in lines) + '\n')
     plt.close(fig)
 
 
