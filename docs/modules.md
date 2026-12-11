@@ -15,6 +15,7 @@
 | Class-aware Sampling | C2 以图内像素占比相对全局占比采样；兼容模式保留旧出现频率实现 | C，datasets/class_scale.py、datasets/sampling.py；五轮验证完成 |
 | Scale-aware Sampling | C3 区域信息引导图像级采样，五轮筛选及四十轮正式实验完成 | C；需启用 class_scale.enabled，详见 c_protocol.md |
 | CSAS | C4 类别/尺度分布等权混合，五轮验证未超过 C3，暂不默认采用 | C；保留独立接口，不宣称稳定收益 |
+| 目标保留裁剪 | C6 已实现，待真实数据诊断与正式验证 | C，`target_crop.enabled`，训练 Dataset 接口；[规则与门禁](c6_target_retention_plan.md) |
 
 统一模型：eval 返回 `[B,4,H,W]` logits；开启边界训练时返回 `{'logits':..., 'boundary':[B,1,H,W]}`。边界损失额外系数默认 0.1，未经过效果验证。当前边界头通道 16 对应原 SMP 默认 U-Net decoder；若更改 decoder 通道必须同步修改。
 

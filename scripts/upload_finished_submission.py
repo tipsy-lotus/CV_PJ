@@ -37,6 +37,8 @@ def submission_identity(authorization):
 
 def validate_research_config(config):
     """Exact config hash is required separately; also enforce the C-only phase."""
+    from experiments.config import validate_target_crop
+    validate_target_crop(config)
     allowed = {'weighted_ce', 'class_aware_sampling', 'scale_aware_sampling', 'csas'}
     forbidden = {'color_jitter', 'mixstyle', 'fourier_style_mix', 'adaptive_style',
                  'boundary_head', 'boundary_guided_skip'}
@@ -54,7 +56,9 @@ def validate_research_config(config):
     scale = data.get('crop_min_scale', .8)
     if not isinstance(scale, (int, float)) or not math.isfinite(scale) or not 0 < scale <= 1:
         raise ValueError('Invalid crop scale')
-    if not any(modules[name] for name in allowed) and scale == .8:
+    crop = config.get('target_crop', {})
+    retaining = crop.get('enabled', False) and crop.get('guided_probability', 0) > 0
+    if not any(modules[name] for name in allowed) and scale == .8 and not retaining:
         raise ValueError('Baseline repetition is outside this phase authorization')
 
 

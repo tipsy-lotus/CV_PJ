@@ -118,7 +118,8 @@ def main():
         "train_count": len(train_pairs), "val_count": len(val_pairs),
         "manifest_sha256": hashlib.sha256((root / "pairs.csv").read_bytes()).hexdigest(),
     })
-    train_set = SyntheWorld(train_pairs, size, crop_min_scale=config["data"]["crop_min_scale"], color_jitter=config["modules"]["color_jitter"])
+    from datasets.target_crop import build_training_dataset
+    train_set = build_training_dataset(train_pairs, config)
     if config.get("class_scale", {}).get("enabled"):
         from experiments.prepare_c import prepare_c
         prepare_c(train_set, config, root)
