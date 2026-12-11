@@ -1,0 +1,13 @@
+{
+  "purpose": "configured full-epoch index sampler audit only; no image batches, model or training",
+  "sampler": "RandomSampler",
+  "training_images": 24080,
+  "drawn": 24080,
+  "unique": 24080,
+  "duplicates": 0,
+  "coverage": 1.0,
+  "optimization_steps_per_full_epoch": 3010,
+  "batch_size": 8,
+  "drop_last": false,
+  "manifest_sha256": "15ea8103792d9399242d8c1434c85a46e92aeb342fc4696aeee127853a8926d7"
+}

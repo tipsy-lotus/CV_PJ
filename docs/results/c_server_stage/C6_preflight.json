@@ -1,0 +1,135 @@
+{
+  "summary": {
+    "samples": 512,
+    "unique_images": 512,
+    "original_pixels": [
+      55062881,
+      38069546,
+      1963902,
+      39101367
+    ],
+    "original_pixel_fractions": [
+      0.4103116718188664,
+      0.28368256039209494,
+      0.014634394319258656,
+      0.29137137346978
+    ],
+    "small_region_support": [
+      5408,
+      90,
+      4589
+    ],
+    "class_order": [
+      "other",
+      "buildings",
+      "water",
+      "trees"
+    ],
+    "region_class_order": [
+      "buildings",
+      "water",
+      "trees"
+    ],
+    "preparation_seconds": 2.5320554138888838,
+    "preparation_cache_hits": 0,
+    "variants": {
+      "C5": {
+        "pixel_counts": [
+          55283519,
+          37800494,
+          1902771,
+          39219557
+        ],
+        "pixel_fractions": [
+          0.4119292619713103,
+          0.28165952307722925,
+          0.014177951547013713,
+          0.2922332634044467
+        ],
+        "fully_retained": [
+          3357,
+          47,
+          2794
+        ],
+        "full_retention_fraction": [
+          0.6207470414201184,
+          0.5222222222222223,
+          0.6088472434081499
+        ],
+        "modes": {
+          "no_crop": 241,
+          "uniform": 271
+        },
+        "guided_target_classes": {},
+        "selected_targets_checked": 0,
+        "mean_crop_area_fraction": 0.7862161472439766,
+        "augmentation_seconds": 0.13197031196614262,
+        "augmentation_cache_note": "C6 uses candidates warmed by diagnostic preparation, not cold epoch timing"
+      },
+      "C6": {
+        "pixel_counts": [
+          55249291,
+          37737436,
+          2027291,
+          39192676
+        ],
+        "pixel_fractions": [
+          0.4116731390462535,
+          0.28118892489818725,
+          0.015105736827106404,
+          0.2920321992284528
+        ],
+        "fully_retained": [
+          3398,
+          51,
+          2810
+        ],
+        "full_retention_fraction": [
+          0.6283284023668639,
+          0.5666666666666667,
+          0.6123338417955981
+        ],
+        "modes": {
+          "no_crop": 241,
+          "uniform": 141,
+          "guided": 130
+        },
+        "guided_target_classes": {
+          "1": 78,
+          "3": 50,
+          "2": 2
+        },
+        "selected_targets_checked": 130,
+        "mean_crop_area_fraction": 0.7715422734618187,
+        "augmentation_seconds": 0.2232580151030561,
+        "augmentation_cache_note": "C6 uses candidates warmed by diagnostic preparation, not cold epoch timing"
+      }
+    }
+  },
+  "purpose": "fixed training subset geometry simulation; not realized epoch exposure or model accuracy",
+  "training_count": 24080,
+  "selected_fraction": 0.0212624584717608,
+  "manifest_sha256": "15ea8103792d9399242d8c1434c85a46e92aeb342fc4696aeee127853a8926d7",
+  "source_commit": "bcccce4d53cedb24cff32e8d46da32e61b80d091",
+  "policy_source_sha256": "5f3b13d4341fc0fd7bb172bcd26ef3bf9c1d5d2aa83aaed60e3cd680ce57883e",
+  "diagnostic_source_sha256": "ee9af14413ad663572729dbd8eaa86f99b50d02c45b5dc6a95b8d949893abd9a",
+  "retention_definition": "original small eight-connected semantic component fully inside pre-resize crop; Other excluded; not instances or IoU",
+  "labels_note": "training masks only; cached binding is checked on access; image pixels replaced with blank RGB for geometry",
+  "engineering": {
+    "purpose": "two real training batches only; temporary model; no validation, saved weights or formal experiment",
+    "batch_size": 8,
+    "batches": 2,
+    "loss": 2.4950993061065674,
+    "seconds": 1.962752941006329,
+    "optimizer_steps": 2,
+    "finite_gradient_tensors": 280,
+    "amp": true,
+    "amp_scale_after": 65536.0,
+    "gpu": "AMD Radeon RX 7800 XT",
+    "peak_allocated_mib": 2115.50732421875,
+    "peak_reserved_mib": 2626.0
+  },
+  "raw_record_sha256": "78024f5f7b47f7b95ff27d3f3e3981c461e9965183c7a42e82ffdfa3a54c6eb9",
+  "selected_label_fingerprints": 512,
+  "C5_geometry_matches_prior_fixed_subset": true
+}
