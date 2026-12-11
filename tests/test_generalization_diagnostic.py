@@ -1,7 +1,7 @@
 import pytest
 import torch
 
-from scripts.diagnose_generalization import restore_logits, zoom_out
+from scripts.diagnose_generalization import restore_logits, scale_stress_view, zoom_out
 from metrics.segmentation import SegmentationMetrics
 
 
@@ -31,3 +31,29 @@ def test_identity_geometry_and_full_gt_false_positive_accounting():
 def test_zoom_rejects_invalid_scale():
     with pytest.raises(ValueError):
         zoom_out(torch.zeros(1, 3, 8, 8), 0)
+
+
+def test_native_and_padded_stress_use_identical_rgb_and_restore_coordinates():
+    image = torch.arange(2*3*12*16).float().reshape(2, 3, 12, 16)
+    original = image.clone()
+    padded, box = scale_stress_view(image, 'zoom_out_half')
+    native, native_box = scale_stress_view(image, 'native_half')
+    top, left, height, width = box
+    assert native.shape == (2, 3, 6, 8)
+    assert native_box == (0, 0, height, width)
+    assert torch.equal(native, padded[..., top:top+height, left:left+width])
+    # A pointwise model has no context dependency: both paths must agree exactly.
+    padded_logits = torch.cat((padded, padded[:, :1]), dim=1)
+    native_logits = torch.cat((native, native[:, :1]), dim=1)
+    assert torch.equal(restore_logits(padded_logits, box, image.shape[-2:]),
+                       restore_logits(native_logits, native_box, image.shape[-2:]))
+    assert torch.equal(image, original)
+
+
+def test_scale_stress_default_is_exact_legacy_view_and_unknown_mode_rejected():
+    image = torch.randn(1, 3, 10, 14)
+    old, old_box = zoom_out(image)
+    new, new_box = scale_stress_view(image, 'zoom_out_half')
+    assert torch.equal(old, new) and old_box == new_box
+    with pytest.raises(ValueError, match='Unknown'):
+        scale_stress_view(image, 'unregistered')

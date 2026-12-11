@@ -47,6 +47,18 @@ def restore_logits(logits, box, size):
                          size=size, mode='bilinear', align_corners=False)
 
 
+def scale_stress_view(images, condition):
+    """Keep downsampled RGB identical while varying only its surrounding canvas."""
+    if condition not in ('zoom_out_half', 'native_half'):
+        raise ValueError('Unknown scale stress condition')
+    canvas, box = zoom_out(images)
+    if condition == 'zoom_out_half':
+        return canvas, box
+    top, left, height, width = box
+    content = canvas[..., top:top+height, left:left+width].contiguous()
+    return content, (0, 0, height, width)
+
+
 @torch.inference_mode()
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -56,7 +68,13 @@ def main():
     parser.add_argument('--limit', type=int, default=128)
     parser.add_argument('--batch-size', type=int, default=4)
     parser.add_argument('--seed', type=int, default=42)
+    parser.add_argument('--conditions', nargs='+',
+                        choices=['clean', *CORRUPTIONS, 'zoom_out_half', 'native_half'],
+                        help='Optional subset including clean; default seven conditions unchanged')
     args = parser.parse_args()
+    conditions = args.conditions or ['clean', *CORRUPTIONS, 'zoom_out_half']
+    if 'clean' not in conditions or len(conditions) != len(set(conditions)):
+        parser.error('Conditions must include clean and contain no duplicates')
     if args.output.exists():
         raise FileExistsError('Use a unique output; never overwrite a completed diagnostic')
     if not torch.cuda.is_available():
@@ -75,8 +93,9 @@ def main():
         'environment': {'python': platform.python_version(), 'torch': torch.__version__,
                         'gpu': torch.cuda.get_device_name(), 'cuda': torch.version.cuda},
         'samples': [{'id': p.id, 'image_sha256': sha256(p.image), 'mask_sha256': sha256(p.mask)} for p in pairs],
-        'conditions': ['clean', *CORRUPTIONS, 'zoom_out_half'],
+        'conditions': conditions,
         'zoom_definition': 'Whole RGB image downsampled 512->256, centered on per-image mean-color 512 canvas; content logits cropped and bilinear upsampled to original 512 GT. Scale + resampling + padding stress, not pure scale or small-region IoU.',
+        'native_definition': 'Exact same 256 RGB content as zoom_out_half, passed directly as 256 input without external canvas; full logits bilinear restored to the same original 512 GT. Differences also include network boundary/receptive-field context, not a pure texture or object-scale causal test.',
         'results': {},
     }
     expected_support = None
@@ -97,8 +116,8 @@ def main():
             for images, targets in loader:
                 images, targets = images.to(device), targets.to(device)
                 box = None
-                if condition == 'zoom_out_half':
-                    images, box = zoom_out(images)
+                if condition in ('zoom_out_half', 'native_half'):
+                    images, box = scale_stress_view(images, condition)
                 with torch.autocast('cuda', enabled=True):
                     logits = model(images)
                 if box is not None:
