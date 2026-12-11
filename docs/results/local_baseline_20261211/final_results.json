@@ -1,0 +1,40 @@
+{
+  "model": {
+    "name": "unet",
+    "encoder": "resnet34"
+  },
+  "parameters": 24436804,
+  "seed": 42,
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "torch_version": "2.5.1",
+  "git_commit": "dbb3274319cabc3da95718727efc83dd4c04a692",
+  "selection_metric": "mean_dice",
+  "best_mean_dice": 0.9613442828844646,
+  "best_epoch": 40,
+  "validation": {
+    "miou": 0.9262474498601246,
+    "mean_dice": 0.9613442828844646,
+    "pixel_accuracy": 0.951955934540137,
+    "class_iou": {
+      "other": 0.8958394109934364,
+      "buildings": 0.9490632653265585,
+      "water": 0.9735815727954993,
+      "trees": 0.8865055503250042
+    },
+    "class_dice": {
+      "other": 0.9450583269856266,
+      "buildings": 0.9738660434581085,
+      "water": 0.9866139674343026,
+      "trees": 0.9398387936598209
+    },
+    "boundary_f1": 0.9370632972427753,
+    "class_boundary_f1": {
+      "other": 0.9185221560873166,
+      "buildings": 0.9665252272570647,
+      "water": 0.9814116570200898,
+      "trees": 0.8817941486066299
+    },
+    "loss": 0.17723583335496262
+  },
+  "total_seconds": 26428.2412827
+}

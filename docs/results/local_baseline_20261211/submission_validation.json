@@ -1,0 +1,12 @@
+{
+  "images": 946,
+  "rows": 3784,
+  "original_dimensions": true,
+  "all_rle_round_trips": true,
+  "submission_sha256": "7fe38dba47b63ddeaf9ace3ed7d1ac5b2a89bc7953ef2488ea1911c787db7711",
+  "bytes": 70252766,
+  "checkpoint_sha256": "9c5b0a40e86af012b4a0a8d5b1a0638a281c6b443eaac37238da58d5e9036a77",
+  "best_epoch": 40,
+  "score": null,
+  "note": "Generated and fully validated; not submitted to Kaggle"
+}

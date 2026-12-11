@@ -1,0 +1,67 @@
+{
+  "record_type": "existing_local_baseline_control_not_an_autonomous_C_candidate",
+  "run": "baseline_local_20261211_022854",
+  "epochs_completed": 40,
+  "best_epoch": 40,
+  "validation": {
+    "miou": 0.9262474498601246,
+    "mean_dice": 0.9613442828844646,
+    "pixel_accuracy": 0.951955934540137,
+    "class_iou": {
+      "other": 0.8958394109934364,
+      "buildings": 0.9490632653265585,
+      "water": 0.9735815727954993,
+      "trees": 0.8865055503250042
+    },
+    "class_dice": {
+      "other": 0.9450583269856266,
+      "buildings": 0.9738660434581085,
+      "water": 0.9866139674343026,
+      "trees": 0.9398387936598209
+    },
+    "boundary_f1": 0.9370632972427753,
+    "class_boundary_f1": {
+      "other": 0.9185221560873166,
+      "buildings": 0.9665252272570647,
+      "water": 0.9814116570200898,
+      "trees": 0.8817941486066299
+    },
+    "loss": 0.17723583335496262
+  },
+  "synthetic_dice_difference_vs_historical_weights": 1.3463324222917628e-05,
+  "training_seconds": 26428.2412827,
+  "peak_allocated_mib": 2168.2548828125,
+  "startup_recorded_git_commit": "aef40553fdf13ec9df6d6c659373e35bac59820b",
+  "startup_recorded_dirty": false,
+  "completion_recorded_git_commit": "dbb3274319cabc3da95718727efc83dd4c04a692",
+  "metadata_issue": "old final_results sampled workspace HEAD at completion; preserve both original records; do not relabel whole training as completion source",
+  "core_paths_unchanged_between_recorded_heads": [
+    "datasets/data.py",
+    "experiments/runtime.py",
+    "models/unet.py",
+    "losses/segmentation.py"
+  ],
+  "whole_loaded_source_immutability_not_proven": true,
+  "original_file_sha256": {
+    "config.yaml": "d429f96e3abc1c00198eb75731525318ebcb2d666a1f869fe8adce53ef07c2a9",
+    "environment.json": "89d9b3f20ff6a5e1ba35c3ac14a36f660ccb9b434184f0ee4ed35cdccda8ba37",
+    "metrics.csv": "105eb756803aa0463523ec4b2e76208cf053733516b4c720e2e6f32a1291f4d4",
+    "final_results.json": "4c3664a667eafcc69d9afe9f950d18bc844c4220c143587a57f1bc116fef0075"
+  },
+  "public_copy_note": "Git may normalize CSV line endings; source hashes refer to preserved original run files",
+  "submission": {
+    "images": 946,
+    "rows": 3784,
+    "csv_sha256": "7fe38dba47b63ddeaf9ace3ed7d1ac5b2a89bc7953ef2488ea1911c787db7711",
+    "checkpoint_sha256": "9c5b0a40e86af012b4a0a8d5b1a0638a281c6b443eaac37238da58d5e9036a77",
+    "bytes": 70252766,
+    "all_rle_round_trips": true,
+    "original_dimensions": true,
+    "uploaded": false,
+    "private_score": null,
+    "public_score": null
+  },
+  "missing_metrics": [
+    "run configuration has no region thresholds; small-region metrics were not computed and are not borrowed from another run"
+  ]
+}
