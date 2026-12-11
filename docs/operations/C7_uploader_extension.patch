@@ -1,0 +1,34 @@
+--- a/scripts/upload_finished_submission.py
++++ b/scripts/upload_finished_submission.py
+@@ -25,0 +26,10 @@
++def matches_for_run(rows, run, marker):
++    """One experiment may not produce a second submission under a changed CSV hash."""
++    prefix = f"CV_PJ|{run}|"
++    run_rows = [row for row in rows if prefix in (row.get('description') or '')]
++    matches = [row for row in run_rows if marker in (row.get('description') or '')]
++    if len(run_rows) > 1 or (run_rows and len(matches) != 1):
++        raise ValueError('Experiment already has an ambiguous or different-hash submission; no automatic upload')
++    return matches
++
++
+@@ -40 +50 @@
+-    from experiments.config import validate_target_crop
++    from experiments.config import validate_config, validate_target_crop
+@@ -49,0 +60,5 @@
++    context = config.get('context_scale', {})
++    if not isinstance(context, dict):
++        raise ValueError('context_scale must be a mapping')
++    if context:
++        validate_config(config)
+@@ -61 +76,4 @@
+-    if not any(modules[name] for name in allowed) and scale == .8 and not retaining:
++    context = config.get('context_scale', {})
++    shrinking = (context.get('enabled', False) and context.get('probability', 0) > 0
++                 and context.get('min_scale', 1) < 1)
++    if not any(modules[name] for name in allowed) and scale == .8 and not retaining and not shrinking:
+@@ -303 +321 @@
+-        matches = [row for row in rows if marker in (row.get('description') or '')]
++        matches = matches_for_run(rows, folder.name, marker)
+@@ -326 +344 @@
+-                matches = [row for row in rows if marker in (row.get('description') or '')]
++                matches = matches_for_run(rows, folder.name, marker)
