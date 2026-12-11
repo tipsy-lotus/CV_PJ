@@ -1,0 +1,41 @@
+{
+  "verified_utc": "2026-12-11T16:27:08.783167+00:00",
+  "epoch": 40,
+  "history_length": 40,
+  "optimizer_state_count": 140,
+  "amp_state_present": true,
+  "model_and_optimizer_finite": true,
+  "best_epoch": 40,
+  "last_and_best_model_identical": true,
+  "training_source": "d83404b0fc69dba7a7fcc963274c4f4862d13f68",
+  "completion_head": "e9738a31bcf1c49a87b3a0d5e968636bc9cf7109",
+  "workspace_head_changed": true,
+  "numerical_paths_unchanged": true,
+  "note": "Intermediate commits changed documentation only; original startup identity preserved.",
+  "files": {
+    "best_checkpoint.pth": {
+      "sha256": "8785f756be43d2cc5377326e50d3bbe2caaba7534dd63bfbe2a5131bf99bc06a",
+      "bytes": 97924502
+    },
+    "last_checkpoint.pth": {
+      "sha256": "0dc22e2ab7031d89db26bf4d0fc412a393fbd92bed4ac100bfb9183608b819da",
+      "bytes": 293558446
+    },
+    "config.yaml": {
+      "sha256": "c689e3e81d0fe0b1de5c63bfc63681696af26282561fb803ccc61764d1d97e91",
+      "bytes": 1186
+    },
+    "environment.json": {
+      "sha256": "6e75b65e4ceee70b057132b6cd0bab79d04b01629b0bf6a3ab6c81d9a6f62436",
+      "bytes": 481
+    },
+    "metrics.csv": {
+      "sha256": "7450db4b764c4b310da719b03b5ac3ff043950f3a124a7dd3159baf9f13323ec",
+      "bytes": 13909
+    },
+    "final_results.json": {
+      "sha256": "fa9a54fc7aa04a9a7760362de9c8d9d05546588fc013926c3c27af3b5c9d4e47",
+      "bytes": 4920
+    }
+  }
+}

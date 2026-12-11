@@ -1,0 +1,31 @@
+{
+  "verified_utc": "2026-12-11T16:45:33.597270+00:00",
+  "baseline_checkpoint_sha256": "9c5b0a40e86af012b4a0a8d5b1a0638a281c6b443eaac37238da58d5e9036a77",
+  "original_pixel_and_boundary_metrics_exactly_preserved": true,
+  "new_region_metrics_use_evaluation_only_reference": {
+    "path": "configs\\class_scale\\C7_context_scale_local.yaml",
+    "sha256": "8025d3c9c97b20be53f78dd956525925a0e7c144eceefb8e4d18d738da27034a",
+    "evaluation": {
+      "region_thresholds": [
+        null,
+        [
+          0.002178192138671875,
+          0.0065765380859375
+        ],
+        [
+          0.009402275085449219,
+          0.021209716796875
+        ],
+        [
+          0.001338958740234375,
+          0.00972747802734375
+        ]
+      ],
+      "region_min_area": 6.103515625e-05
+    },
+    "note": "Evaluation-only override; checkpoint/model/training unchanged"
+  },
+  "C7_and_baseline_region_truth_support_equal": true,
+  "validation_count": 6020,
+  "baseline_retrained": false
+}

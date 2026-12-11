@@ -1,0 +1,14 @@
+{
+  "verified_utc": "2026-12-11T16:40:13.020315+00:00",
+  "source": "official authenticated submissions history, read-only local query",
+  "C7_matching_submission_count": 0,
+  "C7_matches": [],
+  "C6": {
+    "ref": 59699332,
+    "status": "SubmissionStatus.COMPLETE",
+    "privateScore": "0.50979",
+    "publicScore": "0.51511"
+  },
+  "Kaggle_POST_performed": false,
+  "server_offline_not_bypassed": true
+}

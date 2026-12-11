@@ -1,0 +1,12 @@
+{
+  "verified_utc": "2026-12-11T16:30:30.457640+00:00",
+  "validation_count": 6020,
+  "compared_numeric_metrics": 101,
+  "all_common_metrics_exact": true,
+  "max_absolute_difference": 0,
+  "differences": [],
+  "loss_not_recomputed": true,
+  "checkpoint": "best_checkpoint.pth",
+  "training_selected_epoch": 40,
+  "source_numeric_code_unchanged": true
+}

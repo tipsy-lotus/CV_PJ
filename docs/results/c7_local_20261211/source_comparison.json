@@ -1,0 +1,324 @@
+{
+  "C7": {
+    "validation_count": 6020,
+    "checkpoint": "C:\\Users\\33137\\Desktop\\计算机视觉\\PJ\\CV_PJ\\outputs\\C7_local_20261211_152439\\best_checkpoint.pth",
+    "clean": {
+      "miou": 0.9254611619839536,
+      "mean_dice": 0.9609147675822722,
+      "pixel_accuracy": 0.9514262277953051,
+      "class_iou": {
+        "other": 0.8948503426868007,
+        "buildings": 0.9481619079420233,
+        "water": 0.973317910097961,
+        "trees": 0.8855144872090293
+      },
+      "class_dice": {
+        "other": 0.9445076716907878,
+        "buildings": 0.9733912813680169,
+        "water": 0.9864785649765301,
+        "trees": 0.939281552293754
+      },
+      "boundary_f1": 0.9356966102329526,
+      "class_boundary_f1": {
+        "other": 0.9173422060546855,
+        "buildings": 0.9647171268131901,
+        "water": 0.9805553689893178,
+        "trees": 0.8801717390746169
+      },
+      "region_metrics": {
+        "buildings": {
+          "micro": {
+            "predicted": 52836,
+            "truth": 225269,
+            "matched_pred": 3283,
+            "matched_truth": 2910,
+            "precision": 0.06213566507684155,
+            "recall": 0.012917889279039725,
+            "f1": 0.0213890374314894
+          },
+          "small": {
+            "predicted": 64775,
+            "truth": 63488,
+            "matched_pred": 52953,
+            "matched_truth": 52370,
+            "precision": 0.8174913160941721,
+            "recall": 0.8248802923387096,
+            "f1": 0.8211691828350002
+          },
+          "medium": {
+            "predicted": 124605,
+            "truth": 127304,
+            "matched_pred": 121583,
+            "matched_truth": 122288,
+            "precision": 0.9757473616628546,
+            "recall": 0.9605982530006912,
+            "f1": 0.9681135473805741
+          },
+          "large": {
+            "predicted": 60466,
+            "truth": 62084,
+            "matched_pred": 58787,
+            "matched_truth": 59038,
+            "precision": 0.9722323289121159,
+            "recall": 0.9509374395979641,
+            "f1": 0.9614669871462337
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 659,
+            "truth": 10530,
+            "matched_pred": 67,
+            "matched_truth": 67,
+            "precision": 0.10166919575113809,
+            "recall": 0.006362773029439696,
+            "f1": 0.011976047904191616
+          },
+          "small": {
+            "predicted": 1295,
+            "truth": 1432,
+            "matched_pred": 1144,
+            "matched_truth": 1145,
+            "precision": 0.8833976833976834,
+            "recall": 0.7995810055865922,
+            "f1": 0.839402201165466
+          },
+          "medium": {
+            "predicted": 2942,
+            "truth": 2953,
+            "matched_pred": 2939,
+            "matched_truth": 2944,
+            "precision": 0.9989802855200544,
+            "recall": 0.9969522519471724,
+            "f1": 0.9979652384081651
+          },
+          "large": {
+            "predicted": 1405,
+            "truth": 1399,
+            "matched_pred": 1402,
+            "matched_truth": 1396,
+            "precision": 0.997864768683274,
+            "recall": 0.997855611150822,
+            "f1": 0.9978601898960379
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 59539,
+            "truth": 138639,
+            "matched_pred": 2200,
+            "matched_truth": 2133,
+            "precision": 0.03695057021448126,
+            "recall": 0.015385281197931318,
+            "f1": 0.021724874931101958
+          },
+          "small": {
+            "predicted": 46973,
+            "truth": 51760,
+            "matched_pred": 37558,
+            "matched_truth": 38193,
+            "precision": 0.7995657079598919,
+            "recall": 0.7378863987635239,
+            "f1": 0.7674888319984197
+          },
+          "medium": {
+            "predicted": 101510,
+            "truth": 104155,
+            "matched_pred": 98745,
+            "matched_truth": 100459,
+            "precision": 0.9727613043049946,
+            "recall": 0.9645144256156689,
+            "f1": 0.9686203117006006
+          },
+          "large": {
+            "predicted": 54790,
+            "truth": 52542,
+            "matched_pred": 54049,
+            "matched_truth": 51767,
+            "precision": 0.9864756342398248,
+            "recall": 0.9852498953218378,
+            "f1": 0.9858623837856388
+          }
+        }
+      },
+      "small_region_f1": 0.809353405332962
+    }
+  },
+  "baseline": {
+    "validation_count": 6020,
+    "checkpoint": "outputs\\baseline_local_20261211_022854\\best_checkpoint.pth",
+    "region_reference": {
+      "path": "configs\\class_scale\\C7_context_scale_local.yaml",
+      "sha256": "8025d3c9c97b20be53f78dd956525925a0e7c144eceefb8e4d18d738da27034a",
+      "evaluation": {
+        "region_thresholds": [
+          null,
+          [
+            0.002178192138671875,
+            0.0065765380859375
+          ],
+          [
+            0.009402275085449219,
+            0.021209716796875
+          ],
+          [
+            0.001338958740234375,
+            0.00972747802734375
+          ]
+        ],
+        "region_min_area": 6.103515625e-05
+      },
+      "note": "Evaluation-only override; checkpoint/model/training unchanged"
+    },
+    "clean": {
+      "miou": 0.9262474498601246,
+      "mean_dice": 0.9613442828844646,
+      "pixel_accuracy": 0.951955934540137,
+      "class_iou": {
+        "other": 0.8958394109934364,
+        "buildings": 0.9490632653265585,
+        "water": 0.9735815727954993,
+        "trees": 0.8865055503250042
+      },
+      "class_dice": {
+        "other": 0.9450583269856266,
+        "buildings": 0.9738660434581085,
+        "water": 0.9866139674343026,
+        "trees": 0.9398387936598209
+      },
+      "boundary_f1": 0.9370632972427753,
+      "class_boundary_f1": {
+        "other": 0.9185221560873166,
+        "buildings": 0.9665252272570647,
+        "water": 0.9814116570200898,
+        "trees": 0.8817941486066299
+      },
+      "region_metrics": {
+        "buildings": {
+          "micro": {
+            "predicted": 57569,
+            "truth": 225269,
+            "matched_pred": 4268,
+            "matched_truth": 3806,
+            "precision": 0.07413712240963018,
+            "recall": 0.01689535621856536,
+            "f1": 0.027519257104840086
+          },
+          "small": {
+            "predicted": 63660,
+            "truth": 63488,
+            "matched_pred": 52901,
+            "matched_truth": 52577,
+            "precision": 0.8309927741124725,
+            "recall": 0.8281407510080645,
+            "f1": 0.8295643112699821
+          },
+          "medium": {
+            "predicted": 124260,
+            "truth": 127304,
+            "matched_pred": 121436,
+            "matched_truth": 122084,
+            "precision": 0.9772734588765492,
+            "recall": 0.9589957896059825,
+            "f1": 0.9680483570048715
+          },
+          "large": {
+            "predicted": 60506,
+            "truth": 62084,
+            "matched_pred": 58874,
+            "matched_truth": 59012,
+            "precision": 0.9730274683502462,
+            "recall": 0.9505186521487018,
+            "f1": 0.9616413642112569
+          }
+        },
+        "water": {
+          "micro": {
+            "predicted": 1093,
+            "truth": 10530,
+            "matched_pred": 153,
+            "matched_truth": 153,
+            "precision": 0.13998170173833485,
+            "recall": 0.01452991452991453,
+            "f1": 0.026327110040437064
+          },
+          "small": {
+            "predicted": 1278,
+            "truth": 1432,
+            "matched_pred": 1145,
+            "matched_truth": 1147,
+            "precision": 0.8959311424100157,
+            "recall": 0.8009776536312849,
+            "f1": 0.8457977540536068
+          },
+          "medium": {
+            "predicted": 2947,
+            "truth": 2953,
+            "matched_pred": 2944,
+            "matched_truth": 2948,
+            "precision": 0.9989820156090939,
+            "recall": 0.998306806637318,
+            "f1": 0.9986442969917015
+          },
+          "large": {
+            "predicted": 1404,
+            "truth": 1399,
+            "matched_pred": 1403,
+            "matched_truth": 1397,
+            "precision": 0.9992877492877493,
+            "recall": 0.9985704074338814,
+            "f1": 0.9989289495780653
+          }
+        },
+        "trees": {
+          "micro": {
+            "predicted": 54496,
+            "truth": 138639,
+            "matched_pred": 2654,
+            "matched_truth": 2604,
+            "precision": 0.048700822078684675,
+            "recall": 0.018782593642481554,
+            "f1": 0.027109705144098772
+          },
+          "small": {
+            "predicted": 46822,
+            "truth": 51760,
+            "matched_pred": 37821,
+            "matched_truth": 38502,
+            "precision": 0.8077613087864679,
+            "recall": 0.743856259659969,
+            "f1": 0.7744927849116262
+          },
+          "medium": {
+            "predicted": 101238,
+            "truth": 104155,
+            "matched_pred": 98644,
+            "matched_truth": 100416,
+            "precision": 0.9743772101384855,
+            "recall": 0.9641015793768902,
+            "f1": 0.9692121598485108
+          },
+          "large": {
+            "predicted": 54902,
+            "truth": 52542,
+            "matched_pred": 54200,
+            "matched_truth": 51797,
+            "precision": 0.9872135805617281,
+            "recall": 0.9858208671158312,
+            "f1": 0.9865167322987701
+          }
+        }
+      },
+      "small_region_f1": 0.8166182834117385
+    }
+  },
+  "C7_minus_local_baseline": {
+    "mean_dice": -0.00042951530219237366,
+    "miou": -0.0007862878761710768,
+    "boundary_f1": -0.0013666870098226758,
+    "small_region_f1": -0.0072648780787765155
+  },
+  "single_seed": true,
+  "kaggle_score": null,
+  "no_real_domain_improvement_claim": true
+}

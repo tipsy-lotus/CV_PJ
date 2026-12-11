@@ -1,0 +1,55 @@
+experiment:
+  seed: 42
+  name: C7_context_scale_local
+data:
+  root: ..\data\syntheworld
+  size: 512
+  crop_min_scale: 0.8
+  train_count: 24080
+  val_count: 6020
+  manifest_sha256: 15ea8103792d9399242d8c1434c85a46e92aeb342fc4696aeee127853a8926d7
+training:
+  epochs: 40
+  batch_size: 8
+  workers: 4
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  warmup_epochs: 3
+  amp: true
+loss:
+  ce_weight: 1.0
+  dice_weight: 1.0
+  aux_weight: 0.4
+  boundary_weight: 0.1
+  class_weights: null
+evaluation:
+  boundary_radius: 2
+  perturbation_seed: 42
+  region_min_area: 6.103515625e-05
+  region_thresholds:
+  - null
+  - - 0.002178192138671875
+    - 0.0065765380859375
+  - - 0.009402275085449219
+    - 0.021209716796875
+  - - 0.001338958740234375
+    - 0.00972747802734375
+model:
+  name: unet
+  encoder: resnet34
+modules:
+  color_jitter: false
+  mixstyle: false
+  boundary_head: false
+  weighted_ce: false
+  class_aware_sampling: false
+  fourier_style_mix: false
+  adaptive_style: false
+  boundary_guided_skip: false
+  scale_aware_sampling: false
+  csas: false
+context_scale:
+  enabled: true
+  probability: 0.25
+  min_scale: 0.7
+  max_scale: 0.9

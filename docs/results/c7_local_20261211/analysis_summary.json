@@ -1,0 +1,66 @@
+{
+  "subset": "fixed seed42 validation subset; not full validation",
+  "samples": 32,
+  "examples": {
+    "other": {
+      "id": "512-1/0000008938-1",
+      "score": 0.8826204047672916
+    },
+    "buildings": {
+      "id": "512-3/0000003100-1",
+      "score": 0.887694306320835
+    },
+    "water": {
+      "id": "512-1/0000008988-1",
+      "score": 0.968075117370892
+    },
+    "trees": {
+      "id": "512-1/0000003501-1",
+      "score": 0.9109951897132976
+    },
+    "buildings_small": {
+      "id": "512-3/0000006163-1",
+      "score": 0.4,
+      "region_counts": {
+        "predicted": 1,
+        "truth": 4,
+        "matched_pred": 1,
+        "matched_truth": 1,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      }
+    },
+    "trees_small": {
+      "id": "512-1/0000003501-1",
+      "score": 0.0,
+      "region_counts": {
+        "predicted": 3,
+        "truth": 5,
+        "matched_pred": 0,
+        "matched_truth": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "water_small": {
+      "id": "512-1/0000004103-1",
+      "score": 0.0,
+      "region_counts": {
+        "predicted": 1,
+        "truth": 0,
+        "matched_pred": 0,
+        "matched_truth": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      }
+    }
+  },
+  "visual_inspection": [
+    "buildings_small.png",
+    "trees_small.png"
+  ],
+  "interpretation": "Main roofs and crowns remain visible; fine boundaries/semantic fragments show errors. Region F1 refers to eight-connected semantic areas, not object instances. Fixed32 examples do not estimate full-validation or real-domain error prevalence."
+}
