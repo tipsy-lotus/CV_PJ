@@ -1,0 +1,46 @@
+{
+  "state": "complete_resume_checkpoint_verified",
+  "run": "outputs/C9_target_retention_mild_rocm_seed42_20261212_015527",
+  "epoch": 40,
+  "sha256": "b2d479c21ecdaf0273c14cf8e9e713bf35ff6aa6e14aa514541ceba3598870e7",
+  "bytes": 293561035,
+  "history_count": 40,
+  "optimizer_parameter_states": 140,
+  "effective_optimizer_steps": 120357,
+  "optimizer_step_attempts": 120400,
+  "skipped_optimizer_steps": 43,
+  "finite_model_tensors": 278,
+  "finite_optimizer_tensors": 420,
+  "amp": true,
+  "amp_scale": 32768.0,
+  "best_epoch": 40,
+  "best_mean_dice": 0.9613726430861987,
+  "diagnostics": {
+    "main_images": 24080,
+    "optimizer_step_attempts": 3010,
+    "main_loss": 0.18200164490759968,
+    "weighted_auxiliary_loss": 0.0
+  },
+  "environment": {
+    "git_commit": "58b2c67ee6f1916d48a9c9be0e676b3397c42fe3",
+    "git_dirty": false,
+    "python": "3.12.3",
+    "packages": {
+      "torch": "2.15.0+rocm10.2.0",
+      "torchvision": "0.29.2+rocm10.2.0",
+      "segmentation-models-pytorch": "0.5.0",
+      "timm": "1.0.32",
+      "numpy": "2.5.3",
+      "Pillow": "12.3.0",
+      "PyYAML": "6.0.4",
+      "scipy": "1.18.1"
+    },
+    "torch": "2.15.0+rocm10.2.0",
+    "cuda": null,
+    "hip": "7.17.26434",
+    "platform": "Linux",
+    "gpu": "AMD Radeon RX 7800 XT"
+  },
+  "verified_utc": "2026-12-12T05:55:26.388380+00:00",
+  "note": "Single captured byte snapshot of last checkpoint; active training may advance after audit. CPU only."
+}

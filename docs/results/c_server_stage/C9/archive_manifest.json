@@ -1,0 +1,53 @@
+{
+  "scope": "Original metadata bytes before Git normalization; no data, weights, images, credentials, or raw upload receipt",
+  "files": {
+    "analysis_summary.json": {
+      "bytes": 1053,
+      "sha256": "da430f95bdfeaca2581c302aa8a8c5558f5bb457237a79d98329f5bf311a44f2"
+    },
+    "complete_checkpoint_audit.json": {
+      "bytes": 1447,
+      "sha256": "de8f3cf12e763ee8fb1ff5e4809f112f1c738b95076dabf30981c11ac83c265c"
+    },
+    "config.yaml": {
+      "bytes": 1384,
+      "sha256": "1035f2fb2994378282aae1890a29ca8742836b9bf0b9beae640d5d441c8c147b"
+    },
+    "environment.json": {
+      "bytes": 487,
+      "sha256": "ee71ece472ac05b50288fb9c6a8f794274e3cb8e0a478bb122cc79c95e4c1689"
+    },
+    "evaluation_checkpoint_binding.json": {
+      "bytes": 113,
+      "sha256": "083d56884581948702e5c1c3e75ea72831d432d428370751360ee1379f40b842"
+    },
+    "final_results.json": {
+      "bytes": 4758,
+      "sha256": "289117d4da840bfe32b56d2d67c2902074fa97ef5584aa290ffc0b152c1d151a"
+    },
+    "independent_evaluation_audit.json": {
+      "bytes": 217,
+      "sha256": "9d73e7aa3e9fde7b56f1d445f6ad9d42a096ae5d306ceefb591fc3954f325632"
+    },
+    "kaggle_score.json": {
+      "bytes": 403,
+      "sha256": "790a016af2839cb50eaf03f28809c8b8daafe28776b8db13f4c1def2090bdfca"
+    },
+    "metrics.csv": {
+      "bytes": 15294,
+      "sha256": "09da35df7b598046162efd0ff15ec80ef4b4637b9678e7bee5be2059d510c929"
+    },
+    "official_submission_audit.json": {
+      "bytes": 610,
+      "sha256": "43c061ca9c4625fc26abcd3ed9ff14a1a16076efba56ebc001418313e70f152b"
+    },
+    "README.md": {
+      "bytes": 4520,
+      "sha256": "dcd58f21e2c2e1f8f88f8327d815256c8408e9eae5d179eff80a30a286252b25"
+    },
+    "submission_validation.json": {
+      "bytes": 398,
+      "sha256": "0e7c315f9e6caead3e6f2081879a947f789169622aaa2930eeae604c2fb18c6e"
+    }
+  }
+}

@@ -50,3 +50,6 @@ C 方向的新实验与本历史记录分开登记，入口为 [C 阶段报告](
 当前自动科研阶段的C1b、C5结果与从12轮恢复的C6见[服务器阶段记录](c_server_stage/README.md)。用户恢复Goal后于2026-12-11 14:24北京时间继续同一C6运行，配置和预算未改变，正式结果仍待完成；详见[恢复门禁](../c6_resume_20261211.md)。本机对照不是自动C候选，不占用该阶段四轮方法预算。连续负结果与下一步调整见[研究方向复盘](../c_direction_review_20261211.md)。
 
 后续更新：C6已完成40轮及唯一提交，Private0.50979/Public0.51511，ref59699332；完整指标、checkpoint/CSV身份和独立复核见 [C6正式报告](c_server_stage/C6/README.md)。阶段连续三次未超过历史最佳，已停止新增自动服务器实验；用户既有本机C7仍由其手动控制，尚不在本表回填成绩。
+
+
+Latest 2026-12-12: [C9 complete report](c_server_stage/C9/README.md), 40 epochs, Private **0.51439** / Public **0.47306**, unique ref59724574. Full independent6020 evaluation and checkpoint/CSV identities verified. Relative to same-server C6: Private +0.00460, Public -0.04205; no clear real-domain improvement. Latest user scope: finish C8 and its existing submission, then no new local training; local second allowance frozen, remaining server allowance one round. New server training uses tmux and first check after six hours.

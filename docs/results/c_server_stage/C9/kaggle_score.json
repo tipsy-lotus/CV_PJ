@@ -1,0 +1,9 @@
+{
+  "ref": 59724574,
+  "fileName": "C9_target_retention_mild_rocm_epoch40_seed42_submission.csv",
+  "date": "2026-12-12T00:32:21.707000",
+  "description": "C9 target-retaining crop min0.8 q0.5; ROCm; seed42; best epoch 40; CV_PJ|C9_target_retention_mild_rocm_seed42_20261212_015527|sha=2006a6afb5625669",
+  "status": "SubmissionStatus.COMPLETE",
+  "publicScore": "0.47306",
+  "privateScore": "0.51439"
+}
