@@ -33,8 +33,10 @@ def validate_config(config):
     if consistency:
         keys = {'enabled', 'probability', 'scale', 'weight', 'warmup_epochs',
                 'ramp_epochs', 'boundary_radius'}
-        if set(consistency) != keys or type(consistency['enabled']) is not bool:
+        if set(consistency) not in (keys, keys | {'objective'}) or type(consistency['enabled']) is not bool:
             raise ValueError('Invalid scale_consistency configuration')
+        if consistency.get('objective', 'kl') not in ('kl', 'supervised_ce'):
+            raise ValueError('Unknown auxiliary scale objective')
         if any(type(consistency[k]) not in (int, float) or not math.isfinite(consistency[k])
                for k in ('probability', 'scale', 'weight')):
             raise ValueError('Scale consistency numeric parameters must be finite')

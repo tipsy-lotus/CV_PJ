@@ -44,3 +44,12 @@ def batch_stats_without_running_updates(model):
     finally:
         for norm, tracking in zip(norms, previous):
             norm.track_running_stats = tracking
+
+
+def supervised_scale_ce(logits, target, radius=2):
+    """Original-coordinate GT, stable interior only; valid-pixel normalization."""
+    if logits.ndim != 4 or logits.shape[1] != 4 or logits.shape[:1]+logits.shape[2:] != target.shape:
+        raise ValueError('Aligned four-class predictions and GT are required')
+    valid = stable_pixel_mask(target, radius)
+    per_pixel = F.cross_entropy(logits.float(), target, ignore_index=IGNORE_INDEX, reduction='none')
+    return (per_pixel*valid).sum()/valid.sum().clamp_min(1)

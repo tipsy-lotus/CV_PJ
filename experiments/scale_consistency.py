@@ -5,7 +5,7 @@ import torch
 import torch.nn.functional as F
 
 from losses.scale_consistency import (
-    batch_stats_without_running_updates, consistency_kl, stable_pixel_mask,
+    batch_stats_without_running_updates, consistency_kl, stable_pixel_mask, supervised_scale_ce,
 )
 
 
@@ -24,6 +24,7 @@ class ScaleConsistency:
         private_seed = config['experiment']['seed'] + 1000003 * epoch
         self.rng = random.Random(private_seed)
         self.stats = dict(epoch=epoch, private_seed=private_seed,
+                          objective=options.get('objective', 'kl'),
                           effective_weight=self.weight, probability=options['probability'],
                           scale=options['scale'], boundary_radius=options['boundary_radius'],
                           attempted_batches=0, auxiliary_batches=0, auxiliary_images=0,
@@ -54,7 +55,10 @@ class ScaleConsistency:
             raise ValueError('C8 requires the independent C-only logits interface')
         aligned = F.interpolate(logits.float(), size=targets.shape[-2:],
                                 mode='bilinear', align_corners=False)
-        value = consistency_kl(teacher_logits, aligned, targets, self.options['boundary_radius'])
+        if self.options.get('objective', 'kl') == 'supervised_ce':
+            value = supervised_scale_ce(aligned, targets, self.options['boundary_radius'])
+        else:
+            value = consistency_kl(teacher_logits, aligned, targets, self.options['boundary_radius'])
         self.stats['auxiliary_batches'] += 1
         self.stats['auxiliary_images'] += len(images)
         self.stats['auxiliary_valid_pixels'] += support

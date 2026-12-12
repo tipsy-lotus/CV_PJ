@@ -1,0 +1,195 @@
+{
+  "purpose": "Engineering only; no trained weights or accuracy claims",
+  "local_full_tests": {
+    "passed": 166,
+    "seconds": 217.54
+  },
+  "server_focused_tests": ".................................                                        [100%]\n33 passed in 2.54s",
+  "engineering_source_commit": "3f0acddc5965b6a99b1f6c298265c567b80f2dab",
+  "engineering_source_dirty": true,
+  "patch_archive_sha256": "cf15c346e94587b41ec543c0ab6ebd1e1c9832ed1d8feb493c8a015143396153",
+  "concurrent_engineering": {
+    "state": "engineering_passed_no_formal_training",
+    "concurrent_pairs": [
+      {
+        "methods": [
+          "C1",
+          "C2"
+        ],
+        "worker_pids": [
+          7538,
+          7539
+        ],
+        "overlapping_worker_lifetimes": true,
+        "started_utc": "2026-12-12T06:56:55.721586+00:00",
+        "ended_utc": "2026-12-12T06:57:03.724443+00:00",
+        "minimum_host_available_bytes": 10139193344,
+        "results": {
+          "C1": {
+            "purpose": "Engineering only, two real TRAIN batches, temporary random model, no saved weights or accuracy claim",
+            "method": "C1",
+            "engineering_overrides": {
+              "class_scale_enabled": false,
+              "class_aware_sampling": false,
+              "scale_aware_sampling": false,
+              "csas": false
+            },
+            "forced_aux_probability": null,
+            "result": {
+              "purpose": "two real training batches only; temporary model; no validation, saved weights or formal experiment",
+              "batch_size": 8,
+              "batches": 2,
+              "loss": 2.467313766479492,
+              "seconds": 4.00954708000063,
+              "optimizer_steps": 2,
+              "finite_gradient_tensors": 280,
+              "amp": true,
+              "amp_scale_after": 65536.0,
+              "gpu": "AMD Radeon RX 7800 XT",
+              "training_diagnostics": {
+                "main_images": 16,
+                "optimizer_step_attempts": 2,
+                "main_loss": 2.467313766479492,
+                "weighted_auxiliary_loss": 0.0
+              },
+              "peak_allocated_mib": 2115.5087890625,
+              "peak_reserved_mib": 2626.0
+            }
+          },
+          "C2": {
+            "purpose": "Engineering only, two real TRAIN batches, temporary random model, no saved weights or accuracy claim",
+            "method": "C2",
+            "engineering_overrides": {
+              "class_scale_enabled": false,
+              "class_aware_sampling": false,
+              "scale_aware_sampling": false,
+              "csas": false
+            },
+            "forced_aux_probability": null,
+            "result": {
+              "purpose": "two real training batches only; temporary model; no validation, saved weights or formal experiment",
+              "batch_size": 8,
+              "batches": 2,
+              "loss": 2.4948062896728516,
+              "seconds": 4.009376760001032,
+              "optimizer_steps": 2,
+              "finite_gradient_tensors": 280,
+              "amp": true,
+              "amp_scale_after": 65536.0,
+              "gpu": "AMD Radeon RX 7800 XT",
+              "training_diagnostics": {
+                "main_images": 16,
+                "optimizer_step_attempts": 2,
+                "main_loss": 2.4948062896728516,
+                "weighted_auxiliary_loss": 0.0
+              },
+              "peak_allocated_mib": 2115.50830078125,
+              "peak_reserved_mib": 2626.0
+            }
+          }
+        }
+      },
+      {
+        "methods": [
+          "C4",
+          "C10"
+        ],
+        "worker_pids": [
+          7618,
+          7619
+        ],
+        "overlapping_worker_lifetimes": true,
+        "started_utc": "2026-12-12T06:57:03.724455+00:00",
+        "ended_utc": "2026-12-12T06:57:21.729537+00:00",
+        "minimum_host_available_bytes": 9963941888,
+        "results": {
+          "C4": {
+            "purpose": "Engineering only, two real TRAIN batches, temporary random model, no saved weights or accuracy claim",
+            "method": "C4",
+            "engineering_overrides": {
+              "class_scale_enabled": false,
+              "class_aware_sampling": false,
+              "scale_aware_sampling": false,
+              "csas": false
+            },
+            "forced_aux_probability": null,
+            "result": {
+              "purpose": "two real training batches only; temporary model; no validation, saved weights or formal experiment",
+              "batch_size": 8,
+              "batches": 2,
+              "loss": 2.4948062896728516,
+              "seconds": 1.973206441000002,
+              "optimizer_steps": 2,
+              "finite_gradient_tensors": 280,
+              "amp": true,
+              "amp_scale_after": 65536.0,
+              "gpu": "AMD Radeon RX 7800 XT",
+              "training_diagnostics": {
+                "main_images": 16,
+                "optimizer_step_attempts": 2,
+                "main_loss": 2.4948062896728516,
+                "weighted_auxiliary_loss": 0.0
+              },
+              "peak_allocated_mib": 2115.50830078125,
+              "peak_reserved_mib": 2626.0
+            }
+          },
+          "C10": {
+            "purpose": "Engineering only, two real TRAIN batches, temporary random model, no saved weights or accuracy claim",
+            "method": "C10",
+            "engineering_overrides": {
+              "class_scale_enabled": false,
+              "class_aware_sampling": false,
+              "scale_aware_sampling": false,
+              "csas": false
+            },
+            "forced_aux_probability": 1.0,
+            "result": {
+              "purpose": "two real training batches only; temporary model; no validation, saved weights or formal experiment",
+              "batch_size": 8,
+              "batches": 2,
+              "loss": 2.6649551391601562,
+              "seconds": 14.444245750000846,
+              "optimizer_steps": 2,
+              "finite_gradient_tensors": 280,
+              "amp": true,
+              "amp_scale_after": 65536.0,
+              "gpu": "AMD Radeon RX 7800 XT",
+              "training_diagnostics": {
+                "epoch": 6,
+                "private_seed": 6000060,
+                "objective": "supervised_ce",
+                "effective_weight": 0.1,
+                "probability": 1.0,
+                "scale": 0.75,
+                "boundary_radius": 2,
+                "attempted_batches": 2,
+                "auxiliary_batches": 2,
+                "auxiliary_images": 16,
+                "auxiliary_valid_pixels": 2814237,
+                "warmup_skips": 0,
+                "gate_skips": 0,
+                "empty_mask_skips": 0,
+                "identity_size_skips": 0,
+                "native_sizes": [
+                  [
+                    384,
+                    384
+                  ]
+                ],
+                "main_images": 16,
+                "optimizer_step_attempts": 2,
+                "main_loss": 2.4934682846069336,
+                "weighted_auxiliary_loss": 0.17148715257644653
+              },
+              "peak_allocated_mib": 2113.50927734375,
+              "peak_reserved_mib": 2618.0
+            }
+          }
+        }
+      }
+    ],
+    "formal_runs_started": 0,
+    "updated_utc": "2026-12-12T06:57:21.729551+00:00"
+  }
+}
