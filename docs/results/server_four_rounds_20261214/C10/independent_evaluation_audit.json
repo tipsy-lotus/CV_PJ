@@ -1,0 +1,7 @@
+{
+  "validation_count": 6020,
+  "checkpoint_sha256": "d4bbaee333f230d79b5888f07bbeb1ff650952f9690cfe29e922d7bed9ab78cf",
+  "mean_dice_absolute_difference": 0.0,
+  "all_common_metrics_exact": true,
+  "best_epoch": 40
+}

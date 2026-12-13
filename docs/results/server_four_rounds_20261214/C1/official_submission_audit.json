@@ -1,0 +1,13 @@
+{
+  "run": "C1_full_rocm_seed42_20261212_065949",
+  "matching_run_count": 1,
+  "submission": {
+    "ref": 59778422,
+    "fileName": "C1_full_rocm_epoch40_seed42_submission.csv",
+    "date": "2026-12-13T00:02:25.020000",
+    "description": "C1 complete40 paired ROCm; seed42; best epoch 40; CV_PJ|C1_full_rocm_seed42_20261212_065949|sha=7cc1cdc97f9b130e",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.43747",
+    "privateScore": "0.47567"
+  }
+}

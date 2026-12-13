@@ -53,3 +53,6 @@ C 方向的新实验与本历史记录分开登记，入口为 [C 阶段报告](
 
 
 Latest 2026-12-12: [C9 complete report](c_server_stage/C9/README.md), 40 epochs, Private **0.51439** / Public **0.47306**, unique ref59724574. Full independent6020 evaluation and checkpoint/CSV identities verified. Relative to same-server C6: Private +0.00460, Public -0.04205; no clear real-domain improvement. Latest user scope: finish C8 and its existing submission, then no new local training; local second allowance frozen, remaining server allowance one round. New server training uses tmux and first check after six hours.
+
+
+2026-12-14: [Final C1/C2/C4/C10 server phase](server_four_rounds_20261214/README.md): four complete40-epoch methods, four unique scored submissions, verified artifacts and negative-result/sampling analysis. Best phase Private0.51224 (C2), historical baseline0.57960, target0.65 not reached; budget exhausted, no automatic extra experiments.

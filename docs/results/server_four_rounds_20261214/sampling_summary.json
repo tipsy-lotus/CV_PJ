@@ -1,0 +1,28 @@
+{
+  "C2": {
+    "epochs": 40,
+    "unique_fraction_min": 0.6171511627906977,
+    "unique_fraction_max": 0.6261627906976744,
+    "maximum_repeats": 9,
+    "mean_pixel_fraction": [
+      0.40221342505631297,
+      0.26845199063620595,
+      0.020580938550040596,
+      0.30875364575744046
+    ],
+    "semantic_regions_not_instances": true
+  },
+  "C4": {
+    "epochs": 40,
+    "unique_fraction_min": 0.6182724252491695,
+    "unique_fraction_max": 0.6274501661129568,
+    "maximum_repeats": 10,
+    "mean_pixel_fraction": [
+      0.4112484956997777,
+      0.264019290423916,
+      0.019069073760128667,
+      0.3056631401161776
+    ],
+    "semantic_regions_not_instances": true
+  }
+}

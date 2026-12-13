@@ -20,9 +20,19 @@ def digest(path):
 
 
 def atomic_json(path, value):
-    temp = path.with_suffix('.tmp')
+    path = Path(path)
+    # Preserve the old JSON until replacement succeeds; a held Windows reader
+    # can temporarily deny replacement. Separate writers never share a temp.
+    temp = path.with_name(path.name + f'.{os.getpid()}.tmp')
     temp.write_text(json.dumps(value, indent=2, allow_nan=False), encoding='utf-8')
-    temp.replace(path)
+    for attempt in range(31):
+        try:
+            temp.replace(path)
+            return
+        except PermissionError as error:
+            if getattr(error, 'winerror', None) not in {5, 32, 33} or attempt == 30:
+                raise
+            time.sleep(min(.2, .02 * 2**min(attempt, 4)))
 
 
 def training_processes():

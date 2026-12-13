@@ -1,0 +1,9 @@
+{
+  "ref": 59826454,
+  "fileName": "C4_full_rocm_epoch39_seed42_submission.csv",
+  "date": "2026-12-13T19:53:50.810000",
+  "description": "C4 complete40 paired ROCm; seed42; best epoch 39; CV_PJ|C4_full_rocm_seed42_20261212_065949|sha=b96fe939b51bb4ae",
+  "status": "SubmissionStatus.COMPLETE",
+  "publicScore": "0.48660",
+  "privateScore": "0.49549"
+}

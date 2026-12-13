@@ -1,0 +1,67 @@
+{
+  "state": "complete_resume_checkpoint_verified",
+  "run": "/home/abc/cv_pj_workspace/CV_PJ/outputs/C10_full_rocm_seed42_20261212_065949",
+  "epoch": 40,
+  "sha256": "80b19fa46d57e7af2152d548e3737b44bf02e149ea46576dddd901830ff64aa7",
+  "bytes": 293561163,
+  "history_count": 40,
+  "optimizer_parameter_states": 140,
+  "effective_optimizer_steps": 120358,
+  "optimizer_step_attempts": 120400,
+  "skipped_optimizer_steps": 42,
+  "finite_model_tensors": 278,
+  "finite_optimizer_tensors": 420,
+  "amp": true,
+  "amp_scale": 65536.0,
+  "best_epoch": 40,
+  "best_mean_dice": 0.9614679155490871,
+  "diagnostics": {
+    "epoch": 40,
+    "private_seed": 40000162,
+    "objective": "supervised_ce",
+    "effective_weight": 0.1,
+    "probability": 0.25,
+    "scale": 0.75,
+    "boundary_radius": 2,
+    "attempted_batches": 3010,
+    "auxiliary_batches": 733,
+    "auxiliary_images": 5864,
+    "auxiliary_valid_pixels": 1015281594,
+    "warmup_skips": 0,
+    "gate_skips": 2277,
+    "empty_mask_skips": 0,
+    "identity_size_skips": 0,
+    "native_sizes": [
+      [
+        384,
+        384
+      ]
+    ],
+    "main_images": 24080,
+    "optimizer_step_attempts": 3010,
+    "main_loss": 0.18140053986710963,
+    "weighted_auxiliary_loss": 0.0005277157621922287
+  },
+  "environment": {
+    "git_commit": "9ae860d711d9cf9d8fb55274b0a592feac6994ac",
+    "git_dirty": false,
+    "python": "3.12.3",
+    "packages": {
+      "torch": "2.15.0+rocm10.2.0",
+      "torchvision": "0.29.2+rocm10.2.0",
+      "segmentation-models-pytorch": "0.5.0",
+      "timm": "1.0.32",
+      "numpy": "2.5.3",
+      "Pillow": "12.3.0",
+      "PyYAML": "6.0.4",
+      "scipy": "1.18.1"
+    },
+    "torch": "2.15.0+rocm10.2.0",
+    "cuda": null,
+    "hip": "7.17.26434",
+    "platform": "Linux",
+    "gpu": "AMD Radeon RX 7800 XT"
+  },
+  "verified_utc": "2026-12-13T19:54:58.383798+00:00",
+  "note": "Single captured byte snapshot of last checkpoint; active training may advance after audit. CPU only."
+}

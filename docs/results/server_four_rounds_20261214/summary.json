@@ -1,0 +1,82 @@
+[
+  {
+    "method": "C1",
+    "best_epoch": 40,
+    "source_dice": 0.960627787636136,
+    "miou": 0.9249435688204906,
+    "boundary_f1": 0.9321979250677703,
+    "small_region_f1": 0.8145144941153512,
+    "class_dice": {
+      "other": 0.9437955283647925,
+      "buildings": 0.9731469294920958,
+      "water": 0.986543312632337,
+      "trees": 0.9390253800553187
+    },
+    "private_score": 0.47567,
+    "public_score": 0.43747,
+    "submission_ref": 59778422,
+    "training_seconds": 31974.170751449983,
+    "peak_allocated_mib": 2116.6337890625,
+    "history_epochs": 40
+  },
+  {
+    "method": "C2",
+    "best_epoch": 40,
+    "source_dice": 0.9626332346243498,
+    "miou": 0.9286114547913777,
+    "boundary_f1": 0.9404753164937669,
+    "small_region_f1": 0.8197155265246548,
+    "class_dice": {
+      "other": 0.9468831027124202,
+      "buildings": 0.9749065982556359,
+      "water": 0.9872772814482909,
+      "trees": 0.9414659560810523
+    },
+    "private_score": 0.51224,
+    "public_score": 0.46283,
+    "submission_ref": 59778880,
+    "training_seconds": 31815.07991115801,
+    "peak_allocated_mib": 2116.63330078125,
+    "history_epochs": 40
+  },
+  {
+    "method": "C4",
+    "best_epoch": 39,
+    "source_dice": 0.962465125295357,
+    "miou": 0.9283136324339081,
+    "boundary_f1": 0.9400356286770055,
+    "small_region_f1": 0.8208569382568923,
+    "class_dice": {
+      "other": 0.9466274257722262,
+      "buildings": 0.9748629367002279,
+      "water": 0.9873881137759234,
+      "trees": 0.9409820249330502
+    },
+    "private_score": 0.49549,
+    "public_score": 0.4866,
+    "submission_ref": 59826454,
+    "training_seconds": 32155.807221303003,
+    "peak_allocated_mib": 2116.63330078125,
+    "history_epochs": 40
+  },
+  {
+    "method": "C10",
+    "best_epoch": 40,
+    "source_dice": 0.9614679155490871,
+    "miou": 0.9264753149268791,
+    "boundary_f1": 0.9367512263949705,
+    "small_region_f1": 0.8156894512320553,
+    "class_dice": {
+      "other": 0.9451714112449755,
+      "buildings": 0.9739864330732249,
+      "water": 0.9867027076841769,
+      "trees": 0.9400111101939712
+    },
+    "private_score": 0.48209,
+    "public_score": 0.45078,
+    "submission_ref": 59826547,
+    "training_seconds": 34367.76175097098,
+    "peak_allocated_mib": 2116.63427734375,
+    "history_epochs": 40
+  }
+]

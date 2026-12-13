@@ -1,0 +1,162 @@
+{
+  "model": {
+    "name": "unet",
+    "encoder": "resnet34"
+  },
+  "parameters": 24436804,
+  "seed": 42,
+  "device": "AMD Radeon RX 7800 XT",
+  "torch_version": "2.15.0+rocm10.2.0",
+  "git_commit": "9ae860d711d9cf9d8fb55274b0a592feac6994ac",
+  "initial_git_commit": "9ae860d711d9cf9d8fb55274b0a592feac6994ac",
+  "git_dirty_at_process_start": false,
+  "completion_git_commit": "9ae860d711d9cf9d8fb55274b0a592feac6994ac",
+  "completion_git_dirty": false,
+  "workspace_head_changed_during_process": false,
+  "selection_metric": "mean_dice",
+  "best_mean_dice": 0.962465125295357,
+  "best_epoch": 39,
+  "validation": {
+    "miou": 0.9283136324339081,
+    "mean_dice": 0.962465125295357,
+    "pixel_accuracy": 0.9532313775803991,
+    "class_iou": {
+      "other": 0.8986634443812035,
+      "buildings": 0.9509586294366152,
+      "water": 0.975090384784826,
+      "trees": 0.8885420711329874
+    },
+    "class_dice": {
+      "other": 0.9466274257722262,
+      "buildings": 0.9748629367002279,
+      "water": 0.9873881137759234,
+      "trees": 0.9409820249330502
+    },
+    "boundary_f1": 0.9400356286770055,
+    "class_boundary_f1": {
+      "other": 0.9223625608851168,
+      "buildings": 0.9685327643315194,
+      "water": 0.9830829152086926,
+      "trees": 0.8861642742826935
+    },
+    "region_metrics": {
+      "buildings": {
+        "micro": {
+          "predicted": 58442,
+          "truth": 225269,
+          "matched_pred": 4088,
+          "matched_truth": 3581,
+          "precision": 0.06994969371342527,
+          "recall": 0.01589655034647466,
+          "f1": 0.025905823603885762
+        },
+        "small": {
+          "predicted": 64641,
+          "truth": 63488,
+          "matched_pred": 53505,
+          "matched_truth": 53226,
+          "precision": 0.8277254374158816,
+          "recall": 0.8383631552419355,
+          "f1": 0.8330103362378769
+        },
+        "medium": {
+          "predicted": 124628,
+          "truth": 127304,
+          "matched_pred": 121769,
+          "matched_truth": 122432,
+          "precision": 0.9770597297557532,
+          "recall": 0.9617294036322503,
+          "f1": 0.9693339569827635
+        },
+        "large": {
+          "predicted": 60490,
+          "truth": 62084,
+          "matched_pred": 58984,
+          "matched_truth": 59107,
+          "precision": 0.9751033228632832,
+          "recall": 0.9520488370594679,
+          "f1": 0.9634381797667952
+        }
+      },
+      "water": {
+        "micro": {
+          "predicted": 697,
+          "truth": 10530,
+          "matched_pred": 103,
+          "matched_truth": 102,
+          "precision": 0.14777618364418937,
+          "recall": 0.009686609686609686,
+          "f1": 0.01818144060141007
+        },
+        "small": {
+          "predicted": 1320,
+          "truth": 1432,
+          "matched_pred": 1172,
+          "matched_truth": 1170,
+          "precision": 0.8878787878787879,
+          "recall": 0.8170391061452514,
+          "f1": 0.8509872454932257
+        },
+        "medium": {
+          "predicted": 2958,
+          "truth": 2953,
+          "matched_pred": 2953,
+          "matched_truth": 2952,
+          "precision": 0.9983096686950642,
+          "recall": 0.9996613613274636,
+          "f1": 0.9989850577791658
+        },
+        "large": {
+          "predicted": 1394,
+          "truth": 1399,
+          "matched_pred": 1393,
+          "matched_truth": 1397,
+          "precision": 0.9992826398852224,
+          "recall": 0.9985704074338814,
+          "f1": 0.9989263967045025
+        }
+      },
+      "trees": {
+        "micro": {
+          "predicted": 54240,
+          "truth": 138639,
+          "matched_pred": 2583,
+          "matched_truth": 2541,
+          "precision": 0.04762168141592921,
+          "recall": 0.018328176054357,
+          "f1": 0.02646915685568846
+        },
+        "small": {
+          "predicted": 46890,
+          "truth": 51760,
+          "matched_pred": 38038,
+          "matched_truth": 38740,
+          "precision": 0.8112177436553636,
+          "recall": 0.7484544049459042,
+          "f1": 0.7785732330395744
+        },
+        "medium": {
+          "predicted": 101838,
+          "truth": 104155,
+          "matched_pred": 99150,
+          "matched_truth": 100684,
+          "precision": 0.973605137571437,
+          "recall": 0.966674667562767,
+          "f1": 0.9701275251217423
+        },
+        "large": {
+          "predicted": 54757,
+          "truth": 52542,
+          "matched_pred": 54042,
+          "matched_truth": 51848,
+          "precision": 0.9869423087459137,
+          "recall": 0.9867915191656199,
+          "f1": 0.9868669081957455
+        }
+      }
+    },
+    "small_region_f1": 0.8208569382568923,
+    "loss": 0.1723524125311462
+  },
+  "total_seconds": 32155.807221303003
+}
