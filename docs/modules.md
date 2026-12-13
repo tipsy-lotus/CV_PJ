@@ -10,7 +10,7 @@
 | 自适应风格扰动 | TODO，开启报错 | A；先明确适应信号和强度约束 |
 | Boundary Auxiliary Head | 已实现，解码特征→1 通道 | B，models/unet.py |
 | Boundary Loss | 已实现，类别平衡 BCE，排除 255 邻域 | B，losses/boundary.py |
-| Boundary-Guided Skip Fusion | TODO，开启报错 | B；逐级输入/输出形状须保持兼容 |
+| Boundary-Guided Skip Fusion | Implemented (opt-in) | B: [implementation and ablation](bgsf.md) |
 | Weighted CE | 已实现，四个正有限权重 | C，losses/segmentation.py |
 | Class-aware Sampling | 已实现，按训练图片类别出现频率逆频率求和，有放回 | C，datasets/sampling.py |
 | Scale-aware Sampling | TODO，开启报错 | C；定义面积阈值、裁剪概率与无目标回退 |

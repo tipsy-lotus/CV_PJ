@@ -1,0 +1,5 @@
+experiment:
+  name: unet_B_BGSF
+modules:
+  boundary_head: true
+  boundary_guided_skip: true

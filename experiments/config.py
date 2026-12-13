@@ -6,7 +6,7 @@ def validate_config(config):
              "fourier_style_mix", "adaptive_style", "boundary_guided_skip", "scale_aware_sampling", "csas"}
     if set(modules) != known or any(type(v) is not bool for v in modules.values()):
         raise ValueError("Unknown/missing module flags or non-boolean switch")
-    for name in ("fourier_style_mix", "adaptive_style", "boundary_guided_skip", "scale_aware_sampling", "csas"):
+    for name in ("fourier_style_mix", "adaptive_style", "scale_aware_sampling", "csas"):
         if modules[name]:
             raise NotImplementedError(f"TODO: {name}; see docs/modules.md")
     weights = config["loss"].get("class_weights")
