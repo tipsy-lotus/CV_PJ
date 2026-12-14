@@ -1,0 +1,6 @@
+experiment:
+  name: D3_hrnet_w18_shallow_ibn
+model:
+  name: hrnetv2
+  encoder: hrnet_w18
+  variant: shallow_ibn

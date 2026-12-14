@@ -2,6 +2,10 @@
 
 SyntheWorld → real aerial imagery 的四分类语义分割研究仓库。统一基线为 **SMP 0.5.0 ResNet34–U-Net，随机初始化**，不使用预训练权重。代码从小组已有 `pj.zip` 基线模块化迁移；原数据和 UNetFormer 实验仍保留在上级目录，未导入本仓库。
 
+## D1、D2、D3 架构实验
+
+见 [HRNetV2-W18 实验说明与独立运行命令](docs/architecture.md)。D1 使用标准多尺度交换，D2 去除中间交换，D3 在 D1 浅层加入 IBN。三组均从零训练，默认基线保持不变。
+
 ## 结构
 
 已登记用户提供的 40 轮 Baseline 记录，见 [已有结果及来源说明](docs/results/README.md)。本次只搭建与测试工程，没有重跑真实数据 Baseline。工程验证见 [验证记录](docs/validation.md)。

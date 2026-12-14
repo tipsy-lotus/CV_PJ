@@ -15,7 +15,7 @@ from tqdm import tqdm
 from constants import CLASSES, IGNORE_INDEX
 from datasets.data import SyntheWorld, choose_pairs, read_pairs
 from losses.segmentation import segmentation_loss
-from models.unet import build_model
+from models import build_model
 from experiments.runtime import (
     amp_enabled, device_for, evaluate, make_loader, read_config, replace_json,
     save_checkpoint, seed_everything,

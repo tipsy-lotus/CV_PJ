@@ -1,0 +1,6 @@
+experiment:
+  name: D2_hrnet_w18_no_exchange
+model:
+  name: hrnetv2
+  encoder: hrnet_w18
+  variant: no_exchange

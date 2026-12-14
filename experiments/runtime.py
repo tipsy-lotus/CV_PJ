@@ -9,7 +9,7 @@ from tqdm import tqdm
 
 from metrics.segmentation import SegmentationMetrics
 from losses.segmentation import segmentation_loss
-from models.unet import build_model
+from models import build_model
 
 
 def read_config(path):
