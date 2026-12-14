@@ -201,6 +201,8 @@ def main():
         }
         row.update({f"iou_{name}": scores["class_iou"][name] for name in CLASSES})
         row.update({f"dice_{name}": scores["class_dice"][name] for name in CLASSES})
+        for k, count in enumerate(scores.get("other_prototype_hits", [])):
+            row[f"other_prototype_{k}_hits"] = count
         row["peak_cuda_mb"] = torch.cuda.max_memory_allocated(device)/1024**2 if device.type == "cuda" else 0
         history.append(row)
         improved = scores["mean_dice"] > best_mean_dice
