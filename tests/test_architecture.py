@@ -10,7 +10,10 @@ from models.hrnet import PrototypeHead
 from models.segnext import MSCABlock, SpatialNMF
 
 
-@pytest.mark.parametrize("run", ["D1", "D2", "D3", "D4", "D4_single", "D5", "D6"])
+@pytest.mark.parametrize("run", [
+    "D1", "D2", "D3", "D4", "D4_single", "D5", "D6",
+    "D7", "D8", "D8_skip4", "D9", "D10", "D11",
+])
 def test_architecture_pipeline(run, tmp_path):
     torch.set_num_threads(2)
     cfg = read_config(Path(f"configs/architecture/{run}.yaml"))
@@ -31,9 +34,14 @@ def test_architecture_pipeline(run, tmp_path):
     x = torch.rand(2, 3, 64, 96)
     y = torch.randint(4, (2, 64, 96))
     y[:, :4] = 255
-    scores = model(x)
+    output = model(x)
+    scores = output["logits"] if run == "D11" else output
     assert scores.shape == (2, 4, 64, 96)
     loss = segmentation_loss(scores, y, cfg["loss"])
+    if run == "D11":
+        from losses.shape import shape_loss
+        assert output["shape"].shape == (2, 1, 64, 96)
+        loss += cfg["shape"]["weight"] * shape_loss(output["shape"], y, cfg["shape"]["radius"])
     assert torch.isfinite(loss)
     loss.backward()
     for name, p in model.named_parameters():
@@ -78,7 +86,7 @@ def test_nmf_eval_is_independent_of_batch_and_does_not_update_basis():
     assert torch.count_nonzero(nmf(torch.zeros_like(x))) == 0
 
 
-@pytest.mark.parametrize("run", ["D4", "D5", "D6"])
+@pytest.mark.parametrize("run", ["D4", "D5", "D6", "D7", "D8", "D8_skip4", "D9", "D10", "D11"])
 def test_new_models_reject_pretrained_settings(run):
     cfg = read_config(Path(f"configs/architecture/{run}.yaml"))
     cfg["model"]["encoder_weights"] = "imagenet"

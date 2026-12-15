@@ -1,0 +1,6 @@
+experiment:
+  name: D8_skip4_mscan_t_progressive_skip4
+model:
+  name: unet
+  encoder: mscan_t
+  variant: progressive_skip4

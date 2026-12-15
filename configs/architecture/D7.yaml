@@ -1,0 +1,6 @@
+experiment:
+  name: D7_resnet34_ibn
+model:
+  name: unet
+  encoder: resnet34
+  variant: ibn
