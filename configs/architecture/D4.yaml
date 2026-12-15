@@ -1,0 +1,6 @@
+experiment:
+  name: D4_hrnet_w18_multi_prototype
+model:
+  name: hrnetv2
+  encoder: hrnet_w18
+  variant: multi_prototype

@@ -1,0 +1,6 @@
+experiment:
+  name: D8_mscan_t_progressive
+model:
+  name: unet
+  encoder: mscan_t
+  variant: progressive

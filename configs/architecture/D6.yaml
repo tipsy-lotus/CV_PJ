@@ -1,0 +1,5 @@
+experiment:
+  name: D6_segformer_b1
+model:
+  name: segformer
+  encoder: mit_b1

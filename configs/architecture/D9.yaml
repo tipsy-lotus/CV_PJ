@@ -1,0 +1,6 @@
+experiment:
+  name: D9_resnet34_pyramid
+model:
+  name: unet
+  encoder: resnet34
+  variant: pyramid

@@ -1,0 +1,9 @@
+experiment:
+  name: D11_resnet34_shape
+model:
+  name: unet
+  encoder: resnet34
+  variant: shape
+shape:
+  radius: 8
+  weight: 0.1
