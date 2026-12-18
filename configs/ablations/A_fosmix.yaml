@@ -1,0 +1,8 @@
+experiment:
+  name: A_fosmix
+modules:
+  fosmix: true
+fosmix:
+  sparsity: 10.0
+  inverse_variance: 0.1
+  consistency: 0.00001

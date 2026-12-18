@@ -43,8 +43,10 @@ def corrupt(image, kind, sample_id, seed):
 
 
 class SyntheWorld(Dataset):
-    def __init__(self, pairs, size, *, crop_min_scale=None, corruption=None, seed=42, color_jitter=False):
+    def __init__(self, pairs, size, *, crop_min_scale=None, corruption=None, seed=42,
+                 color_jitter=False, cluster_ids=None):
         self.pairs = pairs
+        self.cluster_ids = cluster_ids
         self.color_jitter = color_jitter
         self.size = size
         self.crop_min_scale = crop_min_scale
@@ -77,7 +79,10 @@ class SyntheWorld(Dataset):
         if self.corruption is not None:
             image = corrupt(image, self.corruption, pair.id, self.seed)
         mask = mask.resize((self.size, self.size), Image.Resampling.NEAREST)
-        return image_tensor(image, self.size), torch.from_numpy(np.array(mask)).long()
+        sample = image_tensor(image, self.size), torch.from_numpy(np.array(mask)).long()
+        if self.cluster_ids is not None:
+            return (*sample, self.cluster_ids[index])
+        return sample
 
     def augment(self, image, mask):
         if random.random() < 0.5:

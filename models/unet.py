@@ -3,17 +3,21 @@ import segmentation_models_pytorch as smp
 from models.domain import MixStyle
 
 class ResearchUNet(smp.Unet):
-    def __init__(self, modules):
+    def __init__(self, modules, clustering=None):
         super().__init__(encoder_name="resnet34", encoder_weights=None, classes=4)
-        self.mixstyle = MixStyle() if modules["mixstyle"] else nn.Identity()
+        if clustering is not None:
+            self.mixstyle = MixStyle(selected_clusters=clustering["clusters"],
+                                     cross_cluster=clustering["pairing"] == "cross_cluster")
+        else:
+            self.mixstyle = MixStyle() if modules["mixstyle"] else nn.Identity()
         self.boundary_head = nn.Conv2d(16, 1, 1) if modules["boundary_head"] else None
-    def forward(self, x):
+    def forward(self, x, cluster_ids=None):
         self.check_input_shape(x)
         # Hooks alter intermediate features before deeper encoder stages consume them.
         hooks = []
         if not isinstance(self.mixstyle, nn.Identity):
             for layer in (self.encoder.layer1, self.encoder.layer2):
-                hooks.append(layer.register_forward_hook(lambda module, args, output: self.mixstyle(output)))
+                hooks.append(layer.register_forward_hook(lambda module, args, output: self.mixstyle(output, cluster_ids)))
         try:
             features = self.encoder(x)
         finally:
@@ -28,4 +32,4 @@ class ResearchUNet(smp.Unet):
 def build_model(config):
     if config["model"] != {"name": "unet", "encoder": "resnet34"}:
         raise ValueError("Unified baseline requires unet/resnet34 without pretrained weights")
-    return ResearchUNet(config["modules"])
+    return ResearchUNet(config["modules"], config.get("mixstyle_clustering"))

@@ -85,7 +85,7 @@ def seed_everything(seed):
 
 @torch.inference_mode()
 def evaluate(model, loader, config, device, description="validation", *, with_loss=False,
-             with_boundary=True):
+             with_boundary=True, report_present_dice=False):
     model.eval()
     radius = config["evaluation"]["boundary_radius"] if with_boundary else None
     metrics = SegmentationMetrics(device, radius)
@@ -99,6 +99,11 @@ def evaluate(model, loader, config, device, description="validation", *, with_lo
             total_loss += segmentation_loss(logits, targets, config["loss"]) * len(images)
         metrics.update(logits.argmax(1), targets)
     results = metrics.compute()
+    if report_present_dice:
+        from constants import CLASSES
+        support = metrics.confusion.sum(1).tolist()
+        values = [results["class_dice"][name] for name, count in zip(CLASSES, support) if count]
+        results["present_mean_dice"] = sum(values) / len(values)
     if with_loss:
         results["loss"] = total_loss.item() / len(loader.dataset)
     return results

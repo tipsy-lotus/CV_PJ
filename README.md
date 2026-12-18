@@ -33,7 +33,25 @@ python -m pytest -q
 
 PyTorch 与 torchvision 须使用兼容版本；本机已验证的组合为 2.5.1/0.20.1。GPU 环境不要在不了解 wheel 来源时替换成 CPU 包。
 
+## FOSMix
+
+在仓库根目录运行，按实际位置调整数据路径。三次分割前向和一个掩码网络会增加显存开销，建议先用 batch size 2 检查显存。
+
+```bash
+python -m experiments.train --config configs/ablations/A_fosmix.yaml --data-root data/syntheworld --device cuda --batch-size 2
+```
+
+参考 [FOSMix 作者实现](https://github.com/Reo-I/FOSMix)。仅从训练批次选取不同参考图，按 RGB 通道对二维正交 DCT 系数做秩匹配。Full Mix 使用匹配结果，Optimal Mix 用图像生成的掩码逐频率保留源系数。Optimal Mix 分支旋转 90° 后送入分割网络，输出旋回。三个分支各自计算 CE + Dice 并求和，掩码损失为均值与带保护项的方差倒数的加权和。两个混合分支之间的有效像素 logits L1 一致性仅更新分割网络。训练总损失与单分支实验量级不同。
+
+本项目使用随机初始化的 ResNet18 U-Net 掩码网络、批内配对和共享 AdamW 的独立参数组，不额外启用颜色增强。每轮验证与预测只用原分割网络。最新和每五轮的完整检查点含掩码网络，可用原命令加 `--resume` 从最新进度继续。最佳权重只含推理所需的分割网络及配置、轮次。
+
 ## 数据
+
+将团队标注包的 `VAL100/` 放在仓库的 `data/` 下（含 `pairs.csv`、`images/`、`masks/`），也可在训练命令中指定 `--val100-root 路径`。默认目录不存在时会警告并仅做本地验证。显式指定的目录缺失时会报错。数据目录由 Git 忽略，换机器需另行复制。
+
+每轮在本地验证后独立评测 VAL100，沿用本地验证分辨率、最近邻缩放标签和 255 忽略规则。结果写入 `metrics.csv` 的 `val100_*` 列。常规 Mean Dice 包含有预测或真值的类别，`val100_present_mean_dice` 仅对有真值的类别取平均。20261216 版标注待复核，水体真值为空。
+
+本地 Mean Dice 决定 `best_checkpoint.pth`。启用 VAL100 时，`val100_present_mean_dice` 严格提升就另存 `best_val100_checkpoint.pth`，同分保留较早轮次。两者均可用于预测。`final_results.json` 记录 `best_val100_epoch`、`best_val100_present_mean_dice` 及本地最佳轮次的 `val100_at_local_best`。旧实验续训时只从有 VAL100 记录且仍有权重的轮次选取，历史缺失指标留空。
 
 `pairs.csv` 必含 `id,split,image,mask`，图片和标签路径相对于 `--data-root`。沿用官方 train/val 划分：24,080/6,020 对。类别 ID：0 Other、1 Buildings、2 Water、3 Trees；255 忽略。图像输入 RGB `[0,1]`，标签最近邻缩放，几何增强同步。数据目录在仓库之外，通过参数指定：
 
@@ -67,6 +85,15 @@ python -m scripts.analyze_domain --data-root ../data/syntheworld
 
 FFT 对亮度去均值并加 Hann 窗，使用幅度平方计算频段能量，排除直流分量。零频谱能量的图片保留在逐图统计里，频段占比记 0，频段箱线图仅使用有频谱能量的样本。簇表示合成训练集内部的潜在外观子群，Kaggle 真实航拍表现需要通过目标评测确认。
 
+从已有的风格统计继续计算簇中心距离与类别构成：
+
+```bash
+python -m scripts.analyze_cluster_profiles
+python -m scripts.analyze_cluster_profiles --data-root ../data/syntheworld
+```
+
+输出目录默认为 `outputs/cluster_profiles`。脚本使用原分析的 10 维特征，在风格 CSV 的全部记录上做标准化，再按保存的簇编号求中心和欧氏距离。两条命令均生成距离矩阵 CSV 和热力图。提供数据根目录时，脚本还按训练清单的图像 ID 匹配原分辨率 Mask，导出各簇类别像素数与百分比。百分比的分母为该簇所有有效像素，标签 255 单独计数。可用 `--features` 指向其他分析生成的 CSV。
+
 ## 训练与恢复
 
 公共基线保留原设置：512×512、batch 8、40 epochs、AdamW 3e-4、warmup 3 epochs＋cosine、CE＋Dice、AMP、seed 42。
@@ -82,6 +109,8 @@ python -m experiments.train --config configs/local_8gb.yaml --data-root ../data/
 python -m experiments.train --config configs/local_8gb.yaml --data-root ../data/syntheworld --device cuda --resume
 ```
 
+每轮更新 `last_checkpoint.pth`，验证集 Mean Dice 提升时更新 `best_checkpoint.pth`。每 5 轮额外保存完整训练状态（`checkpoint_epoch_005.pth`、`checkpoint_epoch_010.pth` 等），可直接用于评估和预测。
+
 恢复使用原输出目录的 `last_checkpoint.pth`，要求相同的有效配置与 AMP 模式，在完整 epoch 边界恢复。未完成的一轮重跑。默认每次实验目录必须不存在，以防覆盖；恢复时目录须存在。
 
 保存 `config.yaml`、`environment.json`、`metrics.csv`、`train.log`、`last_checkpoint.pth`、`best_checkpoint.pth` 和完成后的 `final_results.json`。启动即记录 Git commit/dirty 状态、Python/PyTorch/CUDA/GPU；逐轮记录四类 Dice/IoU、Macro Global Dice、Boundary F1、耗时与峰值 CUDA allocated 显存。显存数值不含其他进程和驱动占用。
@@ -94,6 +123,13 @@ python -m experiments.train --config configs/ablations/ABC.yaml --data-root ../d
 ```
 
 A 当前为 Color Jitter＋MixStyle；B 为边界辅助监督；C 为基于类别出现频率的样本采样。AB/AC/BC/ABC 均已配置。A 内部两项可使用 `A_color_jitter.yaml`、`A_mixstyle.yaml` 分别消融，组合模板不代表已证明有效。Weighted CE 已提供接口，需显式开启并提供仅从训练标签得到的四类权重。高级模块见 [模块状态](docs/modules.md)。
+
+C2–C3 MixStyle 消融使用按训练图像 ID 对齐的 `logs/domain_analysis/style_features.csv`。两组沿用原训练集和 batch 抽样，只在同一个 batch 同时出现 C2、C3 时对两簇的样本应用 MixStyle。跨簇组只从对方簇挑供体，随机对照从 batch 中 C2、C3 样本里任选另一张。可以用 `--cluster-csv` 指定其他簇 CSV。
+
+```bash
+python -m experiments.train --config configs/ablations/A_mixstyle_c2_c3_cross.yaml --data-root data/syntheworld --device cuda
+python -m experiments.train --config configs/ablations/A_mixstyle_c2_c3_random.yaml --data-root data/syntheworld --device cuda
+```
 
 ## 评价与提交
 
