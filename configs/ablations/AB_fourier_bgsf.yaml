@@ -1,0 +1,9 @@
+experiment:
+  name: AB_fourier_bgsf
+modules:
+  fourier_style_mix: true
+  boundary_head: true
+  boundary_guided_skip: true
+fourier:
+  probability: 0.5
+  max_weight: 0.3

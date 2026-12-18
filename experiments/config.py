@@ -19,7 +19,7 @@ def validate_config(config):
             value = config.get("fourier", {}).get(key)
             if type(value) not in (int, float) or not 0 <= value <= 1:
                 raise ValueError(f"fourier.{key} must be in [0, 1]")
-    for name in ("adaptive_style", "boundary_guided_skip", "scale_aware_sampling", "csas"):
+    for name in ("adaptive_style", "scale_aware_sampling", "csas"):
         if modules[name]:
             raise NotImplementedError(f"TODO: {name}; see docs/modules.md")
     weights = config["loss"].get("class_weights")
