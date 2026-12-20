@@ -45,6 +45,9 @@ def run(cfg, root, val100, out, device, resume=False, stop_after=None):
     opt = torch.optim.AdamW(model.parameters(), lr=training["learning_rate"],
                             weight_decay=training["weight_decay"])
     scaler = torch.amp.GradScaler("cuda", enabled=amp_enabled(cfg, device))
+    from experiments.ema import EMA
+    ema = EMA(model, opt, cfg["ema"]["decay"]) if "ema" in cfg else None
+    eval_model = ema.net if ema else model
     last = out / "last_checkpoint.pth"
     winner = out / "best_val100.pth"
     history = []
@@ -56,7 +59,10 @@ def run(cfg, root, val100, out, device, resume=False, stop_after=None):
         if not 1 <= saved["epoch"] <= epochs:
             raise ValueError("Invalid saved epoch")
         selected = summarize(history, saved["epoch"])["selected"]
-        model.load_state_dict(saved["model"])
+        eval_model.load_state_dict(saved["model"])
+        if ema:
+            model.load_state_dict(saved["online_model"])
+            ema.steps = saved["ema_steps"]
         opt.load_state_dict(saved["optimizer"])
         scaler.load_state_dict(saved["scaler"])
         if selected["epoch"] == saved["epoch"]:
@@ -78,20 +84,24 @@ def run(cfg, root, val100, out, device, resume=False, stop_after=None):
             group["lr"] = rate
         row = {"epoch": epoch, "lr": rate}
         row["train_loss"] = train_epoch(model, loader, opt, scaler, cfg, device, epoch, diagnostics=row)
-        syn = evaluate(model, val, cfg, device, with_loss=True)
+        syn = evaluate(eval_model, val, cfg, device, with_loss=True)
         row.update(val_loss=syn["loss"], mean_dice=syn["mean_dice"], miou=syn["miou"],
                    pixel_accuracy=syn["pixel_accuracy"], boundary_f1=syn["boundary_f1"])
         for metric in ("dice", "iou"):
             row.update({metric + "_" + k: v for k, v in syn["class_" + metric].items()})
-        row.update(real.evaluate(model, cfg, device))
+        row.update(real.evaluate(eval_model, cfg, device))
+        if ema:
+            row["ema_steps"] = ema.steps
+            row["online_val100_dice3"] = real.evaluate(model, cfg, device)["val100_dice3"]
         row.update(scores(row))
         row["seconds"] = perf_counter() - started
         history.append(row)
         current = summarize(history, epoch)
-        snapshot = dict(model=model.state_dict(), config=cfg, epoch=epoch, S1=row["S1"])
+        snapshot = dict(model=eval_model.state_dict(), config=cfg, epoch=epoch, S1=row["S1"])
         if epoch in training.get("checkpoint_epochs", []):
             save_checkpoint(out / "epoch_checkpoints" / f"epoch_{epoch:03d}.pth", snapshot)
-        save_checkpoint(last, dict(**snapshot, amp=scaler.is_enabled(), history=history,
+        extra = dict(online_model=model.state_dict(), ema_steps=ema.steps) if ema else {}
+        save_checkpoint(last, dict(**snapshot, **extra, amp=scaler.is_enabled(), history=history,
                                     optimizer=opt.state_dict(), scaler=scaler.state_dict()))
         if current["selected"]["epoch"] == epoch:
             save_checkpoint(winner, snapshot)

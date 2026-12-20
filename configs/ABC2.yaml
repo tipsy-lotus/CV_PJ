@@ -1,0 +1,23 @@
+experiment:
+  name: ABC2_AB_C8_EMA_s42
+  seed: 42
+modules:
+  fourier_style_mix: true
+  boundary_head: true
+  boundary_guided_skip: true
+  color_jitter: true
+fourier:
+  probability: 0.5
+  max_weight: 0.3
+training:
+  checkpoint_epochs: [5, 10, 15, 20, 25, 30, 35, 40]
+scale_consistency:
+  enabled: true
+  probability: 0.25
+  scale: 0.75
+  weight: 0.1
+  warmup_epochs: 3
+  ramp_epochs: 3
+  boundary_radius: 2
+ema:
+  decay: 0.999
