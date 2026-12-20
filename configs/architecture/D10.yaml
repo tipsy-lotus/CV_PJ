@@ -1,0 +1,6 @@
+experiment:
+  name: D10_resnet34_sobel
+model:
+  name: unet
+  encoder: resnet34
+  variant: sobel

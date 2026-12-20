@@ -14,7 +14,7 @@ from experiments.runtime import (amp_enabled, device_for, evaluate, make_loader,
                                  replace_json, save_checkpoint, seed_everything)
 from experiments.selection import VERSION, SYNTHETIC_SHA, scores, summarize
 from experiments.train import learning_rate, train_epoch, write_history
-from models.unet import build_model
+from models import build_model
 
 
 def run(cfg, root, val100, out, device, resume=False, stop_after=None):

@@ -14,6 +14,14 @@ from scripts.make_mock_data import create
 
 def config(): return read_config(Path('configs/baseline.yaml'))
 
+def test_shared_model_factory_preserves_cluster_pairing():
+    from models import build_model as shared_build_model
+    cfg = read_config(Path("configs/ablations/A_mixstyle_c2_c3_cross.yaml"))
+    assert build_model is shared_build_model
+    model = shared_build_model(cfg)
+    assert model.mixstyle.selected_clusters == [2, 3]
+    assert model.mixstyle.cross_cluster is True
+
 def test_baseline_equivalence():
     torch.manual_seed(42); expected=smp.Unet(encoder_name='resnet34',encoder_weights=None,classes=4).eval()
     torch.manual_seed(42); actual=build_model(config()).eval()

@@ -1,0 +1,6 @@
+experiment:
+  name: D4_single_hrnet_w18_single_prototype
+model:
+  name: hrnetv2
+  encoder: hrnet_w18
+  variant: single_prototype

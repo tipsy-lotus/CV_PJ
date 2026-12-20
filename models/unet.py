@@ -2,6 +2,7 @@ from torch import nn
 import segmentation_models_pytorch as smp
 from models.boundary_skip import BoundarySkipGate, shallow_boundary_cue
 from models.domain import MixStyle
+from models import build_model  # Preserve the original import path.
 
 class ResearchUNet(smp.Unet):
     def __init__(self, modules, clustering=None):
@@ -37,8 +38,3 @@ class ResearchUNet(smp.Unet):
         if self.training and self.boundary_head is not None:
             return {"logits": logits, "boundary": self.boundary_head(decoded)}
         return logits
-
-def build_model(config):
-    if config["model"] != {"name": "unet", "encoder": "resnet34"}:
-        raise ValueError("Unified baseline requires unet/resnet34 without pretrained weights")
-    return ResearchUNet(config["modules"], config.get("mixstyle_clustering"))

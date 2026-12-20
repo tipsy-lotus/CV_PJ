@@ -9,7 +9,7 @@ from tqdm import tqdm
 
 from metrics.segmentation import SegmentationMetrics
 from losses.segmentation import segmentation_loss
-from models.unet import build_model
+from models import build_model
 
 
 def read_config(path):
@@ -90,11 +90,20 @@ def evaluate(model, loader, config, device, description="validation", *, with_lo
     radius = config["evaluation"]["boundary_radius"] if with_boundary else None
     metrics = SegmentationMetrics(device, radius)
     total_loss = torch.zeros((), device=device)
+    track_other = config.get("model", {}).get("variant") in ("multi_prototype", "single_prototype")
+    if track_other:
+        hits = torch.zeros(model.classifier.other_count, device=device, dtype=torch.long)
     for images, targets in tqdm(loader, desc=description, leave=False):
         images = images.to(device, non_blocking=True)
         targets = targets.to(device, non_blocking=True)
         with torch.autocast(device.type, enabled=amp_enabled(config, device)):
-            logits = model(images)
+            if track_other:
+                logits, other = model(images, return_other=True)
+                winners = other.argmax(1)
+                for k in range(len(hits)):
+                    hits[k] += ((targets == 0) & (winners == k)).sum()
+            else:
+                logits = model(images)
         if with_loss:
             total_loss += segmentation_loss(logits, targets, config["loss"]) * len(images)
         metrics.update(logits.argmax(1), targets)
@@ -104,6 +113,8 @@ def evaluate(model, loader, config, device, description="validation", *, with_lo
         support = metrics.confusion.sum(1).tolist()
         values = [results["class_dice"][name] for name, count in zip(CLASSES, support) if count]
         results["present_mean_dice"] = sum(values) / len(values)
+    if track_other:
+        results["other_prototype_hits"] = hits.tolist()
     if with_loss:
         results["loss"] = total_loss.item() / len(loader.dataset)
     return results

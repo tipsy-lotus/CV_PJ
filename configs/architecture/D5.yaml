@@ -1,0 +1,5 @@
+experiment:
+  name: D5_segnext_t
+model:
+  name: segnext
+  encoder: mscan_t

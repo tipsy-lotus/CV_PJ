@@ -17,7 +17,7 @@ from datasets.data import SyntheWorld, choose_pairs, read_pairs
 from datasets.manifest import read_cluster_ids, read_validation_pairs
 from datasets.fourier import fourier_style_mix
 from losses.segmentation import segmentation_loss
-from models.unet import build_model
+from models import build_model
 from experiments.scale_consistency import ScaleConsistency, enabled as use_scale
 from experiments.runtime import (
     amp_enabled, device_for, evaluate, make_loader, read_config, replace_json,
@@ -30,6 +30,7 @@ def train_epoch(model, loader, optimizer, scaler, config, device, epoch, mixer=N
     total_loss = torch.zeros((), device=device)
     scale = ScaleConsistency(config, epoch) if use_scale(config) else None
     kl_total = torch.zeros_like(total_loss) if scale else None
+    total_shape = torch.zeros_like(total_loss) if "shape" in config else None
     count = 0
     for images, targets, *cluster_batch in tqdm(loader, desc=f"train {epoch}", leave=False):
         if not (targets != IGNORE_INDEX).any():
@@ -53,9 +54,16 @@ def train_epoch(model, loader, optimizer, scaler, config, device, epoch, mixer=N
                 output = model(images, *cluster_batch)
             loss_options = config["loss"]
             if isinstance(output, dict):
-                from losses.boundary import boundary_loss
                 loss = segmentation_loss(output["logits"], targets, loss_options)
-                loss += loss_options["boundary_weight"] * boundary_loss(output["boundary"], targets)
+                if "shape" in output:
+                    from losses.shape import shape_loss
+                    options = config["shape"]
+                    auxiliary = shape_loss(output["shape"], targets, options["radius"])
+                    total_shape += auxiliary.detach() * len(images)
+                    loss += options["weight"] * auxiliary
+                else:
+                    from losses.boundary import boundary_loss
+                    loss += loss_options["boundary_weight"] * boundary_loss(output["boundary"], targets)
             elif isinstance(output, tuple):
                 logits, aux = output
                 loss = segmentation_loss(logits, targets, loss_options)
@@ -83,6 +91,8 @@ def train_epoch(model, loader, optimizer, scaler, config, device, epoch, mixer=N
         if diagnostics is not None:
             diagnostics.update(auxiliary_batches=scale.batches, scale_weight=scale.weight,
                                train_weighted_scale_kl=kl_total.item() / count)
+    if total_shape is not None and diagnostics is not None:
+        diagnostics["train_shape_loss"] = total_shape.item() / count
     return total_loss.item() / count
 
 
@@ -296,7 +306,9 @@ def main():
         rate = learning_rate(epoch, training)
         for group in optimizer.param_groups:
             group["lr"] = rate
-        train_loss = train_epoch(model, train_loader, optimizer, scaler, config, device, epoch, mixer)
+        diagnostics = {}
+        train_loss = train_epoch(model, train_loader, optimizer, scaler, config, device, epoch, mixer,
+                                 diagnostics=diagnostics)
         scores = evaluate(model, val_loader, config, device, with_loss=True)
         team = None
         if val100_loader is not None:
@@ -309,6 +321,7 @@ def main():
             "pixel_accuracy": scores["pixel_accuracy"], "boundary_f1": scores["boundary_f1"],
             "seconds": elapsed,
         }
+        row.update(diagnostics)
         row.update({f"iou_{name}": scores["class_iou"][name] for name in CLASSES})
         row.update({f"dice_{name}": scores["class_dice"][name] for name in CLASSES})
         if team is not None:
@@ -319,6 +332,8 @@ def main():
                     row[f"val100_{metric}_{name}"] = team[f"class_{metric}"][name]
             logging.info("epoch=%d VAL100 mean_dice=%.4f mIoU=%.4f present_mean_dice=%.4f",
                          epoch, team["mean_dice"], team["miou"], team["present_mean_dice"])
+        for k, count in enumerate(scores.get("other_prototype_hits", [])):
+            row[f"other_prototype_{k}_hits"] = count
         row["peak_cuda_mb"] = torch.cuda.max_memory_allocated(device)/1024**2 if device.type == "cuda" else 0
         history.append(row)
         team_improved = team is not None and (

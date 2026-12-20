@@ -1,4 +1,5 @@
 import math
+from models import validate_model_config
 
 def validate_config(config):
     modules = config["modules"]
@@ -30,6 +31,7 @@ def validate_config(config):
             raise ValueError("weighted_ce requires four positive finite training-derived class_weights")
     elif weights is not None:
         raise ValueError("class_weights supplied but weighted_ce disabled")
+    validate_model_config(config)
 
     if "mixstyle_clustering" in config:
         clustering = config["mixstyle_clustering"]
