@@ -1,5 +1,20 @@
 # Aerial Segmentation Research
 
+## ABC1 联合训练
+
+本分支从 `experiment/domain-boundary` 的 `ed01dd3` 出发，在 AB 的外观增强和边界监督上加入 C8 跨尺度一致性。推理仍为单模型单次前向。**仅工程验证，尚无 ABC1 正式训练成绩。**
+
+* [ABC1 配置](configs/ABC1.yaml) · [AB 对照配置](configs/AB_control.yaml) · [数据要求、原理、续训、复评及测试](docs/abc_fusion.md)
+* 两组均使用 `experiments.train_v2`。下方原有 `experiments.train` 命令仅供其他实验使用。训练从随机初始化开始。
+
+从仓库根目录运行，按实际位置替换两个数据目录。
+
+```bash
+python -m experiments.train_v2 --config configs/ABC1.yaml --data-root ../data/syntheworld --val100 ../exports/VAL100_team_check_20261216/VAL100 --device cuda
+```
+
+主选权重为 `outputs/ABC1_AB_C8_s42/best_val100.pth`。S1 唯一决定轮次，S2 和 S3 仅用于诊断。
+
 SyntheWorld → real aerial imagery 的四分类语义分割研究仓库。统一基线为 **SMP 0.5.0 ResNet34–U-Net，随机初始化**，不使用预训练权重。代码从小组已有 `pj.zip` 基线模块化迁移；原数据和 UNetFormer 实验仍保留在上级目录，未导入本仓库。
 
 ## 结构

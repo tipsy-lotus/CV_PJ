@@ -18,15 +18,18 @@ from datasets.manifest import read_cluster_ids, read_validation_pairs
 from datasets.fourier import fourier_style_mix
 from losses.segmentation import segmentation_loss
 from models.unet import build_model
+from experiments.scale_consistency import ScaleConsistency, enabled as use_scale
 from experiments.runtime import (
     amp_enabled, device_for, evaluate, make_loader, read_config, replace_json,
     save_checkpoint, seed_everything,
 )
 
 
-def train_epoch(model, loader, optimizer, scaler, config, device, epoch, mixer=None):
+def train_epoch(model, loader, optimizer, scaler, config, device, epoch, mixer=None, *, diagnostics=None):
     model.train()
     total_loss = torch.zeros((), device=device)
+    scale = ScaleConsistency(config, epoch) if use_scale(config) else None
+    kl_total = torch.zeros_like(total_loss) if scale else None
     count = 0
     for images, targets, *cluster_batch in tqdm(loader, desc=f"train {epoch}", leave=False):
         if not (targets != IGNORE_INDEX).any():
@@ -60,12 +63,26 @@ def train_epoch(model, loader, optimizer, scaler, config, device, epoch, mixer=N
             else:
                 loss = segmentation_loss(output, targets, loss_options)
         scaler.scale(loss).backward()
+        if scale:
+            # Both views share the same color jitter and Fourier donor. Only the
+            # native view supervises the boundary head and updates BN statistics.
+            teacher = output["logits"].detach()
+            del output
+            kl = scale.loss(model, images, targets, teacher, scaler.is_enabled())
+            if kl is not None:
+                scaler.scale(kl).backward()
+                kl_total += kl.detach() * len(images)
         scaler.step(optimizer)
         scaler.update()
         total_loss += loss.detach() * len(images)
         count += len(images)
     if not count:
         raise ValueError("Training epoch contains no labeled pixels")
+    if scale:
+        total_loss += kl_total
+        if diagnostics is not None:
+            diagnostics.update(auxiliary_batches=scale.batches, scale_weight=scale.weight,
+                               train_weighted_scale_kl=kl_total.item() / count)
     return total_loss.item() / count
 
 
@@ -139,6 +156,8 @@ def main():
         parser.add_argument(f"--{option}", type=int)
     args = parser.parse_args()
     config = read_config(args.config)
+    if "scale_consistency" in config:
+        parser.error("Use python -m experiments.train_v2 with --val100 for ABC1 and AB_control")
     training = config["training"]
     for key in ("epochs", "warmup_epochs", "batch_size", "workers"):
         value = getattr(args, key)

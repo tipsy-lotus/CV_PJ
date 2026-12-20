@@ -7,6 +7,8 @@ def validate_config(config):
     # Optional flag keeps previous resolved configs compatible with --resume.
     if set(modules) - {"fosmix"} != known or any(type(v) is not bool for v in modules.values()):
         raise ValueError("Unknown/missing module flags or non-boolean switch")
+    if "scale_consistency" in config:
+        validate_abc(config)
     if modules.get("fosmix"):
         if any(modules[k] for k in ("fourier_style_mix", "mixstyle", "boundary_head")):
             raise ValueError("Run FOSMix separately from Fourier Mix, MixStyle and boundary_head")
@@ -42,3 +44,24 @@ def validate_config(config):
             raise ValueError("MixStyle requires two distinct positive cluster IDs")
         if not isinstance(clustering.get("csv"), str) or not clustering["csv"]:
             raise ValueError("mixstyle_clustering.csv must specify the cluster assignment CSV")
+
+
+def validate_abc(config):
+    required = {"fourier_style_mix", "color_jitter", "boundary_head", "boundary_guided_skip"}
+    if {key for key, active in config["modules"].items() if active} != required:
+        raise ValueError("ABC1 and its AB control require the four AB modules")
+    if "ema" in config or "class_views" in config:
+        raise ValueError("Do not add EMA or extra color views to this comparison")
+    scale = config["scale_consistency"]
+    keys = {"enabled", "probability", "scale", "weight", "warmup_epochs", "ramp_epochs", "boundary_radius"}
+    if not isinstance(scale, dict) or set(scale) != keys or type(scale["enabled"]) is not bool:
+        raise ValueError("Invalid scale_consistency fields")
+    for key in ("probability", "scale", "weight"):
+        v = scale[key]
+        if type(v) not in (int, float) or not math.isfinite(v) or v <= 0:
+            raise ValueError(f"Invalid scale_consistency.{key}")
+    if scale["probability"] > 1 or scale["scale"] >= 1:
+        raise ValueError("Use probability <= 1 and scale < 1")
+    for key in ("warmup_epochs", "ramp_epochs", "boundary_radius"):
+        if type(scale[key]) is not int or scale[key] < (1 if key == "ramp_epochs" else 0):
+            raise ValueError(f"Invalid scale_consistency.{key}")
