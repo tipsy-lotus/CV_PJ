@@ -4,6 +4,7 @@ import pytest
 import segmentation_models_pytorch as smp
 from pathlib import Path
 from models.unet import build_model
+from models.domain import MixStyle
 from experiments.runtime import read_config, save_checkpoint, load_model
 from metrics.segmentation import SegmentationMetrics
 from losses.segmentation import segmentation_loss
@@ -12,6 +13,14 @@ from datasets.data import read_pairs, SyntheWorld
 from scripts.make_mock_data import create
 
 def config(): return read_config(Path('configs/baseline.yaml'))
+
+def test_shared_model_factory_preserves_cluster_pairing():
+    from models import build_model as shared_build_model
+    cfg = read_config(Path("configs/ablations/A_mixstyle_c2_c3_cross.yaml"))
+    assert build_model is shared_build_model
+    model = shared_build_model(cfg)
+    assert model.mixstyle.selected_clusters == [2, 3]
+    assert model.mixstyle.cross_cluster is True
 
 def test_baseline_equivalence():
     torch.manual_seed(42); expected=smp.Unet(encoder_name='resnet34',encoder_weights=None,classes=4).eval()
@@ -36,6 +45,26 @@ def test_forward_backward_checkpoint(tmp_path,flags):
     p=tmp_path/'best.pth';save_checkpoint(p,{'model':model.state_dict(),'config':cfg,'epoch':1})
     restored,_=load_model(p,torch.device('cpu'));model.eval()
     with torch.no_grad():torch.testing.assert_close(model(x),restored(x),rtol=0,atol=0)
+
+def test_mixstyle_cluster_donors():
+    cluster_ids = torch.tensor([2, 2, 3, 3, 1, 4])
+    layer = MixStyle(probability=1.0, selected_clusters=(2, 3), cross_cluster=True)
+    donors, eligible = layer._cluster_donors(cluster_ids, cluster_ids.device)
+    assert eligible.tolist() == [True, True, True, True, False, False]
+    assert cluster_ids[donors[eligible]].tolist() == [3, 3, 2, 2]
+
+    control = MixStyle(probability=1.0, selected_clusters=(2, 3))
+    donors, control_eligible = control._cluster_donors(cluster_ids, cluster_ids.device)
+    assert torch.equal(control_eligible, eligible)
+    assert (donors[eligible] < 4).all() and (donors[eligible] != torch.arange(4)).all()
+
+    features = torch.randn(len(cluster_ids), 3, 4, 4)
+    torch.testing.assert_close(layer(features, cluster_ids)[~eligible], features[~eligible], rtol=0, atol=0)
+    only_one_cluster = torch.tensor([2, 2, 2, 2, 1, 4])
+    for variant in (layer, control):
+        torch.testing.assert_close(variant(features, only_one_cluster), features, rtol=0, atol=0)
+        torch.testing.assert_close(variant.eval()(features), features, rtol=0, atol=0)
+
 
 def test_metrics_ignore_and_global():
     metric=SegmentationMetrics('cpu',2)

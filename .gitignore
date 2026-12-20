@@ -27,5 +27,4 @@ outputs/
 .smoke/
 checkpoints/*
 !checkpoints/.gitkeep
-logs/*
 !logs/.gitkeep

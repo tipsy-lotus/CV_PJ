@@ -85,12 +85,12 @@ def seed_everything(seed):
 
 @torch.inference_mode()
 def evaluate(model, loader, config, device, description="validation", *, with_loss=False,
-             with_boundary=True):
+             with_boundary=True, report_present_dice=False):
     model.eval()
     radius = config["evaluation"]["boundary_radius"] if with_boundary else None
     metrics = SegmentationMetrics(device, radius)
     total_loss = torch.zeros((), device=device)
-    track_other = config["model"].get("variant") in ("multi_prototype", "single_prototype")
+    track_other = config.get("model", {}).get("variant") in ("multi_prototype", "single_prototype")
     if track_other:
         hits = torch.zeros(model.classifier.other_count, device=device, dtype=torch.long)
     for images, targets in tqdm(loader, desc=description, leave=False):
@@ -108,6 +108,11 @@ def evaluate(model, loader, config, device, description="validation", *, with_lo
             total_loss += segmentation_loss(logits, targets, config["loss"]) * len(images)
         metrics.update(logits.argmax(1), targets)
     results = metrics.compute()
+    if report_present_dice:
+        from constants import CLASSES
+        support = metrics.confusion.sum(1).tolist()
+        values = [results["class_dice"][name] for name, count in zip(CLASSES, support) if count]
+        results["present_mean_dice"] = sum(values) / len(values)
     if track_other:
         results["other_prototype_hits"] = hits.tolist()
     if with_loss:

@@ -1,0 +1,8 @@
+experiment:
+  name: A_fourier_colorjitter
+modules:
+  fourier_style_mix: true
+  color_jitter: true
+fourier:
+  probability: 0.5
+  max_weight: 0.3

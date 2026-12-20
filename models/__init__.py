@@ -48,7 +48,7 @@ def build_model(config):
             from models.unet_variants import ResNetUNet
             return ResNetUNet(config["modules"], config["model"]["variant"])
         from models.unet import ResearchUNet
-        return ResearchUNet(config["modules"])
+        return ResearchUNet(config["modules"], config.get("mixstyle_clustering"))
     if name == "segformer":
         import segmentation_models_pytorch as smp
         from constants import CLASSES

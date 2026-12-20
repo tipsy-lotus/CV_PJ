@@ -1,0 +1,234 @@
+{
+  "split": "train",
+  "training_images_in_manifest": 24080,
+  "images_analyzed": 24080,
+  "manifest_sha256": "15ea8103792d9399242d8c1434c85a46e92aeb342fc4696aeee127853a8926d7",
+  "limit": null,
+  "seed": 42,
+  "image_size": 256,
+  "preprocessing": "RGB [0, 1], square bilinear resize, no training augmentation",
+  "brightness": "0.2126 R + 0.7152 G + 0.0722 B",
+  "local_contrast": "Mean luminance standard deviation over an 8-by-8 grid of equal tiles",
+  "frequency_bands_cycles_per_pixel": {
+    "low_to_mid": 0.1,
+    "mid_to_high": 0.25
+  },
+  "fft": "Mean-centered luminance, separable Hann window, squared FFT magnitude for band energy, DC excluded",
+  "images_with_nonzero_spectral_energy": 24080,
+  "quantile_levels": [
+    0.05,
+    0.5,
+    0.95
+  ],
+  "feature_quantiles": {
+    "red_mean": [
+      0.16056369689854258,
+      0.2516783244589291,
+      0.4808836284739655
+    ],
+    "green_mean": [
+      0.1545278855455244,
+      0.24034397520253492,
+      0.44080424625963416
+    ],
+    "blue_mean": [
+      0.1184757552031371,
+      0.2243362188530007,
+      0.382057395800868
+    ],
+    "red_std": [
+      0.1555860396686388,
+      0.1851282304818127,
+      0.21953382522742948
+    ],
+    "green_std": [
+      0.11821981200310219,
+      0.16059149656255053,
+      0.2025590982250983
+    ],
+    "blue_std": [
+      0.10908187406254638,
+      0.16644729221541615,
+      0.22154279785083042
+    ],
+    "brightness_mean": [
+      0.15513298928150046,
+      0.240528219700062,
+      0.44265083522492005
+    ],
+    "brightness_std": [
+      0.12397639014566969,
+      0.16217315730685156,
+      0.20448692288380066
+    ],
+    "saturation_mean": [
+      0.256410877572084,
+      0.4212670467696853,
+      0.5833743312966525
+    ],
+    "saturation_std": [
+      0.14374982731916955,
+      0.23647877732573339,
+      0.302328269109549
+    ],
+    "red_minus_green": [
+      -0.019402007324724125,
+      0.010979058199659164,
+      0.06491928662308907
+    ],
+    "blue_minus_green": [
+      -0.12277773870601329,
+      -0.0310929849900603,
+      0.03824371745773582
+    ],
+    "local_contrast": [
+      0.10964742304805436,
+      0.1400045685142049,
+      0.17451904341631297
+    ],
+    "gradient_mean": [
+      0.03848665106841472,
+      0.05337256889892658,
+      0.07134469377736165
+    ],
+    "gradient_std": [
+      0.045863655418811856,
+      0.05904783882852376,
+      0.0764443620134945
+    ],
+    "fft_energy": [
+      0.002022759559957247,
+      0.0035367631782613476,
+      0.0059732013895123295
+    ],
+    "fft_low_ratio": [
+      0.7299989016075387,
+      0.8510408136416279,
+      0.9200986450348174
+    ],
+    "fft_mid_ratio": [
+      0.0653704538093473,
+      0.12115400433321377,
+      0.22149916786690013
+    ],
+    "fft_high_ratio": [
+      0.013336211535789278,
+      0.027232897763962087,
+      0.049734222073461475
+    ]
+  },
+  "requested_clusters": 4,
+  "clusters_found": 4,
+  "clustering": "K-means on z-scored features; PCA used only for the scatter plot",
+  "cluster_features": [
+    "brightness_mean",
+    "brightness_std",
+    "red_minus_green",
+    "blue_minus_green",
+    "saturation_mean",
+    "saturation_std",
+    "local_contrast",
+    "gradient_mean",
+    "fft_low_ratio",
+    "fft_high_ratio"
+  ],
+  "pca_explained_variance_ratio": [
+    0.36535304706647453,
+    0.20009864053112003
+  ],
+  "note": "Appearance groups within one synthetic training source.",
+  "clusters": [
+    {
+      "cluster": 1,
+      "count": 2008,
+      "fraction": 0.08338870431893687,
+      "representatives": [
+        "512-2/0000026338-1",
+        "512-1/0000006601-1",
+        "512-1/0000002148-1",
+        "512-1/0000006213-1"
+      ],
+      "feature_means": {
+        "brightness_mean": 0.4034655299342856,
+        "brightness_std": 0.1456358612516687,
+        "red_minus_green": 0.05813717322372895,
+        "blue_minus_green": -0.03770200447419506,
+        "saturation_mean": 0.292425478647818,
+        "saturation_std": 0.13548010107360262,
+        "local_contrast": 0.13821882562801088,
+        "gradient_mean": 0.06762245957425653,
+        "fft_low_ratio": 0.719680390478878,
+        "fft_high_ratio": 0.05186167501774336
+      }
+    },
+    {
+      "cluster": 2,
+      "count": 8407,
+      "fraction": 0.3491279069767442,
+      "representatives": [
+        "512-1/0000002428-1",
+        "512-2/0000024408-1",
+        "512-2/0000027983-1",
+        "512-1/0000008329-1"
+      ],
+      "feature_means": {
+        "brightness_mean": 0.3015541355099215,
+        "brightness_std": 0.14199384827444983,
+        "red_minus_green": 0.016963313144784217,
+        "blue_minus_green": -0.04771675016288177,
+        "saturation_mean": 0.4318132298533776,
+        "saturation_std": 0.2198235947708081,
+        "local_contrast": 0.12409531791262231,
+        "gradient_mean": 0.05096600345120125,
+        "fft_low_ratio": 0.844515943010024,
+        "fft_high_ratio": 0.02926083310624807
+      }
+    },
+    {
+      "cluster": 3,
+      "count": 5879,
+      "fraction": 0.24414451827242525,
+      "representatives": [
+        "512-2/0000028235-1",
+        "512-1/0000008829-1",
+        "512-1/0000004160-1",
+        "512-1/0000008862-1"
+      ],
+      "feature_means": {
+        "brightness_mean": 0.23722753674953073,
+        "brightness_std": 0.16878590102039018,
+        "red_minus_green": 0.015345501089917692,
+        "blue_minus_green": -0.06943241072265696,
+        "saturation_mean": 0.5045020021934188,
+        "saturation_std": 0.2499933719861319,
+        "local_contrast": 0.15163192748937426,
+        "gradient_mean": 0.062449397516062606,
+        "fft_low_ratio": 0.8201264304747218,
+        "fft_high_ratio": 0.03169647723442992
+      }
+    },
+    {
+      "cluster": 4,
+      "count": 7786,
+      "fraction": 0.3233388704318937,
+      "representatives": [
+        "512-1/0000005510-1",
+        "512-3/0000006456-1",
+        "512-3/0000000727-1",
+        "512-2/0000027678-1"
+      ],
+      "feature_means": {
+        "brightness_mean": 0.22274539373386915,
+        "brightness_std": 0.1834623580318965,
+        "red_minus_green": 0.004161509408558676,
+        "blue_minus_green": 0.004993211754768985,
+        "saturation_mean": 0.3699736078042197,
+        "saturation_std": 0.25919497953392767,
+        "local_contrast": 0.15056283638540074,
+        "gradient_mean": 0.04754546987003602,
+        "fft_low_ratio": 0.8885098128721985,
+        "fft_high_ratio": 0.019892947158661155
+      }
+    }
+  ]
+}

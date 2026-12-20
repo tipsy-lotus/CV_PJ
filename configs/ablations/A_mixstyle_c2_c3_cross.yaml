@@ -1,0 +1,8 @@
+experiment:
+  name: A_mixstyle_c2_c3_cross
+modules:
+  mixstyle: true
+mixstyle_clustering:
+  clusters: [2, 3]
+  pairing: cross_cluster
+  csv: logs/domain_analysis/style_features.csv

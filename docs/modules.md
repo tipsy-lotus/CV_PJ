@@ -6,11 +6,11 @@
 |---|---|---|
 | Color Jitter | 已实现，仅训练 RGB | A，datasets/data.py |
 | MixStyle | 已实现，浅层 layer1/layer2，eval 恒等 | A，models/domain.py |
-| Fourier Style Mix | TODO，开启报错 | A；只能与训练样本混合，固定幅度/相位定义 |
+| Fourier Style Mix | 已实现，见 configs/ablations/A_fourier.yaml | 训练批次按 probability 触发，批内随机循环配对。逐图抽取 w ~ U(0, max_weight)，RGB 共用 w。全频幅度取 (1-w)A源 + wA参考，保留源相位，逆变换后截到 [0,1]，标签不变。 |
 | 自适应风格扰动 | TODO，开启报错 | A；先明确适应信号和强度约束 |
 | Boundary Auxiliary Head | 已实现，解码特征→1 通道 | B，models/unet.py |
 | Boundary Loss | 已实现，类别平衡 BCE，排除 255 邻域 | B，losses/boundary.py |
-| Boundary-Guided Skip Fusion | TODO，开启报错 | B；逐级输入/输出形状须保持兼容 |
+| Boundary-Guided Skip Fusion | Implemented (opt-in) | B: [implementation and ablation](bgsf.md) |
 | Weighted CE | 已实现，四个正有限权重 | C，losses/segmentation.py |
 | Class-aware Sampling | 已实现，按训练图片类别出现频率逆频率求和，有放回 | C，datasets/sampling.py |
 | Scale-aware Sampling | TODO，开启报错 | C；定义面积阈值、裁剪概率与无目标回退 |

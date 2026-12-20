@@ -58,7 +58,10 @@ def test_architecture_pipeline(run, tmp_path):
         if run.startswith("D4"):
             logits, other = restored(x, return_other=True)
             torch.testing.assert_close(logits, pred, rtol=0, atol=0)
-            results = evaluate(restored, [(x, y)], cfg, torch.device("cpu"))
+            results = evaluate(restored, [(x, y)], cfg, torch.device("cpu"),
+                               report_present_dice=True)
+            # All four classes are present in this batch.
+            assert results["present_mean_dice"] == pytest.approx(results["mean_dice"])
             counts = results["other_prototype_hits"]
             assert len(counts) == other.size(1)
             assert sum(counts) == int((y == 0).sum())

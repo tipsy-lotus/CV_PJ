@@ -1,8 +1,5 @@
-import csv
 import hashlib
 import random
-from dataclasses import dataclass
-from pathlib import Path
 
 import numpy as np
 import torch
@@ -10,6 +7,7 @@ from PIL import Image, ImageEnhance, ImageFilter
 from torch.utils.data import Dataset
 
 from constants import CLASSES, IGNORE_INDEX
+from datasets.manifest import Pair, choose_pairs, read_pairs
 
 CORRUPTIONS = ("brightness", "contrast", "color", "blur", "noise")
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".tiff", ".tif", ".webp", ".bmp"}
@@ -18,42 +16,6 @@ TRANSPOSE = (
     Image.Transpose.ROTATE_180,
     Image.Transpose.ROTATE_270,
 )
-
-
-@dataclass(frozen=True)
-class Pair:
-    id: str
-    image: Path
-    mask: Path
-
-
-def read_pairs(root):
-    splits = {"train": [], "validation": []}
-    seen = set()
-    with (root / "pairs.csv").open(encoding="utf-8-sig", newline="") as stream:
-        reader = csv.DictReader(stream)
-        if not {"id", "split", "image", "mask"}.issubset(reader.fieldnames or []):
-            raise ValueError("pairs.csv must contain id, split, image, mask")
-        for row in reader:
-            if not all(row[key] for key in ("id", "split", "image", "mask")):
-                raise ValueError(f"Incomplete manifest row at line {reader.line_num}")
-            split = "validation" if row["split"] == "val" else row["split"]
-            if split not in splits or row["id"] in seen:
-                raise ValueError(f"Unknown split or duplicate ID at line {reader.line_num}")
-            seen.add(row["id"])
-            splits[split].append(Pair(row["id"], root / row["image"], root / row["mask"]))
-    if not all(splits.values()):
-        raise ValueError("pairs.csv must contain train and validation samples")
-    return splits
-
-
-def choose_pairs(pairs, limit, seed):
-    if limit is None or limit >= len(pairs):
-        return pairs
-    if limit < 1:
-        raise ValueError("Sample limit must be positive")
-    indices = sorted(random.Random(seed).sample(range(len(pairs)), limit))
-    return [pairs[index] for index in indices]
 
 
 def image_tensor(image, size):
@@ -81,8 +43,10 @@ def corrupt(image, kind, sample_id, seed):
 
 
 class SyntheWorld(Dataset):
-    def __init__(self, pairs, size, *, crop_min_scale=None, corruption=None, seed=42, color_jitter=False):
+    def __init__(self, pairs, size, *, crop_min_scale=None, corruption=None, seed=42,
+                 color_jitter=False, cluster_ids=None):
         self.pairs = pairs
+        self.cluster_ids = cluster_ids
         self.color_jitter = color_jitter
         self.size = size
         self.crop_min_scale = crop_min_scale
@@ -115,7 +79,10 @@ class SyntheWorld(Dataset):
         if self.corruption is not None:
             image = corrupt(image, self.corruption, pair.id, self.seed)
         mask = mask.resize((self.size, self.size), Image.Resampling.NEAREST)
-        return image_tensor(image, self.size), torch.from_numpy(np.array(mask)).long()
+        sample = image_tensor(image, self.size), torch.from_numpy(np.array(mask)).long()
+        if self.cluster_ids is not None:
+            return (*sample, self.cluster_ids[index])
+        return sample
 
     def augment(self, image, mask):
         if random.random() < 0.5:

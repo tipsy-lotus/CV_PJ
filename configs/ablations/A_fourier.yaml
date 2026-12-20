@@ -1,0 +1,7 @@
+experiment:
+  name: A_fourier
+modules:
+  fourier_style_mix: true
+fourier:
+  probability: 0.5
+  max_weight: 0.3
