@@ -52,8 +52,13 @@ def validate_abc(config):
     required = {"fourier_style_mix", "color_jitter", "boundary_head", "boundary_guided_skip"}
     if {key for key, active in config["modules"].items() if active} != required:
         raise ValueError("ABC1 and its AB control require the four AB modules")
-    if "ema" in config or "class_views" in config:
-        raise ValueError("Do not add EMA or extra color views to this comparison")
+    abc2 = config["experiment"]["name"] == "ABC2_AB_C8_EMA_s42"
+    if "class_views" in config or ("ema" in config and not abc2):
+        raise ValueError("EMA is reserved for ABC2 and extra color views are disabled")
+    if abc2 and (config.get("ema") != {"decay": 0.999}
+                 or config["scale_consistency"]["enabled"] is not True
+                 or config["experiment"]["seed"] != 42):
+        raise ValueError("ABC2 requires ABC1 scale consistency, seed 42 and EMA 0.999")
     scale = config["scale_consistency"]
     keys = {"enabled", "probability", "scale", "weight", "warmup_epochs", "ramp_epochs", "boundary_radius"}
     if not isinstance(scale, dict) or set(scale) != keys or type(scale["enabled"]) is not bool:
