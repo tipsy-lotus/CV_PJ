@@ -1,0 +1,10 @@
+experiment:
+  name: AB_fourier_colorjitter
+modules:
+  color_jitter: true
+  fourier_style_mix: true
+  boundary_head: true
+  boundary_guided_skip: false
+fourier:
+  probability: 0.5
+  max_weight: 0.3
