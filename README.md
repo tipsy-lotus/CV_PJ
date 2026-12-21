@@ -1,8 +1,14 @@
 # Aerial Segmentation Research
 
+## ABC2 联合训练与 EMA
+
+[复现命令、成绩与分析](docs/results/abc2/README.md) · [ABC2 配置](configs/ABC2.yaml) · [完整训练记录](docs/results/abc2/ABC2_metrics.csv)
+
+按 VAL100 S1 选中第 14 轮，Kaggle Private 0.60817，Public 0.57240。此分支保留实际训练版本，基于 ABC1 提交 416df69。
+
 ## ABC1 联合训练
 
-本分支从 `experiment/domain-boundary` 的 `ed01dd3` 出发，在 AB 的外观增强和边界监督上加入 C8 跨尺度一致性。推理仍为单模型单次前向。**仅工程验证，尚无 ABC1 正式训练成绩。**
+本分支从 `experiment/domain-boundary` 的 `ed01dd3` 出发，在 AB 的外观增强和边界监督上加入 C8 跨尺度一致性。推理仍为单模型单次前向。训练结果见上方实验记录。
 
 * [ABC1 配置](configs/ABC1.yaml) · [AB 对照配置](configs/AB_control.yaml) · [数据要求、原理、续训、复评及测试](docs/abc_fusion.md)
 * 两组均使用 `experiments.train_v2`。下方原有 `experiments.train` 命令仅供其他实验使用。训练从随机初始化开始。

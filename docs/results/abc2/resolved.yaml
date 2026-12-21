@@ -1,0 +1,65 @@
+experiment:
+  seed: 42
+  name: ABC2_AB_C8_EMA_s42
+data:
+  root: ../data/syntheworld
+  size: 512
+  crop_min_scale: 0.8
+  manifest_sha256: 15ea8103792d9399242d8c1434c85a46e92aeb342fc4696aeee127853a8926d7
+  train_count: 24080
+  val_count: 6020
+training:
+  epochs: 40
+  batch_size: 8
+  workers: 4
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  warmup_epochs: 3
+  amp: true
+  checkpoint_epochs:
+  - 5
+  - 10
+  - 15
+  - 20
+  - 25
+  - 30
+  - 35
+  - 40
+loss:
+  ce_weight: 1.0
+  dice_weight: 1.0
+  aux_weight: 0.4
+  boundary_weight: 0.1
+  class_weights: null
+evaluation:
+  boundary_radius: 2
+  perturbation_seed: 42
+  protocol: selection_v2.0
+  val100_sha256: da9ab9c5dbbb044f6358d819a404f0e819fe37f5dc611ca2259be10760cea314
+model:
+  name: unet
+  encoder: resnet34
+modules:
+  color_jitter: true
+  mixstyle: false
+  boundary_head: true
+  weighted_ce: false
+  class_aware_sampling: false
+  fourier_style_mix: true
+  adaptive_style: false
+  boundary_guided_skip: true
+  scale_aware_sampling: false
+  csas: false
+fourier:
+  probability: 0.5
+  max_weight: 0.3
+scale_consistency:
+  enabled: true
+  probability: 0.25
+  scale: 0.75
+  weight: 0.1
+  warmup_epochs: 3
+  ramp_epochs: 3
+  boundary_radius: 2
+ema:
+  decay: 0.999
